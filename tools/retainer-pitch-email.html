@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Retainer Pitch Email Generator (Free)</title>
+<meta name="description" content="Free retainer pitch email generator for freelancers: turn a finished project into a monthly retainer with a clear scope, price and easy yes.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/retainer-pitch-email.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I pitch a monthly retainer to a freelance client?","acceptedAnswer":{"@type":"Answer","text":"Pitch it right after a delivered result, name the recurring need you already saw during the project, fix the monthly scope and price, and make the yes small: one reply, cancel any month. Vague availability does not sell; a named monthly outcome does."}},{"@type":"Question","name":"What should a freelance retainer include?","acceptedAnswer":{"@type":"Answer","text":"A fixed monthly deliverable or hour block, response-time promise, a monthly summary, and clear exclusions. Price it below your project rate for the same hours — the discount buys predictable income."}},{"@type":"Question","name":"When is the best time to propose a retainer?","acceptedAnswer":{"@type":"Answer","text":"At handover, while the result is fresh, or when the client asks for the third small extra. If months have passed, reactivate first with a useful check-in, then pitch."}}]}</script>
+</head><body>
+<h1>Freelance Retainer Pitch Email Generator</h1>
+<p>One-off projects mean starting from zero every month. Fill in the finished project and get a retainer pitch email plus a polite Day 5 nudge. Free, no sign-up. Names below are sample data — replace them with yours.</p>
+<label>Client name</label><input id="client" value="Alex (sample)">
+<label>Project just delivered</label><input id="project" value="landing page rewrite (sample)">
+<label>Recurring need you noticed</label><input id="need" value="two new pages a month plus small copy fixes (sample)">
+<label>Monthly price</label><input id="price" value="$600/month (sample)">
+<button onclick="gen()">Generate pitch + nudge</button>
+<div class="out"><h2>Retainer pitch (send at handover)</h2><pre id="p"></pre><button onclick="cp('p')">Copy pitch</button></div>
+<div class="out"><h2>Day 5 nudge (if no reply)</h2><pre id="n"></pre><button onclick="cp('n')">Copy nudge</button></div>
+<p>Client went quiet months ago? Start with the <a href="client-reactivation-emails.html">client reactivation generator</a>, then pitch. See the full follow-up rhythm in the <a href="demo.html">30-second demo</a>.</p>
+<p>Every template in one place — outreach, follow-ups, contracts, invoices, reactivation: <a href="https://faasss.gumroad.com/l/ghjuw">the templates bundle is $49</a>. Prefer the follow-up system installed in your own accounts? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup is $249</a>.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+document.getElementById('p').textContent=
+"Subject: Keeping the momentum after the "+v('project')+"\n\n"+
+"Hi "+v('client')+",\n\n"+
+"Glad the "+v('project')+" landed well. During the project I noticed a recurring need: "+v('need')+".\n\n"+
+"Instead of quoting each piece separately, I can cover it on a monthly retainer: "+v('price')+", fixed scope, priority turnaround, and a short monthly summary of what shipped. Cancel any month — no lock-in.\n\n"+
+"If that sounds useful, just reply \"yes\" and I will send the one-page agreement. If the timing is off, no problem at all.\n\n"+
+"— Your name";
+document.getElementById('n').textContent=
+"Subject: Quick yes/no on the monthly option\n\n"+
+"Hi "+v('client')+", floating this back up once: the "+v('price')+" monthly option for "+v('need')+" is still open this month. A one-word reply works either way — and if now is not right, I will check in next quarter instead.\n\n"+
+"— Your name";
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
