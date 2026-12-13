@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Freelance Proposal Template Generator — Scope, Price & Timeline</title>
+<meta name="description" content="Generate a clear freelance proposal in minutes: problem, scope, deliverables, timeline, price options, next step and follow-up dates. Free, no sign-up.">
+<style>body{margin:0;background:#0b0f14;color:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12}.sub,.hint{color:#9fb0c3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}label{display:block;font-weight:600;margin:14px 0 6px}input,textarea,select{width:100%;box-sizing:border-box;background:#0d141d;border:1px solid #243144;color:#eef3f8;border-radius:10px;padding:12px;font-size:16px}textarea{min-height:84px}.panel{background:#121922;border:1px solid #243144;border-radius:16px;padding:22px}pre{white-space:pre-wrap;background:#0d141d;border:1px solid #243144;border-radius:12px;padding:16px;min-height:420px}button,a.btn{display:inline-block;background:#ffb454;color:#1a1206;border:0;font-weight:700;padding:13px 20px;border-radius:10px;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}.cta{background:#1a1409;border:1px solid #4a3814;border-radius:12px;padding:18px;margin-top:22px}a{color:#ffb454}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a freelance proposal include?","acceptedAnswer":{"@type":"Answer","text":"The client problem, scope, deliverables, exclusions, timeline, price options, payment terms and one clear next step with a reply date."}},{"@type":"Question","name":"How fast should I follow up a proposal?","acceptedAnswer":{"@type":"Answer","text":"A practical rhythm is Day 2, Day 5 and Day 9 after sending, each message adding one useful detail instead of only asking for a decision."}}]}</script></head>
+<body><div class="wrap"><p><a href="./">← Free freelancer tools</a></p>
+<h1>Free freelance proposal template generator</h1>
+<p class="sub">Turn a vague enquiry into a proposal a client can say yes to: problem, scope, deliverables, timeline, two price options and one next step. Runs in your browser — nothing you type is sent anywhere.</p>
+<div class="grid"><div class="panel">
+<label>Your name / studio</label><input id="name" value="Alex Studio">
+<label>Client name</label><input id="client" value="Sample Client (example)">
+<label>Problem they described</label><textarea id="problem">Enquiries arrive by email and form, but follow-up depends on memory, so warm leads go quiet.</textarea>
+<label>Deliverables (one per line)</label><textarea id="deliv">Lead tracker with owner and next-action dates
+Day 2 / Day 5 / Day 9 follow-up templates
+Reminder routine tested end to end</textarea>
+<label>Not included</label><textarea id="excl">Paid advertising, copywriting for ads, work outside the listed deliverables.</textarea>
+<label>Timeline</label><input id="time" value="5 working days from deposit and access">
+<label>Option A — core price ($)</label><input id="pa" type="number" value="490">
+<label>Option B — core + extras price ($)</label><input id="pb" type="number" value="790">
+<label>Option B extras</label><input id="extras" value="3 rewritten follow-up emails + 7 days of questions">
+<label>Deposit (%)</label><input id="dep" type="number" value="50">
+<label>Reply-by date</label><input id="reply" type="date">
+</div><div class="panel"><h2>Your proposal</h2><pre id="out"></pre>
+<button id="copy">Copy proposal</button><button id="print">Print / save PDF</button>
+<p class="hint" id="msg"></p></div></div>
+<div class="cta"><h2>Sent the proposal? Do not let it go quiet.</h2>
+<p>Most proposals die from silence, not price. Use the free <a href="follow-up-email-templates.html">Day 2/5/9 follow-up templates</a>, track every lead in the <a href="lead-tracker-template.html">free lead tracker</a>, or get the full outreach + follow-up + money-tracking set in one bundle.</p>
+<a class="btn" href="https://faasss.gumroad.com/l/ghjuw" target="_blank" rel="noopener">Templates bundle — $49 →</a>
+<a class="btn" href="https://faasss.gumroad.com/l/bzffpi" target="_blank" rel="noopener">Client outreach scripts — $19 →</a></div>
+<h2>Proposal checklist</h2><ul><li>Repeat the client's problem in their words before listing your work.</li><li>Two options beat one price: the choice becomes which, not whether.</li><li>Name exclusions now; scope creep is cheaper to prevent than to bill.</li><li>End with one next step and a date, then follow up on Day 2, 5 and 9.</li></ul>
+<p class="hint">Example text above is sample wording, not a real client case. Adjust terms to your situation; this page is not legal advice. See also: <a href="freelance-contract-template.html">contract template</a> · <a href="freelance-invoice-generator.html">invoice generator</a> · <a href="demo.html">follow-up demo</a></p>
+</div><script>
+const ids=["name","client","problem","deliv","excl","time","pa","pb","extras","dep","reply"];
+function v(id){return document.getElementById(id).value.trim()}
+function render(){const depA=Math.round(v("pa")*v("dep")/100);
+document.getElementById("out").textContent=`Proposal for ${v("client")} — from ${v("name")}
+
+THE PROBLEM
+${v("problem")}
+
+WHAT YOU GET
+${v("deliv").split("\n").filter(Boolean).map(x=>"• "+x).join("\n")}
+
+NOT INCLUDED
+${v("excl")}
+
+TIMELINE
+${v("time")}
+
+OPTIONS
+A) Core — $${v("pa")} (deposit $${depA} to start)
+B) Core + extras — $${v("pb")}: ${v("extras")}
+
+NEXT STEP
+Reply "A" or "B" by ${v("reply")||"the date we agree"} and I will send the deposit invoice and start date the same day. If timing is off, tell me the month that works and I will check in then — no chasing in between.
+
+— ${v("name")}`;}
+ids.forEach(id=>document.getElementById(id).addEventListener("input",render));render();
+document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(document.getElementById("out").textContent);document.getElementById("msg").textContent="Copied."};
+document.getElementById("print").onclick=()=>window.print();
+</script></body></html>
