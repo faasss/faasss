@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报价跟进话术生成器（免费）- 客户问价不回怎么办</title>
+<meta name="description" content="免费报价跟进话术生成器：客户问价后沉默，用第2天/第5天/第9天三条跟进话术把单追回来，微信私信直接复制发送。">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/quote-follow-up-zh.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"客户问价后不回消息怎么办？","acceptedAnswer":{"@type":"Answer","text":"沉默多半是价格或时机问题，不是拒绝。第2天短确认并给改方案的台阶，第5天补一个新信息，第9天礼貌关门释放档期。每条只加一个新东西，不要重复问在吗。"}}]}</script>
+</head><body>
+<h1>报价跟进话术生成器</h1>
+<p>客户问了价就没下文？填好下面四项，生成第2天/第5天/第9天三条跟进话术，复制到微信或私信直接发。免费，无需注册。下方为示例数据，换成你自己的。</p>
+<label>客户称呼</label><input id="client" value="王姐（示例）">
+<label>项目/服务</label><input id="project" value="菜单价目表整套设计（示例）">
+<label>报价金额</label><input id="price" value="199元（示例）">
+<label>可开工时间</label><input id="date" value="本周四（示例）">
+<button onclick="gen()">生成三条话术</button>
+<div class="out"><h2>第2天：短确认</h2><pre id="d2"></pre><button onclick="cp('d2')">复制</button></div>
+<div class="out"><h2>第5天：补新信息</h2><pre id="d5"></pre><button onclick="cp('d5')">复制</button></div>
+<div class="out"><h2>第9天：礼貌关门</h2><pre id="d9"></pre><button onclick="cp('d9')">复制</button></div>
+<p>英文版工具与演示：<a href="index.html">全部免费工具</a> · <a href="demo.html">30秒演示</a></p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+document.getElementById('d2').textContent=v('client')+'，上次聊的'+v('project')+'（'+v('price')+'）您看了吗？如果预算或范围想调整，直接跟我说，我按您的想法改一版，不用不好意思。';
+document.getElementById('d5').textContent=v('client')+'，补充一个细节：'+v('project')+'交付后我会附一页使用说明，后面小改动也不用再找人。另外'+v('date')+'我这边能开工，档期先给您留着。';
+document.getElementById('d9').textContent=v('client')+'，最后跟您确认一次：'+v('project')+'如果暂时不做也没关系，回我一句就行，我把档期让给其他客户。以后有需要随时找我，报价口径不变。';
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
