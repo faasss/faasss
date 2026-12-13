@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Reactivation Email Generator for Freelancers (Free)</title>
+<meta name="description" content="Free client reactivation email generator: win back past clients with three ready-to-send emails — a useful check-in, a specific idea, and a small next step.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/client-reactivation-emails.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I reactivate an old freelance client?","acceptedAnswer":{"@type":"Answer","text":"Lead with something useful, not a pitch: mention the result from your last project, share one specific idea for their business now, and offer a small, easy next step. Three short emails over about two weeks works better than one long one."}},{"@type":"Question","name":"How long should I wait before contacting a past client?","acceptedAnswer":{"@type":"Answer","text":"Three to six months after delivery is a natural window: long enough that new needs have appeared, short enough that they still remember the result. A quarterly check-in rhythm keeps you first in mind without being a nuisance."}},{"@type":"Question","name":"What should a reactivation email never say?","acceptedAnswer":{"@type":"Answer","text":"Avoid 'just checking in' with nothing attached, guilt about the silence, and discount-first offers. Each email should carry one useful observation or idea and one clear, low-effort reply path."}}]}</script>
+</head><body>
+<h1>Client Reactivation Email Generator</h1>
+<p>Past clients already trust you — they are the cheapest source of your next project. Fill in the last project and get three ready-to-send emails: a useful check-in, one specific idea, and a small next step. Free, no sign-up, runs in your browser.</p>
+<label>Client name</label><input id="client" value="Mark (sample)">
+<label>What you delivered last time</label><input id="delivered" value="a rebuilt services page (sample)">
+<label>Result they got</label><input id="result" value="enquiries doubled the following month (sample)">
+<label>One specific idea for them now</label><input id="idea" value="adding online booking so enquiries turn into scheduled calls (sample)">
+<label>Your name</label><input id="me" value="Alex (sample)">
+<button onclick="gen()">Generate emails</button>
+<div id="out"></div>
+<script>
+function gen(){
+ var c=document.getElementById('client').value,d=document.getElementById('delivered').value,r=document.getElementById('result').value,i=document.getElementById('idea').value,m=document.getElementById('me').value;
+ var e1="Subject: How is it holding up?\n\nHi "+c+",\n\nIt has been a while since we shipped "+d+" — and I still remember that "+r+".\n\nHow is it holding up on your end? If anything has started to creak, I am happy to take a quick look, no charge for the look itself.\n\nEither way, hope business is treating you well.\n\n"+m;
+ var e2="Subject: One idea for you\n\nHi "+c+",\n\nFollowing on from my last note: I was thinking about what would move the needle next for you, and one idea stood out — "+i+".\n\nIt builds directly on "+d+", so it should be a smaller job than starting from scratch. Want me to sketch what it would involve and what it would cost? One reply is enough.\n\n"+m;
+ var e3="Subject: Small next step?\n\nHi "+c+",\n\nLast note from me on this: I have room for one project starting soon, and past clients get first refusal.\n\nIf "+i+" sounds useful, I can send a fixed quote this week. If the timing is wrong, just say so and I will check in again next quarter instead.\n\nThanks again for the work last time.\n\n"+m;
+ var h='';
+ [['Email 1 — useful check-in',e1],['Email 2 — one specific idea (Day 5)',e2],['Email 3 — small next step (Day 12)',e3]].forEach(function(x,n){
+  h+='<div class="out"><h2>'+x[0]+'</h2><pre id="e'+n+'">'+x[1].replace(/</g,'&lt;')+'</pre><button onclick="navigator.clipboard.writeText(document.getElementById(\'e'+n+'\').innerText)">Copy email</button></div>';
+ });
+ document.getElementById('out').innerHTML=h;
+}
+gen();
+</script>
+<h2>Why past clients first</h2>
+<p>A past client needs no convincing that you deliver — only a reason and a moment. The check-in reopens the thread with goodwill, the specific idea proves you have been thinking about their business, and the small next step makes saying yes easy. Run this quarterly across your old client list before spending anything on new lead sources.</p>
+<p>Want the full system — lead tracker, follow-up scripts, invoice and contract templates in one bundle? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a>. Prefer it set up inside your own accounts, tested end to end? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you lead follow-up setup — $249</a>. New here? Start with the <a href="demo.html">30-second demo</a>, the <a href="referral-request-emails.html">referral request emails</a>, or the <a href="index.html">free tools index</a>.</p>
+</body></html>
