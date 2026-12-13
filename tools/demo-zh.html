@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户跟进演示 - 问价不回怎么办（30秒看懂）</title>
+<meta name="description" content="30秒演示：客户问价后如何用第2天/第5天/第9天跟进节奏把单追回来，含客户台账与提醒。">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/demo-zh.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;background:#fff}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}a{color:#14532d;font-weight:600}</style>
+</head><body>
+<h1>客户跟进演示（30秒）</h1>
+<p>填一条客户咨询，看台账和跟进节奏怎么自动排好。示例数据，可改。</p>
+<label>客户称呼</label><input id="name" value="王姐（示例）">
+<label>需求</label><input id="need" value="菜单价目表整套（示例）">
+<button onclick="add()">加入台账</button>
+<div class="out"><h2>客户台账</h2><table><thead><tr><th>客户</th><th>需求</th><th>下一步</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="alert"></p>
+<p>节奏：第0天欢迎确认 → 第2天短确认 → 第5天补新信息 → 第9天礼貌关门。逾期未跟进在正式搭建里会标红提醒。</p></div>
+<p>免费话术：<a href="quote-follow-up-zh.html">报价跟进</a> · <a href="client-reactivation-zh.html">老客户唤醒</a> · <a href="payment-reminder-zh.html">催款话术</a></p>
+<script>
+function add(){
+var n=document.getElementById('name').value||'示例客户';
+var need=document.getElementById('need').value;
+var tr=document.createElement('tr');
+tr.innerHTML='<td></td><td></td><td>5分钟内回复</td><td>新咨询</td>';
+tr.children[0].textContent=n;tr.children[1].textContent=need;
+document.getElementById('rows').appendChild(tr);
+document.getElementById('alert').textContent='提醒已发给店主：新咨询「'+n+'」（'+need+'），第2/5/9天跟进已排好。';
+}
+add();
+</script></body></html>
