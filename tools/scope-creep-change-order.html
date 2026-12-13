@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scope Creep Change Order Generator for Freelancers (Free)</title>
+<meta name="description" content="Free change order generator for freelancers: turn an out-of-scope client request into a priced, dated change order email with approval line, extra fee and new deadline you can copy.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/scope-creep-change-order.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do freelancers handle scope creep without losing the client?","acceptedAnswer":{"@type":"Answer","text":"Say yes to the work and price it separately: name the original scope, describe the extra request, give a fixed extra fee and a new deadline, and ask for written approval before starting. Clients accept priced extras far more often than they accept a flat no."}},{"@type":"Question","name":"What should a change order include?","acceptedAnswer":{"@type":"Answer","text":"The project name, what was originally agreed, the new request, the extra fee, how it will be invoiced, the effect on the deadline, and an approval line the client can reply to. Keep it to one short email."}},{"@type":"Question","name":"When should a freelancer charge for extra work?","acceptedAnswer":{"@type":"Answer","text":"Whenever the request adds a deliverable, a revision round beyond the agreed number, or work you explicitly excluded. Small goodwill fixes under about 15 minutes are cheaper to absorb than to invoice."}}]}</script>
+</head><body>
+<h1>Scope creep change order generator</h1>
+<p>“While you're at it, could you also…” is where freelance profit goes to die. Fill in the extra request and get a priced change order email: original scope, new work, extra fee, new deadline, approval line. Free, no sign-up. Sample values are examples only.</p>
+<label>Client name</label><input id="client" value="Alex">
+<label>Project</label><input id="project" value="Landing page redesign">
+<label>Originally agreed scope</label><textarea id="scope" rows="2">One landing page, two revision rounds, copy supplied by client</textarea>
+<label>Extra request (out of scope)</label><textarea id="extra" rows="2">Add a pricing page and rewrite the headline copy</textarea>
+<label>Extra fee (USD)</label><input id="fee" type="number" value="180">
+<label>Extra days added to deadline</label><input id="days" type="number" value="3">
+<label>How the extra fee is invoiced</label><select id="billing"><option>added to the final invoice</option><option>invoiced now, work starts on payment</option><option>50% now, 50% on delivery</option></select>
+<button onclick="gen()">Generate change order</button>
+<div class="out"><h2>Copy-paste change order email</h2><pre id="out"></pre><button onclick="navigator.clipboard.writeText(document.getElementById('out').textContent)">Copy email</button></div>
+<h2>Why this works</h2>
+<p>Scope creep is rarely malice; clients genuinely forget what was agreed. The email above does three things: it reminds them of the original scope without accusing, it says yes instead of no, and it attaches a price and a deadline shift before the work starts. Approval in writing protects both sides, and the fee is agreed while the client still wants the extra — not argued about after delivery.</p>
+<p>Pair it with the <a href="freelance-contract-template.html">free contract template</a> (exclusions and revision rounds up front) and the <a href="client-onboarding-checklist.html">client onboarding checklist</a> so scope is named before the first extra request arrives.</p>
+<p>Want the full set — follow-up scripts, lead tracker, invoice, contract and proposal templates — in one bundle? <a href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>. Prefer it installed and tested in your own accounts? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a>.</p>
+<script>
+function gen(){var v=function(id){return document.getElementById(id).value.trim()};
+var t="Subject: Change order for "+v('project')+" — extra work priced\n\nHi "+v('client')+",\n\nHappy to add that. So we both stay clear, here is how it sits against what we agreed:\n\nOriginally agreed: "+v('scope')+"\nExtra request: "+v('extra')+"\nExtra fee: $"+v('fee')+" ("+v('billing')+")\nDeadline: moves by "+v('days')+" day(s) once approved\n\nIf that works, just reply \"approved\" to this email and I will start. If you would rather keep the original scope and price, that is fine too — we simply skip the extra.\n\nThanks,\n[Your name]";
+document.getElementById('out').textContent=t;}
+gen();
+</script>
+</body></html>
