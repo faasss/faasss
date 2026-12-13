@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Freelancer Tools — Rate, Lead Leak &amp; Resume Bullet Checker</title>
+<meta name="description" content="Three free tools for freelancers: calculate your rate, estimate revenue lost to slow follow-up, and check resume bullets for measurable results.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121922; --panel2:#172130; --line:#243144;
+    --text:#eef3f8; --muted:#9fb0c3; --accent:#ffb454; --accent2:#57d9a3;
+    --danger:#ff7a7a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1d2c42 0,transparent 60%),var(--bg);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 64px}
+  header{text-align:center;padding:26px 0 8px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0 10px}
+  .sub{color:var(--muted);max-width:680px;margin:0 auto}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 18px}
+  nav.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);
+    padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+  nav.tabs button[aria-selected="true"]{background:var(--accent);color:#1a1206;border-color:var(--accent)}
+  section.tool{display:none;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  section.tool.active{display:block}
+  h2{margin:0 0 6px;font-size:24px}
+  .lede{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}section.tool{padding:20px 16px}}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  input,textarea{width:100%;background:#0d141d;border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:12px;font-size:16px}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  textarea{min-height:170px;resize:vertical}
+  .result{background:#0d141d;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .big{font-size:38px;font-weight:800;line-height:1.1;color:var(--accent2)}
+  .biglabel{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+  .rows{margin-top:14px;border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row span:first-child{color:var(--muted)}
+  .row b{white-space:nowrap}
+  .formula{font-size:13px;color:var(--muted);background:#0d141d;border:1px dashed var(--line);
+    border-radius:10px;padding:12px 14px;margin-top:16px}
+  .cta{margin-top:20px;background:#1a1409;border:1px solid #4a3814;border-radius:12px;padding:18px}
+  .cta p{margin:0 0 12px}
+  .cta a{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;text-decoration:none;
+    padding:12px 20px;border-radius:10px;min-height:44px}
+  .cta a:hover{filter:brightness(1.07)}
+  .scorebar{height:12px;background:#0d141d;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .scorefill{height:100%;width:0;background:linear-gradient(90deg,var(--danger),var(--accent),var(--accent2));transition:width .35s}
+  .bullet{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#0d141d}
+  .bullet .head{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  .bullet ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+  .ok{color:var(--accent2)} .warn{color:var(--accent)} .bad{color:var(--danger)}
+  button.primary{background:var(--accent);color:#1a1206;border:0;font-weight:700;font-size:16px;
+    padding:13px 22px;border-radius:10px;cursor:pointer;min-height:48px;margin-top:16px;width:100%}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Free tools · No sign-up</div>
+    <h1>Price it right. Follow up faster.<br>Prove it on paper.</h1>
+    <p class="sub">Three quick calculators for freelancers and job seekers. Everything runs in your browser — nothing you type is sent anywhere.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" aria-selected="true" data-tool="rate">💰 Rate Calculator</button>
+    <button role="tab" aria-selected="false" data-tool="lead">🪣 Lead Leak Calculator</button>
+    <button role="tab" aria-selected="false" data-tool="resume">📄 Resume Bullet Checker</button>
+  </nav>
+
+  <!-- ============ 1. RATE ============ -->
+  <section class="tool active" id="tool-rate">
+    <h2>Freelancer Rate Calculator</h2>
+    <p class="lede">Work backwards from the income you want to the hourly rate and project quote that actually get you there — after expenses and tax.</p>
+    <div class="grid">
+      <div>
+        <label for="r-income">Target take-home income per year ($)</label>
+        <input id="r-income" type="number" min="0" step="1000" value="80000" inputmode="decimal">
+        <label for="r-expenses">Business expenses per year ($) <span class="hint">software, gear, insurance…</span></label>
+        <input id="r-expenses" type="number" min="0" step="500" value="6000" inputmode="decimal">
+        <label for="r-tax">Tax set-aside (%)</label>
+        <input id="r-tax" type="number" min="0" max="90" step="1" value="25" inputmode="decimal">
+        <label for="r-hours">Billable hours per week</label>
+        <input id="r-hours" type="number" min="1" max="80" step="1" value="25" inputmode="decimal">
+        <label for="r-weeks">Working weeks per year <span class="hint">after holidays &amp; sick days</span></label>
+        <input id="r-weeks" type="number" min="1" max="52" step="1" value="46" inputmode="decimal">
+        <label for="r-project">Project size to quote (hours)</label>
+        <input id="r-project" type="number" min="0" step="1" value="20" inputmode="decimal">
+        <label for="r-buffer">Buffer for revisions &amp; surprises (%)</label>
+        <input id="r-buffer" type="number" min="0" max="200" step="5" value="20" inputmode="decimal">
+      </div>
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="biglabel">Your minimum hourly rate</div>
+          <div class="big" id="r-hourly">$0</div>
+          <div class="rows">
+            <div class="row"><span>Day rate (8 hours)</span><b id="r-day">$0</b></div>
+            <div class="row"><span>Revenue you must bill per year</span><b id="r-revenue">$0</b></div>
+            <div class="row"><span>Billable hours per year</span><b id="r-billable">0</b></div>
+            <div class="row"><span>Quote for this project (with buffer)</span><b id="r-quote">$0</b></div>
+            <div class="row"><span>Quote at a 20% premium rate</span><b id="r-premium">$0</b></div>
+          </div>
+        </div>
+        <div class="formula"><b>How it works:</b> Required revenue = (target income + expenses) ÷ (1 − tax %). Hourly rate = required revenue ÷ (billable hours × working weeks). Project quote = rate × hours × (1 + buffer %). This is an estimate for planning, not tax or financial advice.</div>
+        <div class="cta">
+          <p><b>Keep the numbers straight all year.</b> Track income, quotes, invoices and your tax reserve in one spreadsheet built for freelancers.</p>
+          <a href="https://faasss.gumroad.com/l/wmmstz" target="_blank" rel="noopener">Get Freelancer Money OS — $14 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LEAD LEAK ============ -->
+  <section class="tool" id="tool-lead">
+    <h2>Lead Leak Calculator</h2>
+    <p class="lede">Slow or missing follow-up quietly drains revenue. Estimate how much — with every assumption shown, so you can judge it yourself.</p>
+    <div class="grid">
+      <div>
+        <label for="l-leads">New leads per month</label>
+        <input id="l-leads" type="number" min="0" step="1" value="40" inputmode="decimal">
+        <label for="l-close">Current close rate (%)</label>
+        <input id="l-close" type="number" min="0" max="100" step="1" value="20" inputmode="decimal">
+        <label for="l-deal">Average deal value ($)</label>
+        <input id="l-deal" type="number" min="0" step="50" value="1500" inputmode="decimal">
+        <label for="l-nofollow">Leads that never get a follow-up (%)</label>
+        <input id="l-nofollow" type="number" min="0" max="100" step="5" value="35" inputmode="decimal">
+        <label for="l-recovery">Of those, share a Day 0/2/5 follow-up could recover (%) <span class="hint">your assumption — try 10–30%</span></label>
+        <input id="l-recovery" type="number" min="0" max="100" step="5" value="20" inputmode="decimal">
+      </div>
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="biglabel">Estimated revenue leaking per year</div>
+          <div class="big" id="l-year">$0</div>
+          <div class="rows">
+            <div class="row"><span>Current revenue per month</span><b id="l-current">$0</b></div>
+            <div class="row"><span>Leads with no follow-up / month</span><b id="l-leaked">0</b></div>
+            <div class="row"><span>Extra deals recovered / month (est.)</span><b id="l-deals">0</b></div>
+            <div class="row"><span>Recoverable revenue / month (est.)</span><b id="l-month">$0</b></div>
+          </div>
+        </div>
+        <div class="formula"><b>Formula (estimate, not a promise):</b> Leaked leads = leads × no-follow-up %. Recovered deals = leaked leads × your recovery % × close rate. Recoverable revenue = recovered deals × average deal value. Change the recovery % to see a conservative and an optimistic case.</div>
+        <div class="cta">
+          <p><b>Plug the leak on autopilot.</b> A ready-made workflow that logs every lead, sends the welcome email, and follows up on Day 2 and Day 5 — with a step-by-step build guide.</p>
+          <a href="https://faasss.gumroad.com/l/vmwyrd" target="_blank" rel="noopener">Get the Lead Follow-Up Automation Pack — $29 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. RESUME ============ -->
+  <section class="tool" id="tool-resume">
+    <h2>Resume Bullet Checker</h2>
+    <p class="lede">Paste your resume bullets, one per line. Each is scored on strong action verbs, measurable results, and length — with concrete rewrite prompts. Only add numbers you can honestly verify.</p>
+    <div class="grid">
+      <div>
+        <label for="b-input">Your bullets <span class="hint">(one per line)</span></label>
+        <textarea id="b-input" placeholder="Example:&#10;Helped with reports for the sales team&#10;Built weekly dashboards for 12 reps, cutting prep time by 30%&#10;Responsible for answering customer emails"></textarea>
+        <button class="primary" id="b-check" type="button">Check my bullets</button>
+        <div class="formula"><b>Scoring:</b> starts with a strong action verb (40 pts) + includes a measurable result such as %, $, or a count (40 pts) + length of 8–25 words (20 pts). Weak openers like “responsible for” or “helped with” lose verb points. This is a writing aid, not a guarantee of interviews.</div>
+      </div>
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="biglabel">Overall score</div>
+          <div class="big" id="b-score">—</div>
+          <div class="scorebar"><div class="scorefill" id="b-fill"></div></div>
+          <div id="b-summary" style="color:var(--muted);font-size:14px">Paste bullets and press the button to see your score.</div>
+        </div>
+        <div id="b-results"></div>
+        <div class="cta">
+          <p><b>Want 120+ ready-to-adapt examples?</b> Quantified bullet templates for 7 role families, rewrite formulas, and a 15-minute self-audit worksheet.</p>
+          <a href="https://faasss.gumroad.com/l/ryyro" target="_blank" rel="noopener">Get the Resume Bullet Rewrite Pack — $9 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Estimates and examples are for planning only. Your inputs never leave this page.</footer>
+</div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var money = function(n){
+  if(!isFinite(n)) return "$0";
+  return "$" + Math.round(n).toLocaleString("en-US");
+};
+var num = function(id){
+  var v = parseFloat($(id).value);
+  return isFinite(v) && v > 0 ? v : 0;
+};
+
+/* Tabs */
+var tabBtns = document.querySelectorAll("nav.tabs button");
+tabBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    tabBtns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+    btn.setAttribute("aria-selected","true");
+    document.querySelectorAll("section.tool").forEach(function(s){ s.classList.remove("active"); });
+    $("tool-" + btn.getAttribute("data-tool")).classList.add("active");
+  });
+});
+
+/* 1. Rate calculator */
+function calcRate(){
+  var income = num("r-income"), expenses = num("r-expenses");
+  var tax = Math.min(num("r-tax"), 90) / 100;
+  var hours = num("r-hours"), weeks = num("r-weeks");
+  var project = num("r-project"), buffer = num("r-buffer") / 100;
+  var revenue = (income + expenses) / (1 - tax);
+  var billable = hours * weeks;
+  var hourly = billable > 0 ? revenue / billable : 0;
+  var quote = hourly * project * (1 + buffer);
+  $("r-hourly").textContent = money(hourly);
+  $("r-day").textContent = money(hourly * 8);
+  $("r-revenue").textContent = money(revenue);
+  $("r-billable").textContent = Math.round(billable).toLocaleString("en-US") + " hrs";
+  $("r-quote").textContent = money(quote);
+  $("r-premium").textContent = money(quote * 1.2);
+}
+["r-income","r-expenses","r-tax","r-hours","r-weeks","r-project","r-buffer"].forEach(function(id){
+  $(id).addEventListener("input", calcRate);
+});
+calcRate();
+
+/* 2. Lead leak calculator */
+function calcLead(){
+  var leads = num("l-leads");
+  var close = Math.min(num("l-close"), 100) / 100;
+  var deal = num("l-deal");
+  var noFollow = Math.min(num("l-nofollow"), 100) / 100;
+  var recovery = Math.min(num("l-recovery"), 100) / 100;
+  var current = leads * close * deal;
+  var leaked = leads * noFollow;
+  var deals = leaked * recovery * close;
+  var month = deals * deal;
+  $("l-year").textContent = money(month * 12);
+  $("l-current").textContent = money(current);
+  $("l-leaked").textContent = (Math.round(leaked * 10) / 10).toLocaleString("en-US");
+  $("l-deals").textContent = (Math.round(deals * 100) / 100).toLocaleString("en-US");
+  $("l-month").textContent = money(month);
+}
+["l-leads","l-close","l-deal","l-nofollow","l-recovery"].forEach(function(id){
+  $(id).addEventListener("input", calcLead);
+});
+calcLead();
+
+/* 3. Resume bullet checker */
+var STRONG = ["built","led","launched","cut","reduced","increased","grew","delivered","designed",
+  "automated","negotiated","won","shipped","created","developed","managed","trained","resolved",
+  "improved","streamlined","generated","saved","drove","owned","migrated","implemented",
+  "analyzed","wrote","sold","closed","recruited","mentored","redesigned","scaled","launched"];
+var WEAK = ["responsible for","helped","worked on","duties included","tasked with","assisted",
+  "involved in","participated","handled various","did ","was in charge"];
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function checkBullets(){
+  var lines = $("b-input").value.split("\n")
+    .map(function(s){ return s.replace(/^[\s•\-*]+/,"").trim(); })
+    .filter(function(s){ return s.length > 0; });
+  var box = $("b-results");
+  box.innerHTML = "";
+  if(lines.length === 0){
+    $("b-score").textContent = "—";
+    $("b-fill").style.width = "0";
+    $("b-summary").textContent = "Paste at least one bullet to get a score.";
+    return;
+  }
+  var total = 0, quantified = 0;
+  lines.forEach(function(line){
+    var lower = line.toLowerCase();
+    var words = lower.split(/\s+/).filter(Boolean);
+    var first = (words[0] || "").replace(/[^a-z]/g,"");
+    var tips = [], score = 0;
+    var weakHit = WEAK.some(function(w){ return lower.indexOf(w) === 0 || lower.indexOf(" " + w) > -1 && lower.indexOf(w) < 12; });
+    if(STRONG.indexOf(first) > -1 && !weakHit){
+      score += 40;
+      tips.push('<span class="ok">✓ Strong opening verb.</span>');
+    } else {
+      tips.push('<span class="bad">✗ Weak opener.</span> Start with a strong verb: Built, Led, Cut, Launched, Automated…');
+    }
+    var hasNumber = /(\d|%|\$)/.test(line);
+    if(hasNumber){
+      score += 40; quantified++;
+      tips.push('<span class="ok">✓ Measurable result included.</span>');
+    } else {
+      tips.push('<span class="warn">△ No measurable result.</span> Add a number you can verify: %, $, count, or time saved. Template: “[Verb] [what] for [scope], [result].”');
+    }
+    if(words.length >= 8 && words.length <= 25){
+      score += 20;
+      tips.push('<span class="ok">✓ Good length (' + words.length + ' words).</span>');
+    } else if(words.length < 8){
+      score += 8;
+      tips.push('<span class="warn">△ Too short (' + words.length + ' words).</span> Add scope: for whom, how many, how often.');
+    } else {
+      score += 8;
+      tips.push('<span class="warn">△ Too long (' + words.length + ' words).</span> Trim to one result per bullet, 25 words max.');
+    }
+    total += score;
+    var cls = score >= 80 ? "ok" : (score >= 50 ? "warn" : "bad");
+    var div = document.createElement("div");
+    div.className = "bullet";
+    div.innerHTML = '<div class="head"><span>' + esc(line) + '</span><span class="' + cls + '">' + score + '/100</span></div>' +
+      "<ul><li>" + tips.join("</li><li>") + "</li></ul>";
+    box.appendChild(div);
+  });
+  var avg = Math.round(total / lines.length);
+  $("b-score").textContent = avg + " / 100";
+  $("b-fill").style.width = avg + "%";
+  $("b-summary").textContent = lines.length + " bullet(s) checked · " + quantified + " of " + lines.length +
+    " include a measurable result. Aim for a strong verb + a verifiable number in every bullet.";
+}
+$("b-check").addEventListener("click", checkBullets);
+</script>
+</body>
+</html>
