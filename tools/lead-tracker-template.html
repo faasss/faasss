@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Freelance Lead Tracker Template — Columns, Follow-Up Dates, CSV Download</title>
+<meta name="description" content="A free lead tracker template for freelancers: the exact columns to track every lead, next follow-up date rules, and a one-click CSV you can open in Sheets or Excel.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/lead-tracker-template.html">
+<meta property="og:title" content="Free Freelance Lead Tracker Template">
+<meta property="og:description" content="Track every lead with a next follow-up date so none go silent. Free CSV download, no sign-up.">
+<meta property="og:type" content="article">
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--line:#243144;--text:#eef3f8;--muted:#9fb0c3;--accent:#ffb454;--accent2:#57d9a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 64px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:10px 0}
+h2{margin:34px 0 8px;font-size:22px}p,li{color:var(--muted)}p b,li b{color:var(--text)}
+a{color:var(--accent2)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--accent);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.scroll{overflow-x:auto}
+button.dl{background:var(--accent);color:#1a1206;border:0;font-weight:700;font-size:16px;padding:14px 24px;border-radius:10px;cursor:pointer;min-height:48px;margin-top:16px}
+.cta{margin-top:34px;background:#1a1409;border:1px solid #4a3814;border-radius:14px;padding:20px}
+.cta a.btn{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin:6px 8px 0 0}
+footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Free template · No sign-up</div>
+<h1>Freelance lead tracker template</h1>
+<p>Leads do not die because your price is wrong. They die because nobody wrote back on Day 2, Day 5, and Day 9. One table with a <b>next follow-up date</b> on every row fixes that. Here is the exact structure — download it as a CSV and open it in Google Sheets or Excel.</p>
+
+<h2>The columns that matter</h2>
+<div class="scroll"><table>
+<tr><th>Column</th><th>What goes in it</th><th>Why</th></tr>
+<tr><td><b>Lead name</b></td><td>Person or business</td><td>So follow-ups sound personal, not blasted</td></tr>
+<tr><td><b>Contact</b></td><td>Email or profile link</td><td>One click to write back</td></tr>
+<tr><td><b>Source</b></td><td>Referral, marketplace, website, social</td><td>Shows which channel actually brings work</td></tr>
+<tr><td><b>Need</b></td><td>What they asked for, one line</td><td>Your Day 5 email quotes this back</td></tr>
+<tr><td><b>Quoted price</b></td><td>The number you sent</td><td>Stops re-quoting from memory</td></tr>
+<tr><td><b>Stage</b></td><td>New / Quoted / Following up / Won / Lost / Later</td><td>One glance at your pipeline</td></tr>
+<tr><td><b>Last touch</b></td><td>Date of your last message</td><td>Drives the next date</td></tr>
+<tr><td><b>Next follow-up</b></td><td>Last touch + 2, then +3, then +4 days</td><td>The Day 2/5/9 rhythm, automatic</td></tr>
+<tr><td><b>Notes</b></td><td>One useful detail per lead</td><td>Fuel for a personal Day 5 idea</td></tr>
+</table></div>
+
+<button class="dl" id="dl">Download the CSV template</button>
+<p>Sample rows are marked as samples — delete them and add your own leads. Sort by <b>Next follow-up</b> every morning; anything due today gets an email before other work. Need the words? Use the free <a href="follow-up-email-templates.html">Day 2/5/9 follow-up email templates</a>, and see the whole flow in the <a href="demo.html">30-second live demo</a>.</p>
+
+<h2>Rules that keep it alive</h2>
+<ul>
+<li><b>Every lead gets a next date.</b> A row without one is a lead you have already lost.</li>
+<li><b>Three follow-ups, then park it.</b> After Day 9, move to Later and check in monthly.</li>
+<li><b>Log the reply the same day.</b> Two minutes now saves a confused email later.</li>
+</ul>
+
+<div class="cta">
+<p><b>Want it automated?</b> The bundle pairs this tracker with outreach scripts and a money tracker — or have the full system (form → table → reminders) set up in your own accounts.</p>
+<a class="btn" href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>
+<a class="btn" href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a>
+</div>
+<footer><a href="index.html">More free freelancer tools</a> · <a href="demo.html">Live demo</a></footer>
+</div>
+<script>
+document.getElementById("dl").addEventListener("click",function(){
+  var rows=[
+    ["Lead name","Contact","Source","Need","Quoted price","Stage","Last touch","Next follow-up","Notes"],
+    ["SAMPLE — Ana (bakery owner)","ana@example.com","Referral","Menu redesign","$300","Following up","","","Asked about weekend rush"],
+    ["SAMPLE — Ben (coach)","ben@example.com","Website","Landing page","$600","Quoted","","","Wants it before launch"]
+  ];
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="freelance-lead-tracker.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
