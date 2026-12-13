@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Freelance Invoice Generator — Fill, Total, Print to PDF (No Sign-Up)</title>
+<meta name="description" content="A free invoice generator for freelancers: add line items, tax and due date, see totals instantly, print or save as PDF. Plus copy-ready late payment reminder emails.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-invoice-generator.html">
+<meta property="og:title" content="Free Freelance Invoice Generator">
+<meta property="og:description" content="Fill in your invoice, totals calculate live, print to PDF. No sign-up, nothing uploaded.">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a freelance invoice include?","acceptedAnswer":{"@type":"Answer","text":"Your name and contact details, the client's name, a unique invoice number, issue date, due date, itemized services with quantities and rates, tax if applicable, the total due, and clear payment instructions."}},{"@type":"Question","name":"How do I politely chase a late invoice?","acceptedAnswer":{"@type":"Answer","text":"Send a short reminder on the due date, a firmer one 7 days later restating the amount and invoice number, and a final notice at 14 days naming a specific date and next step. Keep every message factual and attach the invoice again."}}]}</script>
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--line:#243144;--text:#eef3f8;--muted:#9fb0c3;--accent:#ffb454;--accent2:#57d9a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 64px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:10px 0}
+h2{margin:34px 0 8px;font-size:22px}p,li{color:var(--muted)}p b,li b{color:var(--text)}
+a{color:var(--accent2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:6px;text-align:left}th{color:var(--accent);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+td input{padding:8px}.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totals{margin-top:16px;text-align:right;font-size:17px}.totals .grand{font-size:24px;font-weight:800;color:var(--accent)}
+button.act{background:var(--accent);color:#1a1206;border:0;font-weight:700;font-size:16px;padding:14px 24px;border-radius:10px;cursor:pointer;min-height:48px;margin:16px 8px 0 0}
+button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line);font-weight:700;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:48px;margin-top:16px}
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.tpl pre{white-space:pre-wrap;font-family:inherit;color:var(--muted);margin:8px 0}
+.tpl button{background:var(--accent2);color:#06251a;border:0;font-weight:700;padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px}
+.cta{margin-top:34px;background:#1a1409;border:1px solid #4a3814;border-radius:14px;padding:20px}
+.cta a.btn{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin:6px 8px 0 0}
+footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
+@media print{body{background:#fff;color:#111}.no-print{display:none!important}p,li{color:#333}input,textarea{background:#fff;border-color:#ccc;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Free tool · No sign-up · Nothing uploaded</div>
+<h1>Freelance invoice generator</h1>
+<p>Fill in the fields, totals calculate as you type, then print or save as PDF and send it. Everything runs in your browser — your numbers never leave this page. A clear invoice with a <b>specific due date</b> gets paid faster than a vague one: name the date, itemize the work, and state exactly how to pay.</p>
+
+<div class="grid">
+<div><label>Your name / business</label><input id="from" placeholder="e.g. Alex Rivera Studio"></div>
+<div><label>Client name</label><input id="to" placeholder="e.g. Brightpath Coaching LLC"></div>
+<div><label>Invoice number</label><input id="num" placeholder="e.g. INV-2026-014"></div>
+<div><label>Currency symbol</label><input id="cur" value="$" maxlength="3"></div>
+<div><label>Issue date</label><input id="issue" type="date"></div>
+<div><label>Due date</label><input id="due" type="date"></div>
+</div>
+
+<h2>Line items</h2>
+<table>
+<tr><th>Description</th><th style="width:90px">Qty</th><th style="width:120px">Rate</th><th style="width:120px;text-align:right">Amount</th></tr>
+<tbody id="rows"></tbody>
+</table>
+<button class="ghost no-print" onclick="addRow()">+ Add line item</button>
+
+<div class="grid">
+<div><label>Tax % (0 if none)</label><input id="tax" type="number" value="0" min="0" step="0.1" oninput="calc()"></div>
+<div><label>Payment instructions</label><input id="pay" placeholder="e.g. Bank transfer to … / PayPal: you@example.com"></div>
+</div>
+<label>Notes (optional)</label>
+<textarea id="notes" rows="2" placeholder="e.g. Thank you — payment within 14 days keeps the next milestone on schedule."></textarea>
+
+<div class="totals">
+<div>Subtotal: <span id="sub" class="amt">$0.00</span></div>
+<div>Tax: <span id="taxamt" class="amt">$0.00</span></div>
+<div class="grand">Total due: <span id="grand">$0.00</span></div>
+</div>
+<button class="act no-print" onclick="window.print()">Print / Save as PDF</button>
+
+<h2 class="no-print">Late payment reminder emails (copy-ready)</h2>
+<p class="no-print">Most late invoices are forgotten, not refused. Send a short reminder on the due date, a firmer one at day 7, and a final notice at day 14 — always restating the amount, invoice number, and attaching the invoice again.</p>
+
+<div class="tpl no-print"><b>Due date — friendly nudge</b>
+<pre id="t1">Subject: Invoice [number] due today — [amount]
+
+Hi [name], a quick note that invoice [number] for [amount] is due today. It is attached again for convenience, and payment details are on the invoice. Thanks!
+[your name]</pre>
+<button onclick="copyTpl('t1',this)">Copy</button></div>
+
+<div class="tpl no-print"><b>Day 7 — firmer</b>
+<pre id="t2">Subject: Reminder: invoice [number] is 7 days overdue — [amount]
+
+Hi [name], invoice [number] for [amount] was due on [date] and is still open. Could you confirm when payment will be sent? If anything on the invoice looks wrong, tell me today and I will fix it right away.
+[your name]</pre>
+<button onclick="copyTpl('t2',this)">Copy</button></div>
+
+<div class="tpl no-print"><b>Day 14 — final notice</b>
+<pre id="t3">Subject: Final notice: invoice [number] — [amount] overdue 14 days
+
+Hi [name], invoice [number] for [amount] is now 14 days overdue. Please pay by [specific date]. Work on [project] pauses until this is settled, per our agreement. If you are facing a cash-flow issue, reply today and we can agree a payment date in writing.
+[your name]</pre>
+<button onclick="copyTpl('t3',this)">Copy</button></div>
+
+<h2 class="no-print">What a complete invoice includes</h2>
+<ul class="no-print">
+<li><b>Unique invoice number</b> — so both sides can reference it in every reminder.</li>
+<li><b>Issue date and a specific due date</b> — "Net 14" plus the actual calendar date.</li>
+<li><b>Itemized work</b> — what was delivered, quantity, and rate. Vague totals invite disputes.</li>
+<li><b>Payment instructions on the invoice itself</b> — never make the client ask how to pay.</li>
+<li><b>A tracking habit</b> — log every invoice with its due date and next reminder date, so chasing is a system, not a mood.</li>
+</ul>
+
+<div class="cta no-print">
+<b>Track invoices, leads, and follow-ups in one sheet</b>
+<p>The Freelancer Money OS ($14) puts income, invoices, expenses, and follow-up dates in one ready-made spreadsheet, so overdue money surfaces before it becomes a problem. The $49 bundle adds the outreach scripts and follow-up automation templates.</p>
+<a class="btn" href="https://faasss.gumroad.com/l/wmmstz">Freelancer Money OS — $14</a>
+<a class="btn" href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>
+</div>
+
+<p class="no-print">More free tools: <a href="index.html">all tools</a> · <a href="follow-up-email-templates.html">follow-up email templates</a> · <a href="lead-tracker-template.html">lead tracker template</a> · <a href="demo.html">lead follow-up demo</a></p>
+<footer>Free tools by faasss · Sample text only — adapt to your own terms and local tax rules.</footer>
+</div>
+<script>
+function addRow(desc,qty,rate){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><input class="d" placeholder="Service delivered"></td>'+
+  '<td><input class="q" type="number" min="0" step="0.5" value="'+(qty||1)+'" oninput="calc()"></td>'+
+  '<td><input class="r" type="number" min="0" step="0.01" value="'+(rate||'')+'" placeholder="0.00" oninput="calc()"></td>'+
+  '<td class="amt line">$0.00</td>';
+  if(desc)tr.querySelector('.d').value=desc;
+  document.getElementById('rows').appendChild(tr);calc();
+}
+function money(n){return document.getElementById('cur').value+(Math.round(n*100)/100).toFixed(2)}
+function calc(){
+  var sub=0,rows=document.querySelectorAll('#rows tr');
+  rows.forEach(function(tr){
+    var q=parseFloat(tr.querySelector('.q').value)||0,r=parseFloat(tr.querySelector('.r').value)||0;
+    var a=q*r;sub+=a;tr.querySelector('.line').textContent=money(a);
+  });
+  var taxPct=parseFloat(document.getElementById('tax').value)||0,tax=sub*taxPct/100;
+  document.getElementById('sub').textContent=money(sub);
+  document.getElementById('taxamt').textContent=money(tax);
+  document.getElementById('grand').textContent=money(sub+tax);
+}
+function copyTpl(id,btn){
+  var t=document.getElementById(id).textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)})}
+}
+document.getElementById('cur').addEventListener('input',calc);
+var today=new Date(),due=new Date(Date.now()+14*864e5);
+function iso(d){return d.toISOString().slice(0,10)}
+document.getElementById('issue').value=iso(today);
+document.getElementById('due').value=iso(due);
+addRow('',1,'');addRow('',1,'');
+</script>
+</body>
+</html>
