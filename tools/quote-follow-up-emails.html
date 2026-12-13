@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Follow-Up Email Generator for Freelancers (Free)</title>
+<meta name="description" content="Free quote follow-up email generator: turn a sent quote into Day 2, Day 5 and Day 9 follow-up emails that get a yes, a no, or a real objection you can answer.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/quote-follow-up-emails.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How soon should a freelancer follow up on a quote?","acceptedAnswer":{"@type":"Answer","text":"Send the first follow-up two days after the quote, while the conversation is still fresh. Follow again on Day 5 with one useful detail, and on Day 9 with a short close-the-loop message. Three touches over nine days is persistent without being pushy."}},{"@type":"Question","name":"What should a quote follow-up email say?","acceptedAnswer":{"@type":"Answer","text":"Restate the outcome in one line, give one concrete next step with a date, and make replying easy: a yes, a no, or the one thing holding them back. Never send a bare 'just checking in' with no new information."}},{"@type":"Question","name":"What if the client never replies to the quote?","acceptedAnswer":{"@type":"Answer","text":"After the Day 9 close-the-loop email, stop chasing and move the lead to a monthly check-in list. Silence usually means timing or budget, not rejection, and a polite close keeps the door open for the next project."}}]}</script>
+</head><body>
+<h1>Quote follow-up email generator</h1>
+<p>Most quotes do not die on price. They die in silence, because nobody followed up. Fill in your quote below and get three ready-to-send follow-up emails: Day 2 (gentle nudge), Day 5 (add one useful detail), Day 9 (close the loop). Free, no sign-up. The names below are sample data — replace them with your client's.</p>
+<label>Client first name</label><input id="name" value="Alex">
+<label>Project (one line)</label><input id="project" value="a five-page website redesign">
+<label>Quote amount</label><input id="amount" value="$1,200">
+<label>Start date you can offer</label><input id="start" value="next Monday">
+<label>One useful detail for Day 5 (a result, a deadline, a slot)</label><input id="detail" value="I have one build slot left this month, and it closes Friday">
+<label>Your name</label><input id="me" value="Sam">
+<button onclick="gen()">Generate the three emails</button>
+<div class="out" id="out"></div>
+<h2>Why three emails, why these days</h2>
+<p>Day 2 catches the client while your quote is still on their desk. Day 5 earns a second look by adding information instead of repeating yourself. Day 9 gives them a clean way to say no — and a surprising share reply at exactly that point, because the decision finally feels small. After Day 9, stop: move the lead to a monthly check-in instead of chasing.</p>
+<p>Want the full system — lead tracker, follow-up templates, invoice and contract pack in one place? <a href="https://faasss.gumroad.com/l/ghjuw">Get the Freelancer Money OS bundle ($49)</a>, or the <a href="https://faasss.gumroad.com/l/bzffpi">client outreach scripts pack ($19)</a>. Prefer it installed for you? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you lead follow-up setup ($249)</a>.</p>
+<p><a href="index.html">← All free freelancer tools</a> · <a href="follow-up-email-templates.html">Day 2/5/9 lead follow-up templates</a> · <a href="freelance-proposal-template.html">Proposal template generator</a></p>
+<script>
+function gen(){
+ var n=document.getElementById('name').value||'there',p=document.getElementById('project').value,a=document.getElementById('amount').value,s=document.getElementById('start').value,d=document.getElementById('detail').value,m=document.getElementById('me').value;
+ var e1='Subject: Quick note on the quote for '+p+'\n\nHi '+n+',\n\nFloating this back to the top of your inbox. The quote for '+p+' came to '+a+', and I can still start '+s+' if that timing works.\n\nWant me to hold that start date, or is another week better?\n\n— '+m;
+ var e2='Subject: One detail on '+p+'\n\nHi '+n+',\n\nOne thing worth knowing before you decide: '+d+'.\n\nThe quote ('+a+') covers the full scope we discussed — no extras appear later. If budget is the blocker, tell me the number you need and I will tell you honestly what fits inside it.\n\n— '+m;
+ var e3='Subject: Should I close the file on '+p+'?\n\nHi '+n+',\n\nI have not heard back, so I will assume the timing is not right and close the file on '+p+' for now. No hard feelings at all.\n\nIf it comes back to life later, reply to this email and I will pick it up from here — the quote stays good for 30 days.\n\nThanks for considering it,\n'+m;
+ document.getElementById('out').innerHTML='<h3>Day 2 — gentle nudge</h3><pre id="t1"></pre><button onclick="cp(\'t1\')">Copy Day 2</button><h3>Day 5 — add one useful detail</h3><pre id="t2"></pre><button onclick="cp(\'t2\')">Copy Day 5</button><h3>Day 9 — close the loop</h3><pre id="t3"></pre><button onclick="cp(\'t3\')">Copy Day 9</button>';
+ document.getElementById('t1').textContent=e1;document.getElementById('t2').textContent=e2;document.getElementById('t3').textContent=e3;
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent);}
+gen();
+</script>
+</body></html>
