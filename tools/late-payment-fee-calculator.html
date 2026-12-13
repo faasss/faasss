@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Late Payment Fee Calculator + Reminder Emails (Free)</title>
+<meta name="description" content="Free late payment fee calculator for freelancers: enter invoice amount, due date and monthly late fee, get the exact amount owed today plus polite Day 1, Day 7 and Day 14 reminder emails you can copy.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/late-payment-fee-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}.big{font-size:1.5em;font-weight:800}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much late fee can a freelancer charge?","acceptedAnswer":{"@type":"Answer","text":"A common term is 1% to 1.5% per month on the overdue balance, stated in your contract and invoice before work starts. Rules vary by place, so check local limits."}},{"@type":"Question","name":"When should I send a late payment reminder?","acceptedAnswer":{"@type":"Answer","text":"Send a friendly note the day after the due date, a firmer one at Day 7 with the fee amount, and a final notice at Day 14 stating the next step."}}]}</script>
+</head><body>
+<h1>Freelance late payment fee calculator</h1>
+<p>Invoice overdue? Enter the numbers. You get the exact amount owed today and three copy-ready reminder emails — polite, firm, and final. Free, no signup, nothing leaves your browser.</p>
+<label>Invoice amount ($)</label><input id="amt" type="number" value="1200" min="0">
+<label>Due date</label><input id="due" type="date">
+<label>Late fee (% per month, as stated in your contract)</label><input id="rate" type="number" value="1.5" step="0.1" min="0">
+<label>Client name (for the emails)</label><input id="client" type="text" placeholder="e.g. Sarah">
+<label>Invoice number</label><input id="inv" type="text" placeholder="e.g. INV-1042">
+<div class="out" id="result"></div>
+<h2>Reminder emails (copy and send)</h2>
+<h3>Day 1 — friendly</h3><pre id="e1"></pre><button onclick="cp('e1')">Copy Day 1 email</button>
+<h3>Day 7 — firm, with the fee</h3><pre id="e2"></pre><button onclick="cp('e2')">Copy Day 7 email</button>
+<h3>Day 14 — final notice</h3><pre id="e3"></pre><button onclick="cp('e3')">Copy Day 14 email</button>
+<p><small>Example numbers above are illustrative. This page is a calculator, not legal advice; late-fee limits vary by jurisdiction. Only charge a fee your contract and invoice actually stated.</small></p>
+<h2>Stop chasing payments by hand</h2>
+<p>The reminders above work. Sending them on time, every time, is the hard part. See the <a href="demo.html">30-second follow-up system demo</a>, grab the <a href="freelance-invoice-generator.html">free invoice generator</a>, or get the full kit — scripts, tracker and reminders — in the <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle ($49)</a>. Prefer it installed for you? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup ($249, limited spots)</a>.</p>
+<p><a href="./">← All free freelancer tools</a> · <a href="follow-up-email-templates.html">Follow-up email templates</a> · <a href="lead-tracker-template.html">Lead tracker template</a> · <a href="freelance-contract-template.html">Contract template</a> · <a href="freelance-proposal-template.html">Proposal template</a></p>
+<script>
+const $=id=>document.getElementById(id);
+const d=new Date();d.setDate(d.getDate()-10);$('due').value=d.toISOString().slice(0,10);
+function money(n){return '$'+n.toFixed(2)}
+function calc(){
+ const amt=parseFloat($('amt').value)||0,rate=parseFloat($('rate').value)||0;
+ const due=new Date($('due').value+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);
+ const days=Math.max(0,Math.round((today-due)/86400000));
+ const fee=amt*(rate/100)*(days/30),total=amt+fee;
+ const name=$('client').value||'there',inv=$('inv').value||'the invoice';
+ $('result').innerHTML='<div class="big">'+money(total)+' owed today</div><p>'+days+' day(s) overdue · original '+money(amt)+' · late fee so far '+money(fee)+' ('+rate+'%/month, pro-rated daily) · fee grows by '+money(amt*(rate/100)/30)+' per day.</p>';
+ $('e1').textContent='Hi '+name+',\n\nFriendly heads-up: '+inv+' for '+money(amt)+' was due yesterday. If it is already on its way, ignore this. If not, a payment this week keeps everything on schedule.\n\nThanks!';
+ $('e2').textContent='Hi '+name+',\n\nFollowing up on '+inv+': '+money(amt)+' is now 7 days overdue. Per our agreement a late fee of '+rate+'% per month applies, so the balance today is '+money(total)+'.\n\nCould you confirm the payment date? If something is blocking it, tell me and we will sort it out.';
+ $('e3').textContent='Hi '+name+',\n\nFinal notice on '+inv+': the balance is '+money(total)+' and 14 days overdue. Please pay by the end of this week so I do not need to pause current work or escalate collection.\n\nIf you have already paid, send me the confirmation and I will close this out.';
+}
+function cp(id){navigator.clipboard.writeText($(id).textContent)}
+['amt','due','rate','client','inv'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script></body></html>
