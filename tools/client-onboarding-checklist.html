@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Client Onboarding Checklist + Welcome Email Generator (Free)</title>
+<meta name="description" content="Free client onboarding checklist generator for freelancers: enter the project basics and get a ready-to-send welcome email, kickoff checklist and Day 0/2/5/9 follow-up plan you can copy.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/client-onboarding-checklist.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a freelance client onboarding checklist include?","acceptedAnswer":{"@type":"Answer","text":"A signed agreement, deposit paid, access and assets collected, one named contact, agreed deliverables and exclusions, revision rounds, payment milestones, and a kickoff date with the first checkpoint."}},{"@type":"Question","name":"When should a freelancer send a welcome email?","acceptedAnswer":{"@type":"Answer","text":"The same day the deposit clears (Day 0). It confirms scope, lists exactly what you need from the client, and sets the next checkpoint so the project never starts cold."}},{"@type":"Question","name":"How do I stop onboarding from stalling?","acceptedAnswer":{"@type":"Answer","text":"Use a fixed rhythm: Day 0 welcome email, Day 2 asset reminder, Day 5 short check-in with a sample or outline, Day 9 clear next-step message with a reply-by date."}}]}</script>
+</head><body>
+<h1>Freelance client onboarding checklist + welcome email</h1>
+<p>Most projects stall before they start: missing logins, unclear scope, no named contact. Fill in the basics and get a welcome email, a kickoff checklist, and a Day 0/2/5/9 plan you can copy. Free, no sign-up. Sample values are examples only — replace them with your real project.</p>
+<label>Your name</label><input id="you" value="Alex (sample)">
+<label>Client name</label><input id="client" value="Jordan (sample)">
+<label>Project</label><input id="project" value="Landing page redesign (sample)">
+<label>Deliverables (one per line)</label><textarea id="deliv" rows="3">Homepage design
+Mobile layout
+Handover notes</textarea>
+<label>What you need from the client (one per line)</label><textarea id="needs" rows="3">Logo files
+Current site login
+Brand colors</textarea>
+<label>Deposit %</label><input id="dep" type="number" value="50">
+<label>Kickoff date</label><input id="kick" type="date">
+<label>First checkpoint</label><input id="check" value="First draft review call">
+<button onclick="gen()">Generate checklist + email</button>
+<div class="out" id="out" style="display:none">
+<h2>Welcome email (Day 0 — send when the deposit clears)</h2><pre id="email"></pre>
+<button onclick="copy('email')">Copy email</button>
+<h2>Kickoff checklist</h2><pre id="list"></pre>
+<button onclick="copy('list')">Copy checklist</button>
+<h2>Day 0/2/5/9 onboarding rhythm</h2><pre id="plan"></pre>
+<button onclick="copy('plan')">Copy plan</button>
+</div>
+<h2>Keep the whole pipeline in one place</h2>
+<p>Onboarding is one step. The <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle ($49)</a> packs outreach scripts, the follow-up automation kit and the money tracker together, and the <a href="https://faasss.gumroad.com/l/bzffpi">client outreach scripts pack ($19)</a> covers the messages before and after kickoff. Want it set up inside your own accounts instead? See the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup ($249, limited slots)</a> or try the <a href="demo.html">free interactive demo</a> first.</p>
+<p>Related free tools: <a href="freelance-proposal-template.html">proposal generator</a> · <a href="freelance-contract-template.html">contract template</a> · <a href="follow-up-email-templates.html">Day 2/5/9 follow-up templates</a> · <a href="index.html">all free tools</a></p>
+<script>
+function lines(id){return document.getElementById(id).value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function gen(){
+ var you=document.getElementById('you').value||'Me',cl=document.getElementById('client').value||'there',
+ pr=document.getElementById('project').value||'your project',dep=document.getElementById('dep').value||'50',
+ kick=document.getElementById('kick').value||'(date to confirm)',chk=document.getElementById('check').value||'first checkpoint',
+ d=lines('deliv'),n=lines('needs');
+ document.getElementById('email').textContent=
+'Subject: Welcome aboard — '+pr+' kickoff\n\nHi '+cl+',\n\nThanks for getting started. Once the '+dep+'% deposit clears, we kick off on '+kick+'.\n\nWhat you will get:\n'+d.map(x=>'- '+x).join('\n')+'\n\nWhat I need from you before kickoff:\n'+n.map(x=>'- '+x).join('\n')+'\n\nFirst checkpoint: '+chk+'. I will send a short update at each step, and anything outside the list above we agree in writing before I start it.\n\nReply to this email with the items above, or tell me if anything looks off.\n\n— '+you;
+ document.getElementById('list').textContent=
+'CLIENT ONBOARDING CHECKLIST — '+pr+'\n[ ] Agreement signed (scope, exclusions, revision rounds)\n[ ] '+dep+'% deposit received\n[ ] One named contact on the client side\n[ ] Assets/access collected:\n'+n.map(x=>'    [ ] '+x).join('\n')+'\n[ ] Deliverables confirmed:\n'+d.map(x=>'    [ ] '+x).join('\n')+'\n[ ] Kickoff date set: '+kick+'\n[ ] First checkpoint booked: '+chk+'\n[ ] Payment milestones + late fee term in writing\n[ ] Project folder + tracker row created';
+ document.getElementById('plan').textContent=
+'Day 0: Welcome email sent (above) + checklist opened.\nDay 2: Friendly reminder for any missing items: '+n.join(', ')+'.\nDay 5: Short check-in with an outline/sample so '+cl+' sees progress.\nDay 9: Clear next-step message: confirm '+chk+' or pick a new date — reply-by date included.';
+ document.getElementById('out').style.display='block';
+}
+function copy(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+</script>
+</body></html>
