@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菜单价目表生成器（免费）- 商家价目表一键排版</title>
+<meta name="description" content="免费菜单价目表生成器：填店名和项目价格，一键生成可打印价目表，适合小店、摊位、工作室。">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/menu-price-list-zh.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#fff;border:2px solid #14532d;border-radius:12px;padding:24px;margin:18px 0}.row{display:flex;justify-content:space-between;border-bottom:1px dotted #b8c2cc;padding:8px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}@media print{button,input,textarea,label{display:none}}</style>
+</head><body>
+<h1>菜单价目表生成器</h1>
+<p>填店名和项目（一行一项，格式：名称 价格），生成可打印价目表。免费，无需注册。下方为示例数据。</p>
+<label>店名</label><input id="shop" value="示例小店">
+<label>项目（一行一项）</label><textarea id="items" rows="6">招牌套餐 29元
+单人简餐 19元
+加料小吃 9元
+饮品 6元</textarea>
+<button onclick="gen()">生成价目表</button><button onclick="window.print()">打印</button>
+<div class="out"><h2 id="title" style="text-align:center"></h2><div id="list"></div><p style="text-align:center">欢迎光临 · 价格以店内公示为准</p></div>
+<p>想要整套设计（海报+价目+桌贴）或客户跟进话术：<a href="demo-zh.html">客户跟进演示</a> · <a href="quote-follow-up-zh.html">报价跟进话术</a> · <a href="index.html">全部免费工具</a></p>
+<script>
+function gen(){
+document.getElementById('title').textContent=document.getElementById('shop').value;
+var lines=document.getElementById('items').value.split('\n').filter(function(s){return s.trim()});
+document.getElementById('list').innerHTML=lines.map(function(s){
+var p=s.trim().split(/\s+/);var price=p.pop();var name=p.join(' ');
+return '<div class="row"><span>'+name+'</span><strong>'+price+'</strong></div>';
+}).join('');
+}
+gen();
+</script></body></html>
