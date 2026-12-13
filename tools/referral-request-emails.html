@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referral &amp; Testimonial Request Email Generator for Freelancers (Free)</title>
+<meta name="description" content="Free referral request email generator: ask a happy client for a testimonial and one introduction, with three ready-to-send emails timed to delivery day, Day 7 and Day 30.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/referral-request-emails.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should a freelancer ask for a referral?","acceptedAnswer":{"@type":"Answer","text":"Ask on delivery day, while the result is fresh, then once more about a week later with the testimonial attached, and again around Day 30 with a specific kind of client in mind. Three short asks over a month beats one big ask."}},{"@type":"Question","name":"How do I ask for a testimonial without sounding pushy?","acceptedAnswer":{"@type":"Answer","text":"Make it effortless: offer two or three starter sentences they can edit, keep it to one short paragraph, and give them an easy no. Most happy clients say yes when the writing is already done for them."}},{"@type":"Question","name":"What kind of referral should I ask for?","acceptedAnswer":{"@type":"Answer","text":"Ask for one specific kind of person, not 'anyone who needs help'. A named profile — for example another clinic owner opening a second location — is far easier to picture and introduce."}}]}</script>
+</head><body>
+<h1>Referral &amp; Testimonial Request Email Generator</h1>
+<p>A finished project is your cheapest source of the next one — if you ask while the client is still pleased. Fill in the project and get three ready-to-send emails: delivery day (testimonial), Day 7 (one introduction), Day 30 (specific-profile reminder). Free, no sign-up, runs in your browser.</p>
+<label>Client name</label><input id="client" value="Sarah (sample)">
+<label>What you delivered</label><input id="delivered" value="a new booking page that cut phone bookings in half (sample)">
+<label>Result they mentioned</label><input id="result" value="front desk finally has quiet mornings (sample)">
+<label>Kind of client you want introduced to</label><input id="profile" value="another clinic owner opening a second location (sample)">
+<label>Your name</label><input id="me" value="Alex (sample)">
+<button onclick="gen()">Generate the 3 emails</button>
+<div id="out"></div>
+<script>
+function gen(){
+ var c=document.getElementById('client').value,d=document.getElementById('delivered').value,r=document.getElementById('result').value,p=document.getElementById('profile').value,m=document.getElementById('me').value;
+ var e1="Subject: Glad it landed — one small favour?\n\nHi "+c+",\n\nReally pleased "+d+" is live, and that "+r+".\n\nWould you be open to a two-sentence testimonial I can put on my site? To save you the blank page, here is a draft you can edit or scrap:\n\n\"Working with "+m+" was straightforward from quote to launch. We got "+d+", and the difference showed up within the first week.\"\n\nNo pressure at all if timing is bad — a yes, a no, or edits are all helpful.\n\nThanks,\n"+m;
+ var e2="Subject: One introduction?\n\nHi "+c+",\n\nThanks again for the kind words. One more small ask: do you know "+p+"? That is exactly the kind of project I do best, and an introduction from you would mean a lot.\n\nHappy to write the intro line for you — you would only need to forward it.\n\nEither way, thanks for trusting me with the work.\n\n"+m;
+ var e3="Subject: Still taking on one project this month\n\nHi "+c+",\n\nQuick note: I have room for one more project this month. If "+p+" comes to mind, I would love an introduction — and I will take especially good care of anyone you send my way.\n\nHope things are still running smoothly on your end.\n\n"+m;
+ var h='';
+ [['Delivery day — testimonial ask',e1],['Day 7 — one introduction',e2],['Day 30 — specific-profile reminder',e3]].forEach(function(x,i){
+  h+='<div class="out"><h2>'+x[0]+'</h2><pre id="e'+i+'">'+x[1].replace(/</g,'&lt;')+'</pre><button onclick="navigator.clipboard.writeText(document.getElementById(\'e'+i+'\').innerText)">Copy email</button></div>';
+ });
+ document.getElementById('out').innerHTML=h;
+}
+gen();
+</script>
+<h2>Why three emails, not one</h2>
+<p>Delivery day captures the testimonial while enthusiasm peaks. Day 7 converts that goodwill into one named introduction. Day 30 catches the client who meant to reply and forgot. Each email asks for exactly one thing and gives an easy no, so the relationship stays intact either way.</p>
+<p>Want the full system — lead tracker, follow-up scripts, invoice and contract templates in one bundle? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a>. Prefer it set up inside your own accounts, tested end to end? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you lead follow-up setup — $249</a>. New here? Start with the <a href="demo.html">30-second demo</a> or the <a href="index.html">free tools index</a>.</p>
+</body></html>
