@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Freelance Contract Template Generator — Scope, Payment, Revisions (No Sign-Up)</title>
+<meta name="description" content="Generate a plain-English freelance service agreement in your browser: scope, deliverables, fee, deposit, revision rounds, late fee and ownership. Copy or print to PDF. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-contract-template.html">
+<meta property="og:title" content="Free Freelance Contract Template Generator">
+<meta property="og:description" content="Fill in the blanks, get a clear service agreement with deposit, revision limits and a late-fee clause. No sign-up.">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a freelance contract include?","acceptedAnswer":{"@type":"Answer","text":"The parties, the exact scope and deliverables, what is excluded, the fee and deposit, payment terms and late fee, the number of included revision rounds, who owns the final work and when ownership transfers, confidentiality, and how either side can end the agreement."}},{"@type":"Question","name":"Should freelancers ask for a deposit?","acceptedAnswer":{"@type":"Answer","text":"A deposit of 30 to 50 percent before work starts filters out unserious clients and covers your reserved time. State the deposit amount, when the balance is due, and that final files transfer after full payment."}}]}</script>
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--line:#243144;--text:#eef3f8;--muted:#9fb0c3;--accent:#ffb454;--accent2:#57d9a3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 64px}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:10px 0}
+h2{margin:34px 0 8px;font-size:22px}p,li{color:var(--muted)}p b,li b{color:var(--text)}
+a{color:var(--accent2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font-size:15px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px;white-space:pre-wrap;font-size:15px;color:var(--text)}
+button.act{background:var(--accent);color:#1a1206;border:0;font-weight:700;font-size:16px;padding:14px 24px;border-radius:10px;cursor:pointer;min-height:48px;margin:16px 8px 0 0}
+button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line);font-weight:700;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:48px;margin-top:16px}
+.cta{margin-top:34px;background:#1a1409;border:1px solid #4a3814;border-radius:14px;padding:20px}
+.cta a.btn{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin:6px 8px 0 0}
+footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
+@media print{body{background:#fff;color:#111}.no-print{display:none!important}p,li{color:#333}.out{background:#fff;border:0;color:#111;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Free tool · No sign-up · Nothing uploaded</div>
+<h1>Freelance contract template generator</h1>
+<p>Most freelance disputes come from three blanks nobody filled in: <b>what exactly is included</b>, <b>when money moves</b>, and <b>how many revision rounds</b> the fee covers. Fill the fields below and get a plain-English agreement that names all three — plus a deposit, a late fee, and ownership that transfers only after full payment. Everything runs in your browser.</p>
+
+<div class="grid no-print">
+<div><label>Your name / business (Contractor)</label><input id="me" placeholder="e.g. Alex Rivera Studio" oninput="gen()"></div>
+<div><label>Client name (Client)</label><input id="client" placeholder="e.g. Brightpath Coaching LLC" oninput="gen()"></div>
+<div><label>Service (one line)</label><input id="service" placeholder="e.g. Brand identity design" oninput="gen()"></div>
+<div><label>Start date</label><input id="start" type="date" oninput="gen()"></div>
+</div>
+<label class="no-print">Deliverables (one per line — be specific)</label>
+<textarea class="no-print" id="deliv" rows="4" placeholder="e.g.&#10;Primary logo + 2 variations (SVG, PNG)&#10;Color palette and type sheet (PDF)&#10;Social profile kit (6 templates)" oninput="gen()"></textarea>
+<label class="no-print">Explicitly NOT included (one per line)</label>
+<textarea class="no-print" id="excl" rows="2" placeholder="e.g.&#10;Copywriting&#10;Print production or ad spend" oninput="gen()"></textarea>
+<div class="grid no-print">
+<div><label>Total fee</label><input id="fee" placeholder="e.g. $1,800" oninput="gen()"></div>
+<div><label>Deposit % before work starts</label><input id="dep" type="number" value="50" min="0" max="100" oninput="gen()"></div>
+<div><label>Balance due</label><select id="bal" onchange="gen()"><option>on delivery</option><option>within 7 days of delivery</option><option>within 14 days of delivery</option><option>within 30 days of delivery</option></select></div>
+<div><label>Included revision rounds</label><input id="rev" type="number" value="2" min="0" oninput="gen()"></div>
+<div><label>Late fee (% per month)</label><input id="late" type="number" value="1.5" min="0" step="0.1" oninput="gen()"></div>
+<div><label>Extra revision round fee</label><input id="extra" placeholder="e.g. $150 per round" oninput="gen()"></div>
+</div>
+
+<div class="out" id="out"></div>
+<button class="act no-print" onclick="copyOut(this)">Copy agreement</button>
+<button class="ghost no-print" onclick="window.print()">Print / Save as PDF</button>
+
+<h2 class="no-print">The three clauses that prevent most disputes</h2>
+<ul class="no-print">
+<li><b>Scope with exclusions.</b> "Logo design" invites "while you're at it…" — a deliverables list plus an explicit not-included list turns extra asks into paid change requests instead of arguments.</li>
+<li><b>Deposit + ownership on full payment.</b> A 30–50% deposit reserves your calendar; final files and usage rights transfer only when the balance clears. That single sentence is your strongest late-payment protection.</li>
+<li><b>Revision rounds with a price.</b> Two included rounds, extra rounds at a named fee. Unlimited revisions is how a fixed fee quietly becomes hourly work at a loss.</li>
+</ul>
+<p class="no-print">Pair this with the <a href="freelance-invoice-generator.html">free invoice generator</a> (with late-payment reminder emails), the <a href="follow-up-email-templates.html">Day 2/5/9 follow-up templates</a> for proposals that go quiet, and the <a href="lead-tracker-template.html">lead tracker template</a> so no client slips through.</p>
+
+<div class="cta no-print">
+<b>Want the whole client pipeline handled?</b>
+<p>The templates bundle packs the outreach scripts, the follow-up system and the money tracker into one kit — so contracts, invoices and follow-ups stop living in scattered docs.</p>
+<a class="btn" href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>
+<a class="btn" href="https://faasss.gumroad.com/l/bzffpi">Client outreach scripts — $19</a>
+</div>
+<footer>Free tools for freelancers · <a href="index.html">All tools</a> · <a href="demo.html">Follow-up demo</a><br>This generator produces a general template for discussion purposes, not legal advice. For large or regulated engagements, have a local attorney review your agreement.</footer>
+</div>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function lines(id){var t=v(id);return t?t.split("\n").map(function(s){return s.trim()}).filter(Boolean):[]}
+function gen(){
+var me=v("me")||"[Contractor name]",cl=v("client")||"[Client name]",sv=v("service")||"[service]",
+st=v("start")||"[start date]",fee=v("fee")||"[total fee]",dep=v("dep")||"50",
+bal=document.getElementById("bal").value,rev=v("rev")||"2",late=v("late")||"1.5",
+extra=v("extra")||"[fee] per round";
+var d=lines("deliv"),x=lines("excl");
+var t="FREELANCE SERVICE AGREEMENT\n\n"+
+"This agreement is between "+me+" (\"Contractor\") and "+cl+" (\"Client\"), effective "+st+", for: "+sv+".\n\n"+
+"1. SCOPE AND DELIVERABLES\nContractor will deliver:\n"+
+(d.length?d.map(function(s){return "   - "+s}).join("\n"):"   - [list each deliverable]")+"\n"+
+(x.length?"\nNot included in this fee:\n"+x.map(function(s){return "   - "+s}).join("\n")+"\n":"")+
+"Anything outside the list above is a change request, quoted and approved in writing before work begins.\n\n"+
+"2. FEE AND PAYMENT\nTotal fee: "+fee+". A deposit of "+dep+"% is due before work starts and reserves Contractor's schedule. The balance is due "+bal+". Invoices unpaid after the due date accrue a late fee of "+late+"% per month. Contractor may pause work while any invoice is overdue.\n\n"+
+"3. REVISIONS\nThe fee includes "+rev+" round(s) of revisions to the deliverables above. Additional rounds are billed at "+extra+", approved in writing first. A revision refines the agreed direction; a new direction is a change request under clause 1.\n\n"+
+"4. OWNERSHIP\nFinal deliverables and usage rights transfer to Client only after the total fee is paid in full. Until then, all work product remains Contractor's property. Contractor may show the finished work in a portfolio unless Client asks in writing not to.\n\n"+
+"5. CLIENT RESPONSIBILITIES\nClient will provide content, access and feedback within 5 business days of each request. Delays in feedback extend delivery dates by the same number of days.\n\n"+
+"6. CONFIDENTIALITY\nEach side keeps the other's non-public information confidential and uses it only to perform this agreement.\n\n"+
+"7. ENDING THE AGREEMENT\nEither side may end this agreement in writing. Client pays for work completed up to the end date; the deposit covers reserved time and is non-refundable once work has started. Deliverables completed and paid for transfer under clause 4.\n\n"+
+"8. LIABILITY\nContractor's total liability under this agreement is limited to the fees Client has paid. Neither side is liable for indirect or consequential losses.\n\n"+
+"Agreed:\n\n"+me+" ______________________    Date __________\n\n"+cl+" ______________________    Date __________";
+document.getElementById("out").textContent=t;
+}
+function copyOut(btn){navigator.clipboard.writeText(document.getElementById("out").textContent).then(function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy agreement"},1500)})}
+gen();
+</script>
+</body>
+</html>
