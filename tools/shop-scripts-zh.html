@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商家私域话术生成器：新客欢迎/活动通知/沉睡唤醒（免费）</title>
+<meta name="description" content="免费商家私域话术生成器：填店名、活动和优惠，一键生成新客欢迎、活动通知、沉睡客户唤醒三条可直接复制发送的话术，不刷屏不骚扰。">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/shop-scripts-zh.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.6;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}pre{white-space:pre-wrap;background:#f2f7fb;border:1px solid #cfdde8;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+</head><body>
+<h1>商家私域话术生成器</h1>
+<p>填三个空，生成三条能直接发的话术：新客欢迎、活动通知、沉睡客户唤醒。免费、无需注册、内容不离开你的浏览器。只发给已加你联系方式并愿意接收消息的客户，别群发骚扰。</p>
+<label>店名</label><input id="shop" type="text" placeholder="例如：阿珍小吃">
+<label>主推产品/服务</label><input id="item" type="text" placeholder="例如：招牌卤肉饭">
+<label>优惠或活动（一句话）</label><input id="offer" type="text" placeholder="例如：本周到店报暗号「老朋友」立减5元">
+<h2>1. 新客欢迎（加好友后当天发）</h2><pre id="s1"></pre><button onclick="cp('s1')">复制</button>
+<h2>2. 活动通知（活动前1天发）</h2><pre id="s2"></pre><button onclick="cp('s2')">复制</button>
+<h2>3. 沉睡唤醒（30天没来的客户）</h2><pre id="s3"></pre><button onclick="cp('s3')">复制</button>
+<p><small>示例为示意文案，请按自家真实活动修改后再发，不要承诺做不到的优惠。</small></p>
+<h2>想要整套？</h2>
+<p>菜单价目表、客服自动回复话术、老客户跟进节奏可以整套代做。先看 <a href="menu-price-list-zh.html">菜单价目表生成器</a> 和 <a href="demo-zh.html">客户跟进演示（中文）</a>，或看 <a href="client-reactivation-zh.html">老客户唤醒话术生成器</a>。</p>
+<p><a href="./">← 全部免费工具</a> · <a href="quote-follow-up-zh.html">报价跟进话术</a> · <a href="payment-reminder-zh.html">催款话术</a></p>
+<script>
+const $=id=>document.getElementById(id);
+function gen(){
+ const shop=$('shop').value||'我们店',item=$('item').value||'招牌产品',offer=$('offer').value||'到店有小惊喜';
+ $('s1').textContent='你好，我是'+shop+'。谢谢你加我，以后新品和活动我会第一时间发你，不刷屏。第一次来可以试试'+item+'，'+offer+'。有任何问题直接回我就行。';
+ $('s2').textContent='【'+shop+'】提醒你一下：'+offer+'。'+item+'是这次主推，数量有限，卖完就恢复原价。想预留的话回我一句，我帮你留。';
+ $('s3').textContent='好久不见，我是'+shop+'。最近'+item+'升级了，想请你回来尝尝：'+offer+'。不用急，这周内来都算数。';
+}
+function cp(id){navigator.clipboard.writeText($(id).textContent)}
+['shop','item','offer'].forEach(id=>$(id).addEventListener('input',gen));gen();
+</script></body></html>
