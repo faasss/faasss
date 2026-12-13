@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover Letter Generator — Three Short Versions That Get Read (Free)</title>
+<meta name="description" content="Free cover letter generator: turn your strongest result into a short, specific cover letter. Three versions — standard, career changer, and referral — ready to copy.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/cover-letter-generator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long should a cover letter be?","acceptedAnswer":{"@type":"Answer","text":"Three short paragraphs, under 250 words. Hiring managers skim: lead with your strongest measurable result, connect it to one need in the job post, and close with a clear next step."}},{"@type":"Question","name":"What should the first line of a cover letter say?","acceptedAnswer":{"@type":"Answer","text":"Skip 'I am writing to apply'. Open with a result: what you improved, by how much, and for whom. A number in the first line earns the second line."}},{"@type":"Question","name":"Do I need a different cover letter for every job?","acceptedAnswer":{"@type":"Answer","text":"Keep your proof paragraph, but change the middle paragraph each time to name one specific need from that job post and how your experience maps to it. Two tailored sentences beat a fully rewritten letter."}}]}</script>
+</head><body>
+<h1>Cover Letter Generator</h1>
+<p>Most cover letters die in the first line. This generator builds yours around one measurable result instead: three short versions — standard, career changer, and referral — ready to copy and send. Free, no sign-up.</p>
+<label>Your name</label><input id="name" value="Alex Chen">
+<label>Job title you are applying for</label><input id="role" value="Operations Coordinator">
+<label>Company</label><input id="company" value="Northwind Logistics">
+<label>Your strongest result (with a number if you have one)</label><textarea id="result" rows="2">cut weekly reporting time from 6 hours to 90 minutes by rebuilding the team's spreadsheet workflow</textarea>
+<label>One need named in the job post</label><input id="need" value="keeping shipment data accurate across three warehouses">
+<label>Who referred you (optional, for version 3)</label><input id="ref" value="Maria Lopez from your support team">
+<button onclick="gen()">Generate three versions</button>
+<div class="out"><h2>Version 1 — Standard</h2><pre id="o1"></pre><button onclick="cp('o1')">Copy</button></div>
+<div class="out"><h2>Version 2 — Career changer</h2><pre id="o2"></pre><button onclick="cp('o2')">Copy</button></div>
+<div class="out"><h2>Version 3 — With a referral</h2><pre id="o3"></pre><button onclick="cp('o3')">Copy</button></div>
+<p>Sample values above are illustrative — replace them with your own real results. Never invent numbers you cannot back up in an interview.</p>
+<h2>Make the resume match</h2>
+<p>A sharp cover letter pointing at a vague resume still loses. If your bullet points read like job duties instead of results, this pack rewrites them with fill-in formulas: <a href="https://faasss.gumroad.com/l/ryyro">Resume bullet templates — $9</a>. Prefer a free start? Grab the <a href="https://faasss.gumroad.com/l/byvqzb">free starter kit</a>, or browse <a href="index.html">all free tools</a>.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+ var n=v('name'),r=v('role'),c=v('company'),res=v('result'),need=v('need'),ref=v('ref');
+ document.getElementById('o1').textContent="Dear "+c+" hiring team,\n\nIn my last role I "+res+". That is the kind of result I would bring to the "+r+" position.\n\nYour post mentions "+need+" — it is exactly where careful systems pay off, and where my experience is strongest.\n\nI would welcome a short call to walk through how I would approach the first 90 days.\n\nBest regards,\n"+n;
+ document.getElementById('o2').textContent="Dear "+c+" hiring team,\n\nI am moving into "+r+" work from a different field, so I will lead with proof instead of titles: I "+res+".\n\nThe skills behind that — spotting bottlenecks, building simple systems, following through — map directly to "+need+", which your post calls out.\n\nHappy to share the before-and-after on a brief call.\n\nBest regards,\n"+n;
+ document.getElementById('o3').textContent="Dear "+c+" hiring team,\n\n"+(ref||"A mutual contact")+" suggested I apply for the "+r+" role, and after reading the post I can see why: you need someone who can handle "+need+".\n\nRecently I "+res+" — similar problems, similar fix.\n\nI would value 20 minutes to discuss whether that experience fits what "+c+" needs next.\n\nBest regards,\n"+n;
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
