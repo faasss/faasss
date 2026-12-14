@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Lifetime Value Calculator for Freelancers — What Is One Client Really Worth? (Free)</title>
+<meta name="description" content="Free client lifetime value calculator: average project value times projects per year times years retained, minus the cost of winning the client, gives the number that decides how much follow-up is worth doing.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/client-lifetime-value-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate client lifetime value as a freelancer?","acceptedAnswer":{"@type":"Answer","text":"Average project value multiplied by projects per year multiplied by the years a client typically stays, adjusted for your profit margin, minus what it cost to win the client. That is the ceiling on sensible spending to keep them."}},{"@type":"Question","name":"Why does lifetime value change follow-up decisions?","acceptedAnswer":{"@type":"Answer","text":"A client worth $12,000 over three years justifies a personal check-in, a small gift, and priority scheduling. Treating every client like a one-off $800 project makes retention look expensive when it is the cheapest revenue you have."}},{"@type":"Question","name":"What retention rate should I assume?","acceptedAnswer":{"@type":"Answer","text":"Use your own history: of clients who finished a first project, how many came back within a year? If you do not track it, start with a conservative 40 percent and replace it with real numbers within a quarter."}}]}</script>
+</head><body>
+<h1>Client Lifetime Value Calculator</h1>
+<p>One project is not what a client is worth. A client who returns twice a year for three years is worth six projects — and that number decides how much follow-up, priority scheduling, and small goodwill is rational. Free, no sign-up, runs in your browser.</p>
+<label>Average project value ($)</label><input id="price" type="number" value="1500">
+<label>Projects per year from a typical client</label><input id="freq" type="number" value="2">
+<label>Years a typical client stays</label><input id="years" type="number" value="3">
+<label>Profit margin on project work (%)</label><input id="margin" type="number" value="70">
+<label>Cost to win one new client ($) — ads, time, discounts, platform fees</label><input id="cac" type="number" value="300">
+<label>Share of first-project clients who come back (%)</label><input id="ret" type="number" value="40">
+<button onclick="gen()">Calculate lifetime value</button>
+<div class="out"><h2>What one client is worth</h2><div id="res"></div></div>
+<label>Retention sentence for your planning notes (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Replace them with your last twelve months of real project values and repeat rates.</em></p>
+<h2>Lifetime value is a follow-up budget</h2>
+<p>If a retained client is worth five figures in profit, a scheduled check-in every quarter is not marketing fluff — it is the highest-return hour in your week. The <a href="client-reactivation-emails.html">client reactivation generator</a> and <a href="referral-request-emails.html">referral request generator</a> turn that hour into sent email. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the tracker that flags who is due a check-in, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="freelance-break-even-calculator.html">break-even calculator</a> · <a href="retainer-pricing-calculator.html">retainer pricing calculator</a> · <a href="freelance-profit-margin-calculator.html">profit margin calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How is lifetime value calculated?</strong><br>A: Project value × projects per year × years retained × margin, minus the cost of winning the client.</p>
+<p><strong>Q: Why does it matter?</strong><br>A: It sets the rational ceiling on retention effort. Expensive-looking follow-up is cheap against a five-figure client.</p>
+<p><strong>Q: What if my repeat rate is low?</strong><br>A: Then the first project is carrying the whole business, and fixing the handover and 30-day check-in beats buying more first projects.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),freq=v('freq'),years=v('years'),margin=Math.min(v('margin'),100)/100,cac=v('cac'),ret=Math.min(v('ret'),100)/100;
+var rev=price*freq*years,profit=rev*margin,net=profit-cac,firstProfit=price*margin;
+var expected=firstProfit+ret*(profit-firstProfit)-cac;
+var rows='<table><tr><th>Measure</th><th>Value</th></tr>'
++'<tr><td>Lifetime revenue from a retained client</td><td><strong>'+money(rev)+'</strong> ('+(freq*years)+' projects)</td></tr>'
++'<tr><td>Lifetime profit after margin</td><td><strong>'+money(profit)+'</strong></td></tr>'
++'<tr><td>Net after cost to win the client</td><td><strong>'+money(net)+'</strong></td></tr>'
++'<tr><td>Expected value of any new client at '+Math.round(ret*100)+'% repeat rate</td><td><strong>'+money(expected)+'</strong></td></tr>'
++'<tr><td>Rational yearly retention budget per client (10% of yearly profit)</td><td><strong>'+money(price*freq*margin*0.1)+'</strong></td></tr></table>';
+if(net<0){rows+='<p>You pay more to win a client than they return. Raise price, raise repeat rate, or cut acquisition cost before scaling outreach.</p>';}
+else if(ret<0.3){rows+='<p>Under a 30% repeat rate, every month restarts from zero. A 30-day check-in after delivery is the cheapest fix in this business.</p>';}
+else{rows+='<p>Retention is working. Protect it with scheduled check-ins — losing one client costs '+money(net)+', not one project.</p>';}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='One retained client = '+money(rev)+' revenue / '+money(net)+' net profit over '+years+' years. At '+Math.round(ret*100)+'% repeat rate, each new client is worth '+money(expected)+' expected. Budget up to '+money(price*freq*margin*0.1)+'/year to keep one.';
+}
+gen();
+</script>
+</body></html>
