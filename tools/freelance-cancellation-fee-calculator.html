@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Cancellation Fee Calculator — Price the Kill Fee (Free)</title>
+<meta name="description" content="Free calculator: set a fair cancellation (kill) fee from work completed, hard costs, and the calendar time you held, with a client-ready contract sentence.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-cancellation-fee-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a fair freelance cancellation fee?","acceptedAnswer":{"@type":"Answer","text":"A common structure: pay for work completed, reimburse hard costs already spent, plus a percentage of the remaining fee for the calendar time held. The percentage rises the later the cancellation lands, because held time is harder to resell."}},{"@type":"Question","name":"Should a deposit be refundable if the client cancels?","acceptedAnswer":{"@type":"Answer","text":"State it before work starts. Many freelancers make the deposit cover the booking and first milestone, so a cancellation before start forfeits some or all of it. What matters is that the rule is written, not improvised."}},{"@type":"Question","name":"How do you tell a client about a kill fee without scaring them?","acceptedAnswer":{"@type":"Answer","text":"Frame it as calendar protection for both sides: the fee only applies if the project is cancelled after booking, and it shrinks when notice is early. Put the tiers in the proposal, not in the cancellation email."}}]}</script>
+</head><body>
+<h1>Freelance Cancellation Fee Calculator</h1>
+<p>A cancelled project still costs you the weeks you held and the work you turned away. Price that before you book, while it is a policy and not a dispute. No sign-up, runs in your browser.</p>
+<label>Total project price ($)</label><input id="price" type="number" value="3000">
+<label>Work already completed when cancelled (%)</label><input id="done" type="number" value="40">
+<label>Hard costs already spent — software, subcontractors, materials ($)</label><input id="costs" type="number" value="150">
+<label>Deposit already paid ($)</label><input id="deposit" type="number" value="900">
+<button onclick="gen()">Price the cancellation fee</button>
+<div class="out"><h2>Your cancellation fee tiers</h2><div id="res"></div></div>
+<label>Contract sentence (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative, not legal advice. The rule that matters: tiers written in advance, shrinking with earlier notice.</em></p>
+<h2>Three tiers beat one argument</h2>
+<p>Early notice is cheap to absorb; late notice is not. The <a href="freelance-deposit-calculator.html">deposit calculator</a> sizes the booking payment, the <a href="freelance-contract-template.html">contract template</a> puts the tiers in writing, and the <a href="freelance-revision-pricing-calculator.html">revision pricing calculator</a> protects the other end of the project. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="freelance-discount-calculator.html">discount calculator</a> · <a href="late-payment-fee-calculator.html">late payment fee calculator</a> · <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: What if the client cancels before any work starts?</strong><br>A: That is what the deposit is for. You held the slot and likely turned work away; a written rule that the deposit covers booking keeps it clean for both sides.</p>
+<p><strong>Q: What if you are the one who has to cancel?</strong><br>A: Say so in the same clause: refund unearned payments and hand over work in progress. Symmetric terms are easier for clients to sign.</p>
+<p><strong>Q: Do you hand over unfinished work after a cancellation?</strong><br>A: Only what has been paid for. State that deliverables transfer on final payment of the cancellation amount.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),done=Math.min(Math.max(v('done'),0),100),costs=Math.max(v('costs'),0),deposit=Math.max(v('deposit'),0);
+var completed=price*done/100;
+var remaining=Math.max(price-completed,0);
+var early=completed+costs+remaining*0.10;
+var mid=completed+costs+remaining*0.25;
+var late=completed+costs+remaining*0.50;
+var due=Math.max(mid-deposit,0);
+document.getElementById('res').innerHTML='<table><tr><th>Cancellation timing</th><th>Amount owed in total</th></tr>'
++'<tr><td>Early notice (held time easy to resell, 10% of remaining)</td><td><strong>'+money(early)+'</strong></td></tr>'
++'<tr><td>Standard (25% of remaining)</td><td><strong>'+money(mid)+'</strong></td></tr>'
++'<tr><td>Late notice (held time hard to resell, 50% of remaining)</td><td><strong>'+money(late)+'</strong></td></tr></table>'
++'<p>At '+done+'% complete on a '+money(price)+' project, completed work is '+money(completed)+' plus '+money(costs)+' hard costs. Under the standard tier the client owes '+money(mid)+' in total; with a '+money(deposit)+' deposit already paid, <strong>'+money(due)+'</strong> remains due. Without a written tier, that conversation starts from zero — politely, and at your expense.</p>';
+document.getElementById('msg').value='If the project is cancelled after booking, the client pays for work completed, reimburses hard costs already spent, and pays a cancellation fee of 10% of the remaining fee with early notice, 25% as standard, or 50% on late notice, less any deposit already paid. Deliverables transfer once that amount is settled.';
+}
+gen();
+</script>
+</body></html>
