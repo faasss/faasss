@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Revision Pricing Calculator — Charge for Extra Rounds (Free)</title>
+<meta name="description" content="Free calculator: price extra revision rounds from your hourly rate and real hours per round, with a client-ready sentence that protects the project margin.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-revision-pricing-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should a freelancer charge for an extra revision round?","acceptedAnswer":{"@type":"Answer","text":"Price it from time, not from a percentage guess: hours one round really takes, including reading feedback and re-exporting, times your hourly rate, plus a context-switch buffer. State the per-round price in the proposal before work starts."}},{"@type":"Question","name":"How many revision rounds should be included?","acceptedAnswer":{"@type":"Answer","text":"Two included rounds is a common structure: one for direction, one for polish. Define a round as one consolidated feedback list, not a stream of separate messages."}},{"@type":"Question","name":"What if the client keeps sending small changes?","acceptedAnswer":{"@type":"Answer","text":"Batch them. Ask for one consolidated list, confirm which round it counts as, and quote extra rounds before doing them rather than after."}}]}</script>
+</head><body>
+<h1>Freelance Revision Pricing Calculator</h1>
+<p>Unlimited revisions quietly turn a profitable project into hourly work at half rate. Price the extra round before the project starts, while it is still a policy and not an argument. No sign-up, runs in your browser.</p>
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="75">
+<label>Hours one revision round really takes — reading feedback, changes, re-export, reply</label><input id="hours" type="number" value="3">
+<label>Total project price ($)</label><input id="price" type="number" value="3000">
+<label>Rounds already included in the price</label><input id="included" type="number" value="2">
+<button onclick="gen()">Price the extra round</button>
+<div class="out"><h2>Your revision pricing</h2><div id="res"></div></div>
+<label>Proposal sentence (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. The rule that matters: a round is one consolidated feedback list, priced from real hours.</em></p>
+<h2>Define the round, then price it</h2>
+<p>Most revision pain is definition pain. The <a href="scope-creep-change-order.html">scope creep change order generator</a> handles work outside the agreed scope, the <a href="freelance-contract-template.html">contract template</a> puts rounds in writing, and the <a href="freelance-deposit-calculator.html">deposit calculator</a> protects the start of the project the way this page protects the end. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="freelance-discount-calculator.html">discount calculator</a> · <a href="rush-fee-calculator.html">rush fee calculator</a> · <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Is charging per round going to scare clients off?</strong><br>A: Stated in the proposal, it reads as professionalism. Sprung mid-project, it reads as a fee. Timing is the whole difference.</p>
+<p><strong>Q: What about tiny fixes?</strong><br>A: Typos and broken links are corrections, not revisions. Fix those free and say so — it makes the paid rounds easier to accept.</p>
+<p><strong>Q: Should extra rounds be prepaid?</strong><br>A: Quote and confirm in writing before starting the round, then add it to the next milestone invoice. Never do the round first and negotiate after.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var rate=v('rate'),hours=Math.max(v('hours'),0),price=v('price'),included=Math.max(Math.round(v('included')),0);
+var base=rate*hours;
+var perRound=base*1.2;
+var pct=price>0?perRound/price*100:0;
+var three=perRound*3;
+document.getElementById('res').innerHTML='<table><tr><th>Item</th><th>Amount</th></tr>'
++'<tr><td>One extra revision round</td><td><strong>'+money(perRound)+'</strong> ('+pct.toFixed(1)+'% of project price)</td></tr>'
++'<tr><td>Three extra rounds, if unlimited</td><td><strong>'+money(three)+'</strong> of unpaid time</td></tr>'
++'<tr><td>Included rounds in your price</td><td>'+included+'</td></tr></table>'
++'<p>One round costs you '+hours+' hours at '+money(rate)+'/hr = '+money(base)+', plus a 20% context-switch buffer. If a client expects unlimited rounds on a '+money(price)+' project, three extra rounds alone erase <strong>'+money(three)+'</strong> — that is the margin, gone politely.</p>';
+document.getElementById('msg').value='This price includes '+included+' revision rounds, where a round is one consolidated feedback list. Additional rounds are '+money(perRound)+' each, confirmed in writing before I start them. Corrections of my own errors are always free.';
+}
+gen();
+</script>
+</body></html>
