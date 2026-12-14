@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interview Thank You Email Generator — Send Within 24 Hours (Free)</title>
+<meta name="description" content="Free interview thank-you email generator: three short versions that recap your proof, answer the concern raised, and close with a clear next step.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/interview-thank-you-email.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I send an interview thank-you email?","acceptedAnswer":{"@type":"Answer","text":"Within 24 hours, same day if you can. Decisions often move fast after interviews; a note that arrives after the shortlist is set changes nothing."}},{"@type":"Question","name":"What should an interview thank-you email include?","acceptedAnswer":{"@type":"Answer","text":"Three things: thanks with one specific topic from the conversation, one proof point that matches their biggest need, and a calm close that restates your interest and availability."}}]}</script>
+</head><body>
+<h1>Interview Thank You Email Generator</h1>
+<p>Most thank-you notes say nothing. Yours will recap proof, answer the one concern they raised, and make the next step easy. Three versions, ready to copy. Free, no sign-up.</p>
+<label>Your name</label><input id="name" value="Alex Chen">
+<label>Interviewer name</label><input id="who" value="Sarah">
+<label>Role</label><input id="role" value="Operations Coordinator">
+<label>Company</label><input id="company" value="Northwind Logistics">
+<label>One specific topic from the conversation</label><input id="topic" value="keeping shipment data accurate across three warehouses">
+<label>Your strongest proof (with a number if you have one)</label><textarea id="proof" rows="2">cut weekly reporting time from 6 hours to 90 minutes by rebuilding the spreadsheet workflow</textarea>
+<label>A concern they raised (optional, for version 2)</label><input id="concern" value="whether I have worked with warehouse teams directly">
+<button onclick="gen()">Generate three versions</button>
+<div class="out"><h2>Version 1 — Standard</h2><pre id="o1"></pre><button onclick="cp('o1')">Copy</button></div>
+<div class="out"><h2>Version 2 — Answers their concern</h2><pre id="o2"></pre><button onclick="cp('o2')">Copy</button></div>
+<div class="out"><h2>Version 3 — Short</h2><pre id="o3"></pre><button onclick="cp('o3')">Copy</button></div>
+<p>Sample values above are illustrative — replace them with your own real details.</p>
+<h2>Before the next round</h2>
+<p>Make sure the resume they re-read matches the proof you just sent: <a href="https://faasss.gumroad.com/l/ryyro">Resume bullet templates — $9</a>. Also free: <a href="cover-letter-generator.html">cover letter generator</a>, <a href="linkedin-headline-generator.html">LinkedIn headline generator</a>, <a href="https://faasss.gumroad.com/l/byvqzb">free starter kit</a>, <a href="index.html">all free tools</a>.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+ var n=v('name'),w=v('who'),r=v('role'),c=v('company'),t=v('topic'),p=v('proof'),con=v('concern');
+ document.getElementById('o1').textContent="Subject: Thank you — "+r+" conversation\n\nHi "+w+",\n\nThank you for the conversation today. Your point about "+t+" stayed with me — it is exactly the kind of problem I do my best work on. In my last role I "+p+", and I would bring the same approach to "+c+".\n\nI am very interested in the role and available for next steps whenever suits the team.\n\nBest regards,\n"+n;
+ document.getElementById('o2').textContent="Subject: Thank you — and one follow-up\n\nHi "+w+",\n\nThanks again for your time today. You asked about "+(con||"my background")+" — fair question. The closest proof I can offer: I "+p+". The skills behind that transfer directly to "+t+".\n\nHappy to walk through the details, or share a short write-up, if that helps the team decide.\n\nBest regards,\n"+n;
+ document.getElementById('o3').textContent="Subject: Thank you\n\nHi "+w+",\n\nQuick note to say thanks for today. The "+r+" role sounds like a strong match — especially "+t+", where I have recent proof: I "+p+".\n\nLooking forward to next steps.\n\n"+n;
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
