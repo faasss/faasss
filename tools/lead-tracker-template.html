@@ -57,6 +57,57 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 <li><b>Log the reply the same day.</b> Two minutes now saves a confused email later.</li>
 </ul>
 
+
+<h2>Use it right here — saved in your browser</h2>
+<p>Add a lead and it stays on this device (nothing is uploaded). Come back tomorrow and the list is still here, with anything due highlighted. Export your own leads to CSV any time.</p>
+<div class="scroll"><table id="lt"><tr><th>Lead</th><th>Need</th><th>Price</th><th>Stage</th><th>Next follow-up</th><th></th></tr></table></div>
+<p>
+<input id="ln" placeholder="Lead name" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin:4px 4px 4px 0">
+<input id="lneed" placeholder="What they need" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin:4px 4px 4px 0">
+<input id="lprice" placeholder="Quoted $" type="number" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);width:110px;margin:4px 4px 4px 0">
+<button class="dl" id="add" style="margin-top:4px">Add lead</button>
+<button class="dl" id="exp" style="margin-top:4px;background:var(--accent2)">Export my leads (CSV)</button>
+</p>
+<p id="lstat"></p>
+<script>
+var KEY="leadTrackerV1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function fmt(d){return d.toISOString().slice(0,10)}
+function render(){
+ var a=load(),t=document.getElementById("lt"),today=fmt(new Date());
+ t.innerHTML="<tr><th>Lead</th><th>Need</th><th>Price</th><th>Stage</th><th>Next follow-up</th><th></th></tr>";
+ var due=0;
+ a.forEach(function(r,i){
+  var tr=document.createElement("tr");
+  var isDue=r.next<=today&&r.stage!=="Won"&&r.stage!=="Lost"; if(isDue)due++;
+  tr.innerHTML="<td><b></b></td><td></td><td></td><td></td><td"+(isDue?' style="color:var(--accent);font-weight:700"':"")+">"+r.next+(isDue?" — due":"")+"</td>";
+  tr.children[0].firstChild.textContent=r.name; tr.children[1].textContent=r.need;
+  tr.children[2].textContent=r.price?"$"+r.price:""; tr.children[3].textContent=r.stage;
+  var td=document.createElement("td");
+  var b1=document.createElement("button"); b1.textContent="Touched today";
+  b1.onclick=function(){var x=load();x[i].touches=(x[i].touches||0)+1;var add=[2,3,4][Math.min(x[i].touches-1,2)];var d=new Date();d.setDate(d.getDate()+add);x[i].next=fmt(d);x[i].stage=x[i].touches>=3?"Later":"Following up";save(x);render();};
+  var b2=document.createElement("button"); b2.textContent="Won";
+  b2.onclick=function(){var x=load();x[i].stage="Won";save(x);render();};
+  var b3=document.createElement("button"); b3.textContent="Delete";
+  b3.onclick=function(){var x=load();x.splice(i,1);save(x);render();};
+  td.append(b1,b2,b3); tr.appendChild(td); t.appendChild(tr);
+ });
+ document.getElementById("lstat").textContent=a.length? a.length+" lead(s) saved on this device · "+due+" due now.":"No leads yet — add your first one above.";
+}
+document.getElementById("add").onclick=function(){
+ var n=document.getElementById("ln").value.trim(); if(!n)return;
+ var d=new Date(); d.setDate(d.getDate()+2);
+ var a=load(); a.push({name:n,need:document.getElementById("lneed").value.trim(),price:document.getElementById("lprice").value,stage:"New",next:fmt(d),touches:0});
+ save(a); document.getElementById("ln").value="";document.getElementById("lneed").value="";document.getElementById("lprice").value=""; render();
+};
+document.getElementById("exp").onclick=function(){
+ var rows=[["Lead name","Need","Quoted price","Stage","Next follow-up"]].concat(load().map(function(r){return[r.name,r.need,r.price,r.stage,r.next]}));
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="my-leads.csv"; a.click(); URL.revokeObjectURL(a.href);
+};
+render();
+</script>
 <div class="cta">
 <p><b>Want it automated?</b> The bundle pairs this tracker with outreach scripts and a money tracker — or have the full system (form → table → reminders) set up in your own accounts.</p>
 <a class="btn" href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>
