@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Client Acquisition Cost Calculator — What One New Client Really Costs (Free)</title>
+<meta name="description" content="Free calculator: add your marketing spend and unpaid selling hours to see the true cost of winning one client, and how many months of margin pay it back.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-client-acquisition-cost-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate client acquisition cost as a freelancer?","acceptedAnswer":{"@type":"Answer","text":"Add marketing spend plus your unpaid selling hours valued at your hourly rate, then divide by the number of new clients won in that period."}},{"@type":"Question","name":"What is a healthy payback period for client acquisition cost?","acceptedAnswer":{"@type":"Answer","text":"Many solo operators aim to recover acquisition cost within the first one to three months of a client's margin. Longer payback means the channel or the pricing needs work."}}]}</script>
+</head><body>
+<h1>Freelance client acquisition cost calculator</h1>
+<p>Ads are the visible cost of a new client. Your unpaid selling hours are the larger one. Enter a month of numbers to see the true cost per client and how long the margin takes to pay it back. Example numbers are pre-filled — replace them with yours.</p>
+<label>Marketing spend this month ($)</label><input id="spend" type="number" value="300">
+<label>Unpaid selling hours this month (calls, proposals, follow-ups)</label><input id="hours" type="number" value="20">
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="75">
+<label>New clients won this month</label><input id="clients" type="number" value="3">
+<label>Average monthly margin per client ($)</label><input id="margin" type="number" value="450">
+<div class="out" id="out"></div>
+<button onclick="calc()">Calculate</button>
+<button onclick="copyLine()">Copy summary line</button>
+<p id="msg"></p>
+<h2>Why the hours matter more than the ad spend</h2>
+<p>Spend $300 and 20 unpaid hours at $75 to win 3 clients, and each client cost $600 — only $100 of it was money out of pocket. At $450 of monthly margin, payback takes about 1.3 months, which is healthy. The same spend winning one client costs $1,800 and needs four months of margin, which quietly eats the profit of short projects. The lever is usually not more spend; it is fewer unpaid hours per win — faster follow-up, tighter proposals, and reactivating past clients who need almost no selling at all.</p>
+<p>Templates for the follow-up and reactivation work that cuts selling hours: <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a>. Want it installed in your own account with Day 0/2/5/9 reminders? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a>.</p>
+<p><a href="index.html">← All free freelancer tools</a> · <a href="freelance-proposal-win-rate-calculator.html">Proposal win rate calculator</a> · <a href="client-lifetime-value-calculator.html">Client lifetime value calculator</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+var summary='';
+function calc(){var spend=n('spend'),hours=n('hours'),rate=n('rate'),clients=n('clients'),margin=n('margin');
+if(clients<=0){document.getElementById('out').textContent='Enter at least one new client won.';return}
+var total=spend+hours*rate;var cac=total/clients;var payback=margin>0?cac/margin:0;var ratio=margin>0?(margin*12)/cac:0;
+summary='One new client costs me $'+cac.toFixed(0)+' all-in ($'+(spend/clients).toFixed(0)+' spend + $'+(hours*rate/clients).toFixed(0)+' of my time), paid back in '+payback.toFixed(1)+' months of margin.';
+document.getElementById('out').innerHTML='<strong>True cost per new client: $'+cac.toFixed(0)+'</strong><br>Total acquisition cost this month: $'+total.toFixed(0)+' ($'+spend.toFixed(0)+' spend + $'+(hours*rate).toFixed(0)+' of unpaid selling time)<br>Payback: '+payback.toFixed(1)+' months of margin per client<br>12-month margin vs acquisition cost: '+ratio.toFixed(1)+'x<br>'+summary;}
+function copyLine(){calc();if(navigator.clipboard){navigator.clipboard.writeText(summary);document.getElementById('msg').textContent='Copied.'}}
+calc();
+</script>
+</body></html>
