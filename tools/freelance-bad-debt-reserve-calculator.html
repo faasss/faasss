@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Bad Debt Reserve Calculator — Price In Unpaid Invoices (Free)</title>
+<meta name="description" content="Free calculator: work out how much of each invoice to set aside for clients who never pay, and the price bump that covers it.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-bad-debt-reserve-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should a freelancer set aside for unpaid invoices?","acceptedAnswer":{"@type":"Answer","text":"Look at your own history: unpaid amount divided by total billed. Many solo operators land between 1 and 5 percent. Set that share of every payment aside so one vanished client does not wreck the month."}},{"@type":"Question","name":"How do I price bad debt into my rates?","acceptedAnswer":{"@type":"Answer","text":"Divide your price by one minus your bad-debt rate. At a 3 percent loss rate, a $1,000 job needs to be quoted at about $1,031 so the paying clients cover the ones who never pay."}}]}</script>
+</head><body>
+<h1>Freelance bad debt reserve calculator</h1>
+<p>Example: you bill $8,000 a month and about 3% never arrives. That is $240 a month quietly gone — $2,880 a year. Setting 3% of every payment aside turns a nasty surprise into a planned cost, and quoting about 3.1% higher makes the paying work carry it.</p>
+<label>Amount you bill per month ($)<input id="billed" type="number" value="8000"></label>
+<label>Share that never gets paid (%)<input id="rate" type="number" value="3"></label>
+<label>Typical invoice size ($)<input id="inv" type="number" value="1000"></label>
+<button onclick="calc()">Calculate</button>
+<div class="out" id="out"></div>
+<p>Deposits shrink this number more than chasing does. Half up front means a vanished client costs you half as much, and clients who will not pay a deposit are telling you something early, while it is still cheap to hear.</p>
+<p>Want the deposit, reminder and follow-up scripts that cut unpaid invoices? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a> · <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a></p>
+<p><a href="index.html">All free freelancer tools</a></p>
+<script>
+function calc(){var b=+billed.value,r=+rate.value,i=+inv.value;
+var loss=b*r/100, bump=r>=100?0:(1/(1-r/100)-1)*100, quote=i*(1+bump/100);
+out.innerHTML="<b>Expected unpaid per month:</b> $"+Math.round(loss).toLocaleString()+"<br><b>Per year:</b> $"+Math.round(loss*12).toLocaleString()+"<br><b>Set aside from every payment:</b> "+r+"%<br><b>Price bump that covers it:</b> "+bump.toFixed(1)+"% — quote $"+Math.round(quote).toLocaleString()+" instead of $"+i.toLocaleString()+"<br><br>Sentence you can send: <i>I take 50% to book the work and 50% on delivery, so we both have skin in the game.</i>";}
+calc();
+</script></body></html>
