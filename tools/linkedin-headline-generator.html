@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn Headline Generator — Five Formulas Recruiters Actually Search (Free)</title>
+<meta name="description" content="Free LinkedIn headline generator: five copy-ready headline formulas built from your target role, proof result and searchable skills. No sign-up.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/linkedin-headline-generator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a LinkedIn headline say?","acceptedAnswer":{"@type":"Answer","text":"Target role first (the words recruiters search), then one proof result with a number, then two or three searchable skills. A headline that only lists your current job title wastes the most-searched line on your profile."}},{"@type":"Question","name":"How long can a LinkedIn headline be?","acceptedAnswer":{"@type":"Answer","text":"Up to 220 characters. Use most of it: role, proof and skills each earn their place, but keep it readable in one glance on a phone."}},{"@type":"Question","name":"Should my headline say open to work?","acceptedAnswer":{"@type":"Answer","text":"Only as a small tail after role and proof, never as the whole headline. Recruiters search for skills and titles, not availability."}}]}</script>
+</head><body>
+<h1>LinkedIn Headline Generator</h1>
+<p>Recruiters search by role and skill, then click on proof. This generator builds five headlines from those three parts — pick the one that sounds like you, copy it, done. Free, no sign-up.</p>
+<label>Target role (the title you want to be found for)</label><input id="role" value="Operations Coordinator">
+<label>Your strongest result (with a number if you have one)</label><textarea id="result" rows="2">cut weekly reporting time from 6 hours to 90 minutes</textarea>
+<label>Two or three searchable skills, comma separated</label><input id="skills" value="Excel automation, shipment tracking, vendor coordination">
+<label>Who you help / industry (optional)</label><input id="who" value="logistics teams">
+<button onclick="gen()">Generate five headlines</button>
+<div class="out"><h2>Five options</h2><pre id="o"></pre><button onclick="cp()">Copy all</button></div>
+<p>Sample values above are illustrative — replace them with your own real results. Never put a number in your headline that you cannot back up in an interview.</p>
+<h2>Make the rest of the profile match</h2>
+<p>A sharp headline pointing at a vague resume still loses. Rewrite your bullet points as results with fill-in formulas: <a href="https://faasss.gumroad.com/l/ryyro">Resume bullet templates — $9</a>. Writing the application too? Use the free <a href="cover-letter-generator.html">cover letter generator</a>, grab the <a href="https://faasss.gumroad.com/l/byvqzb">free starter kit</a>, or browse <a href="index.html">all free tools</a>.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+ var r=v('role'),res=v('result'),s=v('skills'),w=v('who');
+ var lines=[
+  "1. "+r+" | I "+res+" | "+s,
+  "2. "+r+" helping "+(w||"teams")+" run cleaner operations — "+res,
+  "3. "+r+" · "+s+" · Proof: "+res,
+  "4. Aspiring "+r+" | "+s+" | Recently "+res,
+  "5. "+r+" | "+res+" | Open to "+r+" roles"
+ ];
+ document.getElementById('o').textContent=lines.join("\n\n");
+}
+function cp(){navigator.clipboard.writeText(document.getElementById('o').textContent)}
+gen();
+</script>
+</body></html>
