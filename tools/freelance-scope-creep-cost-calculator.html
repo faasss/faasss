@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Scope Creep Cost Calculator — What "One Small Thing" Really Costs (Free)</title>
+<meta name="description" content="Free calculator: add up the extra requests on a fixed-price project — hours, context switching, schedule slip — to see what scope creep costs and what to charge for a change order.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-scope-creep-cost-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does scope creep cost a freelancer?","acceptedAnswer":{"@type":"Answer","text":"Every extra request adds delivery hours plus re-planning and context-switching time. Example: six 'small' requests at 1.5 hours each is 9 hours; at a $75 rate that is $675 of unpaid work on a fixed-price project."}},{"@type":"Question","name":"How do I charge for scope creep without upsetting the client?","acceptedAnswer":{"@type":"Answer","text":"Use a change order: name the extra, quote it as hours times your rate with a small buffer, and give a yes/no choice. Clients accept priced options far more easily than surprise invoices."}},{"@type":"Question","name":"How do I prevent scope creep in the proposal?","acceptedAnswer":{"@type":"Answer","text":"List what is included, cap revision rounds and meeting hours, and state that anything outside the list is quoted before work starts. The boundary has to exist before the first extra request."}}]}</script>
+</head><body>
+<h1>Freelance Scope Creep Cost Calculator</h1>
+<p>Scope creep never arrives as one big request. It arrives as six small ones. Add them up — delivery, re-planning, the schedule slip — and price the change order before you say yes. No sign-up, runs in your browser.</p>
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="75">
+<label>Number of extra requests so far</label><input id="count" type="number" value="6">
+<label>Average hours per extra request</label><input id="hrs" type="number" step="0.5" value="1.5">
+<label>Re-planning / context-switch hours per request</label><input id="ctx" type="number" step="0.25" value="0.5">
+<label>Original project fee ($)</label><input id="fee" type="number" value="1500">
+<button onclick="gen()">Calculate scope creep cost</button>
+<div class="out" id="out">Press calculate.</div>
+<p>Example only — your numbers will differ. Small requests are only small one at a time.</p>
+<p><a href="scope-creep-change-order.html">Scope creep change order generator</a> · <a href="freelance-effective-hourly-rate-calculator.html">Effective hourly rate calculator</a> · <a href="freelance-revision-pricing-calculator.html">Revision pricing calculator</a> · <a href="index.html">All free freelancer tools</a></p>
+<p>Want the templates that draw the boundary for you? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a> · <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you follow-up setup — $249</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function gen(){
+ var rate=n('rate'),count=n('count'),per=n('hrs')+n('ctx'),fee=n('fee');
+ var totalH=count*per,cost=totalH*rate,pct=fee>0?cost/fee*100:0;
+ var quote=Math.ceil(cost*1.2/10)*10;
+ document.getElementById('out').innerHTML='<strong>Scope creep so far: '+totalH.toFixed(1)+' hours = '+m(cost)+' unpaid</strong><br>That is '+pct.toFixed(0)+'% on top of the original '+m(fee)+' fee, absorbed silently.<br>Suggested change-order quote (with 20% buffer, rounded): <strong>'+m(quote)+'</strong><br><br>Copy-ready line: <em>Happy to add this. It sits outside the original scope, so I will quote it as a change order first — roughly '+per.toFixed(1)+' hours at '+m(rate)+'/hour — and start once you approve.</em>';
+}
+gen();
+</script>
+</body></html>
