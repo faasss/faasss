@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Break-Even Calculator — How Many Projects a Month Keep You Alive? (Free)</title>
+<meta name="description" content="Free break-even calculator for freelancers: monthly costs plus the pay you need, divided by real profit per project, gives the exact number of projects you must close each month.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-break-even-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many projects does a freelancer need per month to break even?","acceptedAnswer":{"@type":"Answer","text":"Add monthly business costs to the pay you need to take home, gross that up for tax set-aside, then divide by the real profit of one average project after direct costs. Round up: half a project does not pay rent."}},{"@type":"Question","name":"What if break-even needs more projects than I can deliver?","acceptedAnswer":{"@type":"Answer","text":"The math is telling you the price is wrong, not that you should work more. Raise the average project price, cut direct costs, or add a retainer that covers fixed costs before project work starts."}},{"@type":"Question","name":"Should break-even include my own salary?","acceptedAnswer":{"@type":"Answer","text":"Yes. A month that covers software and rent but pays you nothing is not break-even, it is a slow loss. Include the minimum pay you need, then treat anything above break-even as growth."}}]}</script>
+</head><body>
+<h1>Freelance Break-Even Calculator</h1>
+<p>"I need more clients" is not a plan. "I need 4 projects a month at this price, so I need 12 quotes out" is a plan. This calculator turns your monthly costs and the pay you actually need into the exact number of projects you must close — and the pipeline that number demands. Free, no sign-up, runs in your browser.</p>
+<label>Monthly business costs ($) — software, rent share, insurance, tools</label><input id="costs" type="number" value="600">
+<label>Pay you need to take home per month ($)</label><input id="pay" type="number" value="4000">
+<label>Tax set-aside (% of revenue)</label><input id="tax" type="number" value="25">
+<label>Average project price ($)</label><input id="price" type="number" value="1500">
+<label>Direct cost per project ($) — contractors, stock, fees</label><input id="direct" type="number" value="150">
+<label>Quote close rate (%) — of quotes sent, how many become projects</label><input id="close" type="number" value="30">
+<button onclick="gen()">Calculate my break-even</button>
+<div class="out"><h2>Your break-even line</h2><div id="res"></div></div>
+<label>Break-even sentence for your planning notes (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Use your last three months of real costs and project prices, not the month you wish you had.</em></p>
+<h2>Break-even is a pipeline number</h2>
+<p>Projects needed ÷ close rate = quotes you must send. Quotes sent ÷ reply rate = outreach you must do. That chain is where the <a href="quote-follow-up-emails.html">quote follow-up generator</a> and <a href="minimum-project-price-calculator.html">minimum project price calculator</a> earn their keep. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the tracker and follow-up scripts that keep quotes moving, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole system in your own accounts.</p>
+<p>More free tools: <a href="billable-hours-calculator.html">billable hours calculator</a> · <a href="freelance-profit-margin-calculator.html">profit margin calculator</a> · <a href="retainer-pricing-calculator.html">retainer pricing calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How many projects a month do I need?</strong><br>A: (Costs + your pay) grossed up for tax, divided by real profit per project. Round up — half a project does not pay rent.</p>
+<p><strong>Q: What if I cannot deliver that many?</strong><br>A: The price is wrong, not your work ethic. Raise the average price or add a retainer that covers fixed costs first.</p>
+<p><strong>Q: Does break-even include my salary?</strong><br>A: It must. Covering software but paying yourself nothing is a slow loss, not break-even.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var costs=v('costs'),pay=v('pay'),tax=Math.min(v('tax'),90)/100,price=v('price'),direct=v('direct'),close=Math.max(v('close'),1)/100;
+var need=(costs+pay)/(1-tax),profit=price-direct,proj=profit>0?need/profit:0,projUp=Math.ceil(proj);
+var quotes=projUp>0?Math.ceil(projUp/close):0;
+var rows='<table><tr><th>Measure</th><th>Value</th></tr>'
++'<tr><td>Revenue needed per month (costs + pay, tax grossed up)</td><td><strong>'+money(need)+'</strong></td></tr>'
++'<tr><td>Real profit per average project</td><td><strong>'+money(profit)+'</strong></td></tr>'
++'<tr><td>Projects to break even</td><td><strong>'+projUp+' per month</strong> ('+proj.toFixed(1)+' exact)</td></tr>'
++'<tr><td>Quotes to send at '+Math.round(close*100)+'% close rate</td><td><strong>'+quotes+' per month</strong>, about '+Math.ceil(quotes/4)+' a week</td></tr>'
++'<tr><td>Price needed if you can only deliver '+(projUp>1?projUp-1:1)+' projects</td><td><strong>'+money(need/(projUp>1?projUp-1:1)+direct)+'</strong> average</td></tr></table>';
+if(profit<=0){rows+='<p>Your direct cost eats the whole price. No volume fixes a project that loses money before your time is counted.</p>';}
+else if(projUp>=8){rows+='<p>Eight or more projects a month is a volume trap for a solo practice. One retainer covering fixed costs changes this math more than two extra projects.</p>';}
+else{rows+='<p>That is a deliverable month. Protect it: quotes out every week, follow-up on a schedule, deposits before work starts.</p>';}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='Break-even: '+money(need)+' revenue/month = '+projUp+' projects at '+money(price)+' average ('+money(profit)+' profit each). At '+Math.round(close*100)+'% close rate that means '+quotes+' quotes/month.';
+}
+gen();
+</script>
+</body></html>
