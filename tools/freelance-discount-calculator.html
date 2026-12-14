@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Discount Calculator — How Much Extra Work a Discount Really Costs (Free)</title>
+<meta name="description" content="Free calculator: before you offer a client discount, see how many extra projects you must win just to earn the same profit — and what to trade instead of cutting price.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-discount-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much extra work does a 10% freelance discount require?","acceptedAnswer":{"@type":"Answer","text":"More than 10%. If your profit margin is 50%, a 10% price cut removes 20% of your profit per project, so you need about 25% more projects just to earn the same total profit. The thinner your margin, the worse the trade."}},{"@type":"Question","name":"What should I offer instead of a discount?","acceptedAnswer":{"@type":"Answer","text":"Trade scope, speed, or terms — never price alone. A smaller first phase, a longer deadline, fewer revision rounds, or payment in full up front all protect your margin while giving the client a real reason to say yes."}},{"@type":"Question","name":"When is a discount actually worth it?","acceptedAnswer":{"@type":"Answer","text":"When it buys something measurable: a retainer commitment, a case study you may publish, an introduction to two named buyers, or off-season work that fills otherwise idle weeks. Put the trade in writing with an end date."}}]}</script>
+</head><body>
+<h1>Freelance Discount Calculator</h1>
+<p>A discount feels small to the client and lands entirely on your profit. Before you say yes, run the numbers: how many extra projects must you win, at the discounted price, just to earn what you earn now? No sign-up, runs in your browser.</p>
+<label>Your normal project price ($)</label><input id="price" type="number" value="2000">
+<label>Your profit margin on that price (%) — after your time, tools, and tax reserve</label><input id="margin" type="number" value="50">
+<label>Discount the client is asking for (%)</label><input id="disc" type="number" value="10">
+<label>Projects like this you sell per year now</label><input id="vol" type="number" value="20">
+<button onclick="gen()">Run the discount math</button>
+<div class="out"><h2>What the discount really costs</h2><div id="res"></div></div>
+<label>Reply that trades instead of cutting (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy reply</button>
+<p><em>Sample numbers above are illustrative. Your margin is the input that matters most — if you do not know it, the profit margin calculator below will work it out.</em></p>
+<h2>Trade, do not cut</h2>
+<p>Price is the one lever that comes straight out of profit. Scope, deadline, revision rounds, and payment terms all cost you less than they are worth to the client. Set your floor with the <a href="minimum-project-price-calculator.html">minimum project price calculator</a>, check the margin with the <a href="freelance-profit-margin-calculator.html">profit margin calculator</a>, and protect cash flow with the <a href="freelance-payment-terms-calculator.html">payment terms calculator</a>. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="value-based-pricing-calculator.html">value-based pricing calculator</a> · <a href="freelance-break-even-calculator.html">break-even calculator</a> · <a href="rush-fee-calculator.html">rush fee calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: The client says another freelancer is cheaper. Now what?</strong><br>A: Do not match an unseen quote. Ask what is included, then sell the difference — follow-up, support, deadline certainty — or offer a smaller first phase at your full rate.</p>
+<p><strong>Q: Should I discount for a long-term client?</strong><br>A: Reward loyalty with priority booking, a quarterly review, or locked rates for a set term. A permanent percentage cut compounds against you on every future project.</p>
+<p><strong>Q: What about a first-project discount to win the work?</strong><br>A: Only with a written trade: a publishable case study, two introductions, or a signed retainer start date. A discount with no trade trains the client to ask again.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),margin=Math.min(v('margin'),95)/100,disc=Math.min(v('disc'),90)/100,vol=v('vol');
+var profit=price*margin,cost=price-profit,newPrice=price*(1-disc),newProfit=newPrice-cost;
+var rows='';
+if(newProfit<=0){
+rows='<p><strong>This discount wipes out your profit entirely.</strong> At '+money(newPrice)+' you would earn '+money(newProfit)+' per project after costs. No volume fixes a price below cost — cut scope instead.</p>';
+}else{
+var extraPct=(profit/newProfit-1)*100;
+var extraProjects=vol*(profit/newProfit-1);
+var yearlyLoss=(profit-newProfit)*vol;
+rows='<table><tr><th></th><th>Now</th><th>After discount</th></tr>'
++'<tr><td>Price</td><td>'+money(price)+'</td><td><strong>'+money(newPrice)+'</strong></td></tr>'
++'<tr><td>Profit per project</td><td>'+money(profit)+'</td><td><strong>'+money(newProfit)+'</strong></td></tr>'
++'<tr><td>Projects needed for the same profit</td><td>'+vol+'</td><td><strong>'+(vol+extraProjects).toFixed(1)+'</strong></td></tr></table>'
++'<p>A '+Math.round(disc*100)+'% discount cuts your profit per project by <strong>'+Math.round((1-newProfit/profit)*100)+'%</strong>. To earn the same total profit you need <strong>'+Math.round(extraPct)+'% more projects</strong> — about '+extraProjects.toFixed(1)+' extra projects a year. If volume stays flat, the discount costs you <strong>'+money(yearlyLoss)+' a year</strong>.</p>';
+}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='I cannot do '+money(price*(1-disc))+' for the full scope — that price would not cover the work properly. What I can do: the same outcome in a smaller first phase at '+money(price*0.6)+', or the full scope at '+money(price)+' with payment in full up front and priority booking. Which works better on your side?';
+}
+gen();
+</script>
+</body></html>
