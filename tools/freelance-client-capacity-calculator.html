@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Client Capacity Calculator — How Many Clients Can You Take? (Free)</title>
+<meta name="description" content="Free calculator: divide your real billable hours by hours per client to see how many clients you can serve well, revenue at full capacity, and when to start a waitlist or raise prices.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-client-capacity-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many clients can a freelancer handle?","acceptedAnswer":{"@type":"Answer","text":"Divide weekly billable hours by average hours per client per week. Example: 24 billable hours at 4 hours per client is 6 clients. Past that, quality, deadlines, or your evenings pay for it."}},{"@type":"Question","name":"What do I do when I am at capacity?","acceptedAnswer":{"@type":"Answer","text":"Three honest options: raise prices for new clients, start a waitlist with a deposit, or productize part of the work. Saying yes and quietly slipping is the fourth option and the expensive one."}},{"@type":"Question","name":"Why not just work more hours?","acceptedAnswer":{"@type":"Answer","text":"Extra hours borrow from sales, rest, and revision buffer. Capacity math shows whether the business needs a higher price or more demand; more hours usually hides a pricing problem."}}]}</script>
+</head><body>
+<h1>Freelance Client Capacity Calculator</h1>
+<p>Overbooking feels like success until every deadline slips at once. Capacity is simple division: real billable hours divided by hours per client. Know the number before you say yes. No sign-up, runs in your browser.</p>
+<label>Billable hours per week</label><input id="billable" type="number" value="24">
+<label>Average hours per client per week</label><input id="per" type="number" value="4">
+<label>Average monthly revenue per client ($)</label><input id="rev" type="number" value="1200">
+<label>Clients you have now</label><input id="now" type="number" value="5">
+<button onclick="gen()">Calculate capacity</button>
+<div class="out" id="out">Press calculate.</div>
+<p>Example only — your hours and prices will differ. At capacity, the next client should trigger a price rise or a waitlist deposit, not longer nights.</p>
+<p><a href="freelance-utilization-rate-calculator.html">Utilization rate calculator</a> · <a href="retainer-pricing-calculator.html">Retainer pricing calculator</a> · <a href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a> · <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a> · <a href="index.html">All free tools</a></p>
+<script>
+function gen(){var b=+document.getElementById('billable').value,p=+document.getElementById('per').value,r=+document.getElementById('rev').value,n=+document.getElementById('now').value;if(b<=0||p<=0){document.getElementById('out').textContent='Enter positive hours.';return}var cap=Math.floor(b/p),used=n*p,free=b-used,full=cap*r,cur=n*r;var verdict=free>0?('You have room for about '+Math.floor(free/p)+' more client(s) at this size.'):('You are at or over capacity — raise new-client prices or start a waitlist with a deposit.');document.getElementById('out').innerHTML='<b>Capacity: '+cap+' clients</b> ('+b+' billable h / '+p+' h each)<br>Booked now: '+used+' h/week across '+n+' client(s); free billable time: '+free+' h/week<br>Revenue now: $'+cur.toLocaleString()+'/month · at full capacity: $'+full.toLocaleString()+'/month<br>'+verdict}
+gen();
+</script>
+</body></html>
