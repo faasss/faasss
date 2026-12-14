@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Retainer Pricing Calculator (Free)</title>
+<meta name="description" content="Free retainer pricing calculator for freelancers: turn your hourly rate and monthly hours into three retainer tiers with a built-in discount ladder, plus a ready-to-send pitch line.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/retainer-pricing-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I price a freelance retainer?","acceptedAnswer":{"@type":"Answer","text":"Start from your hourly rate times the hours the client actually uses each month, then offer tiers: a small tier near full rate, a mid tier with a modest discount for commitment, and a larger tier with a bigger discount. The discount buys predictable income, not cheap hours."}},{"@type":"Question","name":"How much discount should a retainer include?","acceptedAnswer":{"@type":"Answer","text":"Common practice is 0-5% on a small tier, around 10% on a mid tier, and 15-20% on a large tier, in exchange for guaranteed monthly payment and priority access. Never discount so far that retainer work pays less than your floor rate."}},{"@type":"Question","name":"What if the client uses fewer hours than the retainer?","acceptedAnswer":{"@type":"Answer","text":"State in writing whether unused hours roll over (for example one month) or expire. A retainer reserves your capacity, so the fee is for availability as much as for hours worked."}}]}</script>
+</head><body>
+<h1>Freelance Retainer Pricing Calculator</h1>
+<p>One-off projects make income lumpy. A retainer turns a happy client into predictable monthly revenue — priced right, it is a raise, not a discount. Enter your rate and typical monthly hours to get three tiers and a pitch line you can send today. Free, no sign-up, runs in your browser.</p>
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="80">
+<label>Hours this client uses in a typical month</label><input id="hours" type="number" value="10">
+<label>Client name</label><input id="client" value="Sarah (sample)">
+<label>What the retainer covers</label><input id="service" value="bookkeeping, reports and priority answers (sample)">
+<button onclick="gen()">Calculate tiers</button>
+<div class="out"><h2>Three retainer tiers</h2><div id="tiers"></div></div>
+<div class="out"><h2>Pitch line to send</h2><pre id="pitch"></pre><button onclick="cp('pitch')">Copy</button></div>
+<p>Numbers ready? Send it with the <a href="retainer-pitch-email.html">free retainer pitch email generator</a>, raise existing rates calmly with the <a href="price-increase-email.html">price increase email generator</a>, and keep renewals from going silent with the <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> or the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a>.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var rate=parseFloat(v('rate'))||0, hours=parseFloat(v('hours'))||0;
+var tiers=[
+{name:'Starter',h:Math.max(1,Math.round(hours*0.6)),d:0},
+{name:'Core',h:Math.max(1,Math.round(hours)),d:0.10},
+{name:'Priority',h:Math.max(1,Math.round(hours*1.6)),d:0.18}];
+var rows=tiers.map(function(t){
+var full=t.h*rate, price=full*(1-t.d);
+return '<tr><td>'+t.name+'</td><td>'+t.h+' hrs/month</td><td>'+money(full)+'</td><td>'+Math.round(t.d*100)+'%</td><td><strong>'+money(price)+'/month</strong></td></tr>';
+}).join('');
+document.getElementById('tiers').innerHTML='<table><tr><th>Tier</th><th>Reserved</th><th>At hourly rate</th><th>Commitment saving</th><th>Retainer</th></tr>'+rows+'</table><p>Sample maths from your inputs — adjust hours and discounts to your market. State in writing whether unused hours roll over one month or expire.</p>';
+var core=tiers[1], corePrice=core.h*rate*(1-core.d);
+document.getElementById('pitch').textContent='Hi '+v('client')+',\n\nYou have been using about '+core.h+' hours a month for '+v('service')+'. Instead of billing each month after the fact, I can reserve that time for you at '+money(corePrice)+'/month — a 10% saving on my hourly rate, priority turnaround, and one predictable invoice.\n\nUnused hours roll over one month. If a bigger month comes up, extra hours stay at the same retainer rate.\n\nWant me to hold the '+core.h+'-hour slot from next month? A short reply is enough and I will confirm in writing.\n\nThanks,\n[Your name]';
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
