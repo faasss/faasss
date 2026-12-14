@@ -10,7 +10,7 @@
 <meta property="og:description" content="Track every lead with a next follow-up date so none go silent. Free CSV download, no sign-up.">
 <meta property="og:type" content="article">
 <style>
-:root{--bg:#0b0f14;--panel:#121922;--line:#243144;--text:#eef3f8;--muted:#9fb0c3;--accent:#ffb454;--accent2:#57d9a3}
+:root{--bg:#0b0f14;--panel:#121922;--line:#243144;--text:#eef3f8;--muted:#9fb0c3;--accent:#ffb454;--accent2:#57d9a3;--danger:#ff6b6b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
 .wrap{max-width:860px;margin:0 auto;padding:32px 18px 64px}
 .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:700}
@@ -25,6 +25,42 @@ button.dl{background:var(--accent);color:#1a1206;border:0;font-weight:700;font-s
 .cta{margin-top:34px;background:#1a1409;border:1px solid #4a3814;border-radius:14px;padding:20px}
 .cta a.btn{display:inline-block;background:var(--accent);color:#1a1206;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;margin:6px 8px 0 0}
 footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
+/* tracker tool */
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#0e141d;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .num{font-size:24px;font-weight:700;line-height:1.2}
+.stat .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat.bad .num{color:var(--danger)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:block;font-size:13px;color:var(--muted)}
+.form input,.form select,.form textarea,.toolbar select{width:100%;margin-top:4px;background:#0e141d;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:15px;min-height:44px}
+.form .wide{grid-column:1/-1}
+.form textarea{resize:vertical;min-height:44px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button.act{background:var(--accent);color:#1a1206;border:0;font-weight:700;padding:11px 18px;border-radius:9px;cursor:pointer;min-height:44px;font-size:15px}
+button.ghost,label.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600;padding:10px 14px;border-radius:9px;cursor:pointer;min-height:44px;font-size:14px;display:inline-flex;align-items:center}
+button.ghost:hover,label.ghost:hover{border-color:var(--accent)}
+button.danger{color:var(--danger);border-color:#5a2b2b}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 10px}
+.toolbar select{width:auto;margin-top:0}
+.toolbar .spacer{flex:1}
+.privacy{font-size:13px;margin:12px 0 0}
+.msg{font-size:14px;color:var(--accent2);min-height:22px;margin:6px 0 0}
+.leads{min-width:780px}
+.leads td .sub{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;margin-left:6px}
+.tag.over{background:#4a1616;color:#ff9c9c;border:1px solid #7a2b2b}
+.tag.today{background:#4a3814;color:var(--accent);border:1px solid #7a5c22}
+tr.overdue td{background:rgba(255,80,80,.10)}
+tr.overdue td:first-child{box-shadow:inset 3px 0 0 var(--danger)}
+tr.due-today td{background:rgba(255,180,84,.07)}
+.rowbtns{white-space:nowrap}
+.rowbtns button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:6px 10px;cursor:pointer;font-size:13px;min-height:36px;margin-right:4px}
+.rowbtns button.del{color:var(--danger)}
+.empty td{text-align:center;color:var(--muted);padding:22px 12px}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.toolbar select{flex:1}}
 </style>
 </head>
 <body>
@@ -32,6 +68,58 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 <div class="kicker">Free template · No sign-up</div>
 <h1>Freelance lead tracker template</h1>
 <p>Leads do not die because your price is wrong. They die because nobody wrote back on Day 2, Day 5, and Day 9. One table with a <b>next follow-up date</b> on every row fixes that. Here is the exact structure — download it as a CSV and open it in Google Sheets or Excel.</p>
+
+<h2>Use it right here</h2>
+<p>Add your leads below. Overdue follow-ups turn red so nothing slips, and you can export everything to CSV any time.</p>
+<div class="tool">
+<div class="stats">
+<div class="stat"><div class="num" id="st-total">0</div><div class="lbl">Total leads</div></div>
+<div class="stat"><div class="num" id="st-follow">0</div><div class="lbl">To follow up</div></div>
+<div class="stat bad"><div class="num" id="st-overdue">0</div><div class="lbl">Overdue</div></div>
+<div class="stat"><div class="num" id="st-pipeline">$0</div><div class="lbl">Pipeline value</div></div>
+</div>
+
+<form class="form" id="lead-form">
+<label>Name *<input id="f-name" type="text" placeholder="Ana" autocomplete="off" required></label>
+<label>Company<input id="f-company" type="text" placeholder="Sunrise Bakery" autocomplete="off"></label>
+<label>Source<input id="f-source" type="text" placeholder="Referral, website, marketplace…" autocomplete="off"></label>
+<label>Status
+<select id="f-status">
+<option>New</option><option>Quoted</option><option>Following up</option>
+<option>Won</option><option>Lost</option><option>Later</option>
+</select></label>
+<label>Amount ($)<input id="f-amount" type="number" min="0" step="any" placeholder="300"></label>
+<label>Next follow-up<input id="f-date" type="date"></label>
+<label class="wide">Notes<textarea id="f-notes" rows="2" placeholder="One useful detail — what they asked for, a deadline, a personal hook"></textarea></label>
+<div class="btnrow wide">
+<button class="act" type="submit" id="submit-btn">Add lead</button>
+<button class="ghost" type="button" id="cancel-edit" hidden>Cancel edit</button>
+</div>
+</form>
+
+<div class="toolbar">
+<label for="filter" style="color:var(--muted);font-size:14px">Show</label>
+<select id="filter">
+<option value="All">All statuses</option>
+<option>New</option><option>Quoted</option><option>Following up</option>
+<option>Won</option><option>Lost</option><option>Later</option>
+</select>
+<span class="spacer"></span>
+<button class="ghost" type="button" id="export-btn">Export CSV</button>
+<label class="ghost" for="import-file">Import CSV</label>
+<input id="import-file" type="file" accept=".csv,text/csv" hidden>
+<button class="ghost" type="button" id="sample-btn">Load sample data</button>
+<button class="ghost danger" type="button" id="clear-btn">Clear all</button>
+</div>
+<p class="msg" id="msg" role="status"></p>
+
+<div class="scroll"><table class="leads">
+<thead><tr><th>Lead</th><th>Source</th><th>Status</th><th>Amount</th><th>Next follow-up</th><th>Notes</th><th>Actions</th></tr></thead>
+<tbody id="lead-rows"></tbody>
+</table></div>
+
+<p class="privacy"><b>Your data stays on this device.</b> Leads are saved only in your browser (localStorage) — nothing is uploaded to a server. Clearing your browser data will erase them, so export a CSV now and then as a backup. Importing a CSV <b>merges</b> into your current list (it does not replace it), and rows that look like duplicates are skipped.</p>
+</div>
 
 <h2>The columns that matter</h2>
 <div class="scroll"><table>
@@ -48,7 +136,7 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 </table></div>
 
 <button class="dl" id="dl">Download the CSV template</button>
-<p>Sample rows are marked as samples — delete them and add your own leads. Sort by <b>Next follow-up</b> every morning; anything due today gets an email before other work. Need the words? Use the free <a href="follow-up-email-templates.html">Day 2/5/9 follow-up email templates</a>, and see the whole flow in the <a href="demo.html">30-second live demo</a>.</p>
+<p>Prefer a spreadsheet? That button downloads the blank template structure (with sample rows, marked as samples — delete them and add your own leads) for Google Sheets or Excel. It is separate from <b>Export CSV</b> above, which exports the leads you entered here. Sort by <b>Next follow-up</b> every morning; anything due today gets an email before other work. Need the words? Use the free <a href="follow-up-email-templates.html">Day 2/5/9 follow-up email templates</a>, and see the whole flow in the <a href="demo.html">30-second live demo</a>.</p>
 
 <h2>Rules that keep it alive</h2>
 <ul>
@@ -57,57 +145,6 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 <li><b>Log the reply the same day.</b> Two minutes now saves a confused email later.</li>
 </ul>
 
-
-<h2>Use it right here — saved in your browser</h2>
-<p>Add a lead and it stays on this device (nothing is uploaded). Come back tomorrow and the list is still here, with anything due highlighted. Export your own leads to CSV any time.</p>
-<div class="scroll"><table id="lt"><tr><th>Lead</th><th>Need</th><th>Price</th><th>Stage</th><th>Next follow-up</th><th></th></tr></table></div>
-<p>
-<input id="ln" placeholder="Lead name" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin:4px 4px 4px 0">
-<input id="lneed" placeholder="What they need" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin:4px 4px 4px 0">
-<input id="lprice" placeholder="Quoted $" type="number" style="padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);width:110px;margin:4px 4px 4px 0">
-<button class="dl" id="add" style="margin-top:4px">Add lead</button>
-<button class="dl" id="exp" style="margin-top:4px;background:var(--accent2)">Export my leads (CSV)</button>
-</p>
-<p id="lstat"></p>
-<script>
-var KEY="leadTrackerV1";
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(a){localStorage.setItem(KEY,JSON.stringify(a))}
-function fmt(d){return d.toISOString().slice(0,10)}
-function render(){
- var a=load(),t=document.getElementById("lt"),today=fmt(new Date());
- t.innerHTML="<tr><th>Lead</th><th>Need</th><th>Price</th><th>Stage</th><th>Next follow-up</th><th></th></tr>";
- var due=0;
- a.forEach(function(r,i){
-  var tr=document.createElement("tr");
-  var isDue=r.next<=today&&r.stage!=="Won"&&r.stage!=="Lost"; if(isDue)due++;
-  tr.innerHTML="<td><b></b></td><td></td><td></td><td></td><td"+(isDue?' style="color:var(--accent);font-weight:700"':"")+">"+r.next+(isDue?" — due":"")+"</td>";
-  tr.children[0].firstChild.textContent=r.name; tr.children[1].textContent=r.need;
-  tr.children[2].textContent=r.price?"$"+r.price:""; tr.children[3].textContent=r.stage;
-  var td=document.createElement("td");
-  var b1=document.createElement("button"); b1.textContent="Touched today";
-  b1.onclick=function(){var x=load();x[i].touches=(x[i].touches||0)+1;var add=[2,3,4][Math.min(x[i].touches-1,2)];var d=new Date();d.setDate(d.getDate()+add);x[i].next=fmt(d);x[i].stage=x[i].touches>=3?"Later":"Following up";save(x);render();};
-  var b2=document.createElement("button"); b2.textContent="Won";
-  b2.onclick=function(){var x=load();x[i].stage="Won";save(x);render();};
-  var b3=document.createElement("button"); b3.textContent="Delete";
-  b3.onclick=function(){var x=load();x.splice(i,1);save(x);render();};
-  td.append(b1,b2,b3); tr.appendChild(td); t.appendChild(tr);
- });
- document.getElementById("lstat").textContent=a.length? a.length+" lead(s) saved on this device · "+due+" due now.":"No leads yet — add your first one above.";
-}
-document.getElementById("add").onclick=function(){
- var n=document.getElementById("ln").value.trim(); if(!n)return;
- var d=new Date(); d.setDate(d.getDate()+2);
- var a=load(); a.push({name:n,need:document.getElementById("lneed").value.trim(),price:document.getElementById("lprice").value,stage:"New",next:fmt(d),touches:0});
- save(a); document.getElementById("ln").value="";document.getElementById("lneed").value="";document.getElementById("lprice").value=""; render();
-};
-document.getElementById("exp").onclick=function(){
- var rows=[["Lead name","Need","Quoted price","Stage","Next follow-up"]].concat(load().map(function(r){return[r.name,r.need,r.price,r.stage,r.next]}));
- var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
- var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="my-leads.csv"; a.click(); URL.revokeObjectURL(a.href);
-};
-render();
-</script>
 <div class="cta">
 <p><b>Want it automated?</b> The bundle pairs this tracker with outreach scripts and a money tracker — or have the full system (form → table → reminders) set up in your own accounts.</p>
 <a class="btn" href="https://faasss.gumroad.com/l/ghjuw">Templates bundle — $49</a>
@@ -116,19 +153,382 @@ render();
 <footer><a href="index.html">More free freelancer tools</a> · <a href="demo.html">Live demo</a></footer>
 </div>
 <script>
-document.getElementById("dl").addEventListener("click",function(){
-  var rows=[
-    ["Lead name","Contact","Source","Need","Quoted price","Stage","Last touch","Next follow-up","Notes"],
-    ["SAMPLE — Ana (bakery owner)","ana@example.com","Referral","Menu redesign","$300","Following up","","","Asked about weekend rush"],
-    ["SAMPLE — Ben (coach)","ben@example.com","Website","Landing page","$600","Quoted","","","Wants it before launch"]
+"use strict";
+var STATUSES = ["New","Quoted","Following up","Won","Lost","Later"];
+var STORAGE_KEY = "lead-tracker-v1";
+
+/* ---------- pure logic (also exercised by node tests) ---------- */
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function toISODate(d){ return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+function todayStr(now){ return toISODate(now || new Date()); }
+function isClosed(lead){ return lead.status === "Won" || lead.status === "Lost"; }
+function isOverdue(lead, today){
+  return !!lead.nextDate && !isClosed(lead) && lead.nextDate < (today || todayStr());
+}
+function isDueToday(lead, today){
+  return !!lead.nextDate && !isClosed(lead) && lead.nextDate === (today || todayStr());
+}
+function computeStats(leads, today){
+  today = today || todayStr();
+  var s = { total: leads.length, toFollowUp: 0, overdue: 0, pipeline: 0 };
+  leads.forEach(function(l){
+    if (!isClosed(l)){
+      if (l.nextDate) s.toFollowUp++;
+      s.pipeline += Number(l.amount) || 0;
+    }
+    if (isOverdue(l, today)) s.overdue++;
+  });
+  return s;
+}
+function normalizeStatus(raw){
+  var v = String(raw || "").trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
+  var map = {
+    "new":"New", "quoted":"Quoted", "quote sent":"Quoted",
+    "following up":"Following up", "follow up":"Following up", "followup":"Following up",
+    "won":"Won", "closed won":"Won", "lost":"Lost", "closed lost":"Lost",
+    "later":"Later", "parked":"Later", "on hold":"Later"
+  };
+  return map[v] || "New";
+}
+function parseAmount(raw){
+  if (typeof raw === "number") return isFinite(raw) ? raw : 0;
+  var n = parseFloat(String(raw || "").replace(/[^0-9.\-]/g, ""));
+  return isFinite(n) ? n : 0;
+}
+function normalizeDate(raw){
+  var v = String(raw || "").trim();
+  if (!v) return "";
+  var m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + "-" + pad2(+m[2]) + "-" + pad2(+m[3]);
+  m = v.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/);
+  if (m) return m[3] + "-" + pad2(+m[1]) + "-" + pad2(+m[2]); /* assume M/D/YYYY */
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? "" : toISODate(d);
+}
+function csvEscape(v){
+  var s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+var CSV_HEADERS = ["Name","Company","Source","Status","Amount","Next follow-up","Notes"];
+function leadsToCSV(leads){
+  var lines = [CSV_HEADERS.join(",")];
+  leads.forEach(function(l){
+    lines.push([l.name, l.company, l.source, l.status,
+      (Number(l.amount) || 0) ? String(Number(l.amount)) : "",
+      l.nextDate, l.notes].map(csvEscape).join(","));
+  });
+  return lines.join("\r\n") + "\r\n";
+}
+/* RFC-4180 style parser: quoted fields, "" escapes, commas/newlines inside quotes, CRLF. */
+function parseCSV(text){
+  var rows = [], row = [], field = "", inQuotes = false, i, c;
+  text = String(text || "").replace(/^\uFEFF/, "");
+  for (i = 0; i < text.length; i++){
+    c = text[i];
+    if (inQuotes){
+      if (c === '"'){
+        if (text[i+1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else if (c === '"' && field === ""){
+      inQuotes = true;
+    } else if (c === ","){
+      row.push(field); field = "";
+    } else if (c === "\n" || c === "\r"){
+      if (c === "\r" && text[i+1] === "\n") i++;
+      row.push(field); field = "";
+      rows.push(row); row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(cell){ return String(cell).trim() !== ""; }); });
+}
+var HEADER_ALIASES = {
+  name: ["name","lead name","lead","contact name","client","client name"],
+  company: ["company","business","organization","organisation","company name"],
+  source: ["source","channel","lead source"],
+  status: ["status","stage","lead status"],
+  amount: ["amount","quoted price","price","value","quote","deal value"],
+  nextDate: ["next follow-up","next follow up","next followup","follow-up date","follow up date","next date","due date","next contact"],
+  notes: ["notes","note","comments","comment"],
+  need: ["need","needs","project","request"],
+  contact: ["contact","email","e-mail","phone"]
+};
+function headerKey(raw){
+  var v = String(raw || "").trim().toLowerCase().replace(/[_]+/g, " ").replace(/\s+/g, " ");
+  for (var key in HEADER_ALIASES){
+    if (HEADER_ALIASES[key].indexOf(v) !== -1) return key;
+  }
+  return null;
+}
+function csvToLeads(text){
+  var rows = parseCSV(text);
+  if (!rows.length) return [];
+  var keys = rows[0].map(headerKey);
+  var hasHeader = keys.some(function(k){ return k !== null; });
+  var start = hasHeader ? 1 : 0;
+  if (!hasHeader) keys = ["name","company","source","status","amount","nextDate","notes"];
+  var leads = [];
+  for (var r = start; r < rows.length; r++){
+    var rec = {};
+    rows[r].forEach(function(cell, idx){
+      var k = keys[idx];
+      if (k && rec[k] === undefined) rec[k] = String(cell).trim();
+    });
+    if (!rec.name) continue;
+    var notes = rec.notes || "";
+    if (rec.need) notes = notes ? rec.need + " — " + notes : rec.need;
+    if (rec.contact) notes = notes ? notes + " (Contact: " + rec.contact + ")" : "Contact: " + rec.contact;
+    leads.push({
+      name: rec.name,
+      company: rec.company || "",
+      source: rec.source || "",
+      status: normalizeStatus(rec.status),
+      amount: parseAmount(rec.amount),
+      nextDate: normalizeDate(rec.nextDate),
+      notes: notes
+    });
+  }
+  return leads;
+}
+function dedupeKey(l){
+  return [l.name, l.company, l.nextDate].map(function(v){
+    return String(v || "").trim().toLowerCase();
+  }).join("|");
+}
+/* Merge incoming into existing, skipping duplicates. Returns {merged, added, skipped}. */
+function mergeLeads(existing, incoming){
+  var seen = {};
+  existing.forEach(function(l){ seen[dedupeKey(l)] = true; });
+  var merged = existing.slice(), added = 0, skipped = 0;
+  incoming.forEach(function(l){
+    var k = dedupeKey(l);
+    if (seen[k]){ skipped++; return; }
+    seen[k] = true; merged.push(l); added++;
+  });
+  return { merged: merged, added: added, skipped: skipped };
+}
+function sampleLeads(now){
+  function offset(days){
+    var d = new Date((now || new Date()).getTime());
+    d.setDate(d.getDate() + days);
+    return toISODate(d);
+  }
+  return [
+    { name:"Ana", company:"Sunrise Bakery", source:"Referral", status:"Following up", amount:300, nextDate:offset(-3), notes:"Menu redesign. Asked about the weekend rush — this one is overdue on purpose so you can see the red highlight." },
+    { name:"Ben", company:"Ben Carter Coaching", source:"Website", status:"Quoted", amount:600, nextDate:offset(0), notes:"Landing page. Wants it live before his launch." },
+    { name:"Priya", company:"Northwind Studio", source:"Marketplace", status:"New", amount:450, nextDate:offset(2), notes:"Asked for a portfolio refresh and rates." },
+    { name:"Marco", company:"Marco's Gym", source:"Social", status:"Won", amount:800, nextDate:offset(-10), notes:"Signed. Kickoff call booked." }
   ];
-  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  a.download="freelance-lead-tracker.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
+}
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday,
+    computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
+    normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
+    csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
+}
+
+/* ---------- browser UI ---------- */
+if (typeof document !== "undefined"){
+  var leads = load();
+  var editingId = null;
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e){ return []; }
+  }
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); } catch (e){}
+  }
+  function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function money(n){
+    var v = Number(n) || 0;
+    return "$" + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  function $(id){ return document.getElementById(id); }
+  function setMsg(text){ $("msg").textContent = text || ""; }
+
+  function render(){
+    var today = todayStr();
+    var stats = computeStats(leads, today);
+    $("st-total").textContent = stats.total;
+    $("st-follow").textContent = stats.toFollowUp;
+    $("st-overdue").textContent = stats.overdue;
+    $("st-pipeline").textContent = money(stats.pipeline);
+
+    var filter = $("filter").value;
+    var visible = leads.filter(function(l){ return filter === "All" || l.status === filter; });
+    visible.sort(function(a, b){
+      if (!a.nextDate && !b.nextDate) return a.name.localeCompare(b.name);
+      if (!a.nextDate) return 1;
+      if (!b.nextDate) return -1;
+      return a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : a.name.localeCompare(b.name);
+    });
+
+    if (!visible.length){
+      $("lead-rows").innerHTML = '<tr class="empty"><td colspan="7">' +
+        (leads.length ? "No leads with this status." :
+          "No leads yet. Add your first one above, or load the sample data to see how it works.") +
+        "</td></tr>";
+      return;
+    }
+    $("lead-rows").innerHTML = visible.map(function(l){
+      var over = isOverdue(l, today), due = isDueToday(l, today);
+      var cls = over ? ' class="overdue"' : due ? ' class="due-today"' : "";
+      var tag = over ? '<span class="tag over">Overdue</span>' :
+                due ? '<span class="tag today">Due today</span>' : "";
+      return "<tr" + cls + ">" +
+        "<td><b>" + esc(l.name) + "</b>" +
+          (l.company ? '<div class="sub">' + esc(l.company) + "</div>" : "") + "</td>" +
+        "<td>" + esc(l.source || "—") + "</td>" +
+        '<td><span class="badge">' + esc(l.status) + "</span></td>" +
+        "<td>" + ((Number(l.amount) || 0) ? money(l.amount) : "—") + "</td>" +
+        "<td>" + (l.nextDate ? esc(l.nextDate) + tag : "—") + "</td>" +
+        "<td>" + esc(l.notes || "—") + "</td>" +
+        '<td class="rowbtns"><button type="button" data-edit="' + esc(l.id) + '">Edit</button>' +
+        '<button type="button" class="del" data-del="' + esc(l.id) + '">Delete</button></td></tr>';
+    }).join("");
+  }
+
+  function resetForm(){
+    editingId = null;
+    $("lead-form").reset();
+    $("f-status").value = "New";
+    $("submit-btn").textContent = "Add lead";
+    $("cancel-edit").hidden = true;
+  }
+
+  $("lead-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("f-name").value.trim();
+    if (!name){ setMsg("Give the lead a name first."); return; }
+    var data = {
+      name: name,
+      company: $("f-company").value.trim(),
+      source: $("f-source").value.trim(),
+      status: $("f-status").value,
+      amount: parseAmount($("f-amount").value),
+      nextDate: $("f-date").value || "",
+      notes: $("f-notes").value.trim()
+    };
+    if (editingId){
+      leads = leads.map(function(l){
+        return l.id === editingId ? Object.assign({}, l, data) : l;
+      });
+      setMsg("Saved changes to " + name + ".");
+    } else {
+      data.id = newId();
+      leads.push(data);
+      setMsg("Added " + name + ".");
+    }
+    save(); resetForm(); render();
+  });
+  $("cancel-edit").addEventListener("click", function(){ resetForm(); setMsg(""); });
+  $("filter").addEventListener("change", render);
+
+  $("lead-rows").addEventListener("click", function(ev){
+    var editId = ev.target.getAttribute && ev.target.getAttribute("data-edit");
+    var delId = ev.target.getAttribute && ev.target.getAttribute("data-del");
+    if (editId){
+      var l = leads.filter(function(x){ return x.id === editId; })[0];
+      if (!l) return;
+      editingId = l.id;
+      $("f-name").value = l.name; $("f-company").value = l.company || "";
+      $("f-source").value = l.source || ""; $("f-status").value = l.status;
+      $("f-amount").value = (Number(l.amount) || 0) ? l.amount : "";
+      $("f-date").value = l.nextDate || ""; $("f-notes").value = l.notes || "";
+      $("submit-btn").textContent = "Save changes";
+      $("cancel-edit").hidden = false;
+      $("f-name").focus();
+      setMsg("Editing " + l.name + " — change anything, then Save changes.");
+    } else if (delId){
+      var gone = leads.filter(function(x){ return x.id === delId; })[0];
+      leads = leads.filter(function(x){ return x.id !== delId; });
+      if (editingId === delId) resetForm();
+      save(); render();
+      setMsg(gone ? "Deleted " + gone.name + "." : "Deleted.");
+    }
+  });
+
+  function download(filename, text){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  $("export-btn").addEventListener("click", function(){
+    if (!leads.length){ setMsg("Nothing to export yet — add a lead first."); return; }
+    download("my-leads.csv", leadsToCSV(leads));
+    setMsg("Exported " + leads.length + " lead(s) to my-leads.csv.");
+  });
+
+  $("import-file").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var incoming = csvToLeads(String(reader.result || ""));
+      if (!incoming.length){
+        setMsg("No leads found in that file. Check it has a header row with a Name column.");
+        return;
+      }
+      incoming.forEach(function(l){ l.id = newId(); });
+      var result = mergeLeads(leads, incoming);
+      leads = result.merged;
+      save(); render();
+      setMsg("Import merged: " + result.added + " added, " + result.skipped +
+             " duplicate(s) skipped. Your existing leads were kept.");
+    };
+    reader.onerror = function(){ setMsg("Could not read that file."); };
+    reader.readAsText(file);
+  });
+
+  $("sample-btn").addEventListener("click", function(){
+    var samples = sampleLeads();
+    samples.forEach(function(l){ l.id = newId(); });
+    var result = mergeLeads(leads, samples);
+    leads = result.merged;
+    save(); render();
+    setMsg(result.added ? "Sample data loaded — note the red overdue row. Delete the samples whenever you like."
+                         : "Sample data is already in your list.");
+  });
+
+  $("clear-btn").addEventListener("click", function(){
+    if (!leads.length){ setMsg("The list is already empty."); return; }
+    if (!confirm("Delete all " + leads.length + " lead(s)? This cannot be undone. Export a CSV first if you want a backup.")) return;
+    leads = [];
+    resetForm(); save(); render();
+    setMsg("All leads cleared.");
+  });
+
+  /* Blank spreadsheet template (separate from exporting your own leads above). */
+  $("dl").addEventListener("click", function(){
+    var rows = [
+      ["Lead name","Contact","Source","Need","Quoted price","Stage","Last touch","Next follow-up","Notes"],
+      ["SAMPLE — Ana (bakery owner)","ana@example.com","Referral","Menu redesign","$300","Following up","","","Asked about weekend rush"],
+      ["SAMPLE — Ben (coach)","ben@example.com","Website","Landing page","$600","Quoted","","","Wants it before launch"]
+    ];
+    var csv = rows.map(function(r){
+      return r.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\n");
+    download("freelance-lead-tracker.csv", csv);
+  });
+
+  render();
+}
 </script>
 </body>
 </html>

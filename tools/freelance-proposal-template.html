@@ -1,61 +1,361 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Freelance Proposal Template Generator — Scope, Price & Timeline</title>
 <meta name="description" content="Generate a clear freelance proposal in minutes: problem, scope, deliverables, timeline, price options, next step and follow-up dates. Free, no sign-up.">
-<style>body{margin:0;background:#0b0f14;color:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12}.sub,.hint{color:#9fb0c3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.grid{grid-template-columns:1fr}}label{display:block;font-weight:600;margin:14px 0 6px}input,textarea,select{width:100%;box-sizing:border-box;background:#0d141d;border:1px solid #243144;color:#eef3f8;border-radius:10px;padding:12px;font-size:16px}textarea{min-height:84px}.panel{background:#121922;border:1px solid #243144;border-radius:16px;padding:22px}pre{white-space:pre-wrap;background:#0d141d;border:1px solid #243144;border-radius:12px;padding:16px;min-height:420px}button,a.btn{display:inline-block;background:#ffb454;color:#1a1206;border:0;font-weight:700;padding:13px 20px;border-radius:10px;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}.cta{background:#1a1409;border:1px solid #4a3814;border-radius:12px;padding:18px;margin-top:22px}a{color:#ffb454}</style>
+<style>
+body{margin:0;background:#0b0f14;color:#eef3f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:.4em 0}
+.sub,.hint{color:#9fb0c3}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;box-sizing:border-box;background:#0d141d;border:1px solid #243144;color:#eef3f8;border-radius:10px;padding:12px;font-size:16px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+.panel{background:#121922;border:1px solid #243144;border-radius:16px;padding:22px}
+.panel h2{margin-top:0}
+.group{border-top:1px solid #243144;margin-top:22px;padding-top:6px}
+.group:first-of-type{border-top:0;margin-top:0}
+.group h3{color:#ffb454;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin:16px 0 2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+pre{white-space:pre-wrap;background:#0d141d;border:1px solid #243144;border-radius:12px;padding:16px;max-height:420px;overflow:auto;font-size:14px}
+button,a.btn{display:inline-block;background:#ffb454;color:#1a1206;border:0;font-weight:700;padding:13px 20px;border-radius:10px;cursor:pointer;text-decoration:none;margin:8px 8px 0 0;font-size:15px;font-family:inherit}
+button.secondary{background:#1b2635;color:#eef3f8;border:1px solid #33465e}
+button.small{padding:7px 12px;font-size:13px;margin:0 0 0 8px}
+.cta{background:#1a1409;border:1px solid #4a3814;border-radius:12px;padding:18px;margin-top:22px}
+a{color:#ffb454}
+.notice{background:#0d1a24;border:1px solid #23455c;border-radius:12px;padding:12px 16px;color:#bcd6e8}
+.drafts{list-style:none;padding:0;margin:10px 0 0}
+.drafts li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0d141d;border:1px solid #243144;border-radius:10px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.drafts .meta{color:#9fb0c3;font-size:13px;display:block}
+details{margin-top:16px}
+summary{cursor:pointer;color:#ffb454;font-weight:600}
+/* Formal proposal document preview */
+.doc{background:#fff;color:#17202a;border-radius:12px;padding:38px 40px;box-shadow:0 10px 34px rgba(0,0,0,.35);font-size:15.5px}
+@media(max-width:520px){.doc{padding:26px 20px}}
+.doc .kicker{color:#8a6a2f;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0}
+.doc h2{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.15;margin:8px 0 14px;color:#10161d}
+.doc .docmeta{border-top:2px solid #17202a;border-bottom:1px solid #d7dee6;padding:10px 0;margin-bottom:8px;color:#3d4a58;font-size:14px}
+.doc .docmeta b{color:#17202a}
+.doc h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2f;margin:24px 0 6px}
+.doc p{margin:6px 0}
+.doc ul{margin:6px 0;padding-left:20px}
+.doc li{margin:4px 0}
+.doc .options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+@media(max-width:520px){.doc .options{grid-template-columns:1fr}}
+.doc .option{border:1px solid #d7dee6;border-radius:10px;padding:14px 16px}
+.doc .option .price{font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#10161d}
+.doc .option .dep{color:#3d4a58;font-size:14px}
+.doc .next{background:#f6f1e5;border:1px solid #e3d3ab;border-radius:10px;padding:14px 16px;margin-top:8px}
+.doc .sign{margin-top:28px;color:#3d4a58}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .no-print{display:none!important}
+  .grid{display:block}
+  .panel.preview-panel{background:#fff;border:0;padding:0}
+  .doc{box-shadow:none;border-radius:0;padding:0;font-size:12pt}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a freelance proposal include?","acceptedAnswer":{"@type":"Answer","text":"The client problem, scope, deliverables, exclusions, timeline, price options, payment terms and one clear next step with a reply date."}},{"@type":"Question","name":"How fast should I follow up a proposal?","acceptedAnswer":{"@type":"Answer","text":"A practical rhythm is Day 2, Day 5 and Day 9 after sending, each message adding one useful detail instead of only asking for a decision."}}]}</script></head>
-<body><div class="wrap"><p><a href="./">← Free freelancer tools</a></p>
+<body><div class="wrap">
+<div class="no-print">
+<p><a href="./">← Free freelancer tools</a></p>
 <h1>Free freelance proposal template generator</h1>
-<p class="sub">Turn a vague enquiry into a proposal a client can say yes to: problem, scope, deliverables, timeline, two price options and one next step. Runs in your browser — nothing you type is sent anywhere.</p>
-<div class="grid"><div class="panel">
-<label>Your name / studio</label><input id="name" value="Alex Studio">
-<label>Client name</label><input id="client" value="Sample Client (example)">
-<label>Problem they described</label><textarea id="problem">Enquiries arrive by email and form, but follow-up depends on memory, so warm leads go quiet.</textarea>
-<label>Deliverables (one per line)</label><textarea id="deliv">Lead tracker with owner and next-action dates
+<p class="sub">Turn a vague enquiry into a proposal a client can say yes to: problem, approach, deliverables, timeline, two price options, terms and one next step. Runs in your browser — nothing you type is sent anywhere.</p>
+<p class="notice"><strong>Your data stays on this device.</strong> Drafts and the automatic save are kept only in this browser's local storage (localStorage) on this computer or phone. Nothing is uploaded, and there is no account. Clearing your browser data will remove saved drafts, so copy or print anything you need to keep elsewhere.</p>
+</div>
+
+<div class="grid">
+<div class="panel no-print">
+<h2>Edit your proposal</h2>
+
+<div class="group"><h3>1 · Background</h3>
+<label for="name">Your name / studio</label><input id="name" value="Alex Studio">
+<label for="client">Client name</label><input id="client" value="Sample Client (example)">
+<label for="title">Proposal title</label><input id="title" value="Lead follow-up setup proposal">
+<label for="date">Proposal date</label><input id="date" type="date">
+<label for="problem">Background — the problem they described</label><textarea id="problem">Enquiries arrive by email and form, but follow-up depends on memory, so warm leads go quiet.</textarea>
+</div>
+
+<div class="group"><h3>2 · Approach &amp; deliverables</h3>
+<label for="approach">Approach — how you will tackle it</label><textarea id="approach">Start with the current enquiry flow, set up one tracker so every lead has an owner and a next-action date, then test the whole routine with a sample enquiry before handover. You get a short walkthrough at the end, so the routine keeps running without relying on memory.</textarea>
+<label for="deliv">Deliverables (one per line)</label><textarea id="deliv">Lead tracker with owner and next-action dates
 Day 2 / Day 5 / Day 9 follow-up templates
 Reminder routine tested end to end</textarea>
-<label>Not included</label><textarea id="excl">Paid advertising, copywriting for ads, work outside the listed deliverables.</textarea>
-<label>Timeline</label><input id="time" value="5 working days from deposit and access">
-<label>Option A — core price ($)</label><input id="pa" type="number" value="490">
-<label>Option B — core + extras price ($)</label><input id="pb" type="number" value="790">
-<label>Option B extras</label><input id="extras" value="3 rewritten follow-up emails + 7 days of questions">
-<label>Deposit (%)</label><input id="dep" type="number" value="50">
-<label>Reply-by date</label><input id="reply" type="date">
-</div><div class="panel"><h2>Your proposal</h2><pre id="out"></pre>
-<button id="copy">Copy proposal</button><button id="print">Print / save PDF</button>
-<p class="hint" id="msg"></p></div></div>
+<label for="excl">Not included</label><textarea id="excl">Paid advertising, copywriting for ads, work outside the listed deliverables.</textarea>
+</div>
+
+<div class="group"><h3>3 · Timeline &amp; price</h3>
+<label for="time">Timeline</label><input id="time" value="5 working days from deposit and access">
+<div class="row">
+<div><label for="pa">Option A — core price ($)</label><input id="pa" type="number" min="0" value="490"></div>
+<div><label for="pb">Option B — core + extras price ($)</label><input id="pb" type="number" min="0" value="790"></div>
+</div>
+<label for="extras">Option B extras</label><input id="extras" value="3 rewritten follow-up emails + 7 days of questions">
+<label for="dep">Deposit (%)</label><input id="dep" type="number" min="0" max="100" value="50">
+</div>
+
+<div class="group"><h3>4 · Terms &amp; next step</h3>
+<label for="terms">Terms — payment, revision rounds, pausing</label><textarea id="terms">The deposit shown above books the start date. The balance is due within 7 days of final delivery.
+
+Two rounds of revisions to the listed deliverables are included. Extra rounds or new scope are quoted before any extra work starts.
+
+Either side can pause the work with written notice; work completed up to that point is invoiced.</textarea>
+<label for="next">Next step</label><textarea id="next">Reply "A" or "B" and I will send the deposit invoice and start date the same day. If timing is off, tell me the month that works and I will check in then — no chasing in between.</textarea>
+<label for="reply">Reply-by date</label><input id="reply" type="date">
+</div>
+
+<div class="group"><h3>Drafts on this device</h3>
+<p class="hint">The current edit saves automatically in this browser, so a refresh will not lose it. Save named drafts to keep several proposals side by side.</p>
+<button id="saveDraft" type="button">Save draft</button>
+<p class="hint" id="draftMsg" role="status"></p>
+<ul class="drafts" id="draftList"></ul>
+</div>
+</div>
+
+<div class="panel preview-panel">
+<h2 class="no-print">Live preview</h2>
+<div class="doc" id="doc"></div>
+<div class="no-print">
+<button id="copy" type="button">Copy proposal</button><button id="print" type="button" class="secondary">Print / save PDF</button>
+<p class="hint" id="msg" role="status"></p>
+<details><summary>Plain-text version (what Copy puts on your clipboard)</summary><pre id="out"></pre></details>
+</div>
+</div>
+</div>
+
+<div class="no-print">
 <div class="cta"><h2>Sent the proposal? Do not let it go quiet.</h2>
 <p>Most proposals die from silence, not price. Use the free <a href="follow-up-email-templates.html">Day 2/5/9 follow-up templates</a>, track every lead in the <a href="lead-tracker-template.html">free lead tracker</a>, or get the full outreach + follow-up + money-tracking set in one bundle.</p>
 <a class="btn" href="https://faasss.gumroad.com/l/ghjuw" target="_blank" rel="noopener">Templates bundle — $49 →</a>
 <a class="btn" href="https://faasss.gumroad.com/l/bzffpi" target="_blank" rel="noopener">Client outreach scripts — $19 →</a></div>
 <h2>Proposal checklist</h2><ul><li>Repeat the client's problem in their words before listing your work.</li><li>Two options beat one price: the choice becomes which, not whether.</li><li>Name exclusions now; scope creep is cheaper to prevent than to bill.</li><li>End with one next step and a date, then follow up on Day 2, 5 and 9.</li></ul>
 <p class="hint">Example text above is sample wording, not a real client case. Adjust terms to your situation; this page is not legal advice. See also: <a href="freelance-contract-template.html">contract template</a> · <a href="freelance-invoice-generator.html">invoice generator</a> · <a href="demo.html">follow-up demo</a></p>
-</div><script>
-const ids=["name","client","problem","deliv","excl","time","pa","pb","extras","dep","reply"];
-function v(id){return document.getElementById(id).value.trim()}
-function render(){const depA=Math.round(v("pa")*v("dep")/100);
-document.getElementById("out").textContent=`Proposal for ${v("client")} — from ${v("name")}
+<p>Before the quote: <a href="discovery-call-questions.html">free discovery call questions generator</a> — uncover the outcome, deadline and decision-maker first.</p>
+</div>
+</div>
+<script>
+"use strict";
+var FIELD_IDS = ["name","client","title","date","problem","approach","deliv","excl","time","pa","pb","extras","dep","terms","next","reply"];
+var DRAFTS_KEY = "proposalDrafts.v1";
+var AUTOSAVE_KEY = "proposalAutosave.v1";
 
-THE PROBLEM
-${v("problem")}
+function num(x){ var n = Number(x); return isFinite(n) ? n : 0; }
+function depositAmount(price, pct){
+  var p = Math.min(100, Math.max(0, num(pct)));
+  return Math.round(num(price) * p / 100);
+}
+function money(n){
+  var v = num(n);
+  return "$" + v.toLocaleString("en-US", {
+    minimumFractionDigits: Number.isInteger(v) ? 0 : 2,
+    maximumFractionDigits: 2
+  });
+}
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function formatDate(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+  if(!m) return "";
+  return Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1];
+}
+function textLines(s){
+  return String(s || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function paragraphs(s){
+  return String(s || "").split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean)
+    .map(function(p){ return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+}
 
-WHAT YOU GET
-${v("deliv").split("\n").filter(Boolean).map(x=>"• "+x).join("\n")}
+function buildPlainText(d){
+  var depA = depositAmount(d.pa, d.dep), depB = depositAmount(d.pb, d.dep);
+  var dateLine = formatDate(d.date);
+  var replyLine = formatDate(d.reply);
+  var out = [];
+  out.push((d.title || "Proposal").trim());
+  out.push("Prepared for " + (d.client || "").trim() + " — from " + (d.name || "").trim());
+  if(dateLine) out.push("Date: " + dateLine);
+  out.push("", "THE PROBLEM", (d.problem || "").trim());
+  out.push("", "THE APPROACH", (d.approach || "").trim());
+  out.push("", "WHAT YOU GET");
+  textLines(d.deliv).forEach(function(x){ out.push("• " + x); });
+  out.push("", "NOT INCLUDED", (d.excl || "").trim());
+  out.push("", "TIMELINE", (d.time || "").trim());
+  out.push("", "OPTIONS",
+    "A) Core — " + money(d.pa) + " (deposit " + money(depA) + " to start)",
+    "B) Core + extras — " + money(d.pb) + " (deposit " + money(depB) + " to start): " + (d.extras || "").trim());
+  out.push("", "TERMS", (d.terms || "").trim());
+  out.push("", "NEXT STEP", (d.next || "").trim());
+  if(replyLine) out.push("Please reply by " + replyLine + ".");
+  out.push("", "— " + (d.name || "").trim());
+  return out.join("\n");
+}
 
-NOT INCLUDED
-${v("excl")}
+function buildDocHtml(d){
+  var depA = depositAmount(d.pa, d.dep), depB = depositAmount(d.pb, d.dep);
+  var dateLine = formatDate(d.date), replyLine = formatDate(d.reply);
+  var h = "";
+  h += '<p class="kicker">Proposal</p>';
+  h += "<h2>" + esc((d.title || "Proposal").trim()) + "</h2>";
+  h += '<div class="docmeta">Prepared for <b>' + esc(d.client) + "</b> · From <b>" + esc(d.name) + "</b>"
+     + (dateLine ? " · " + esc(dateLine) : "") + "</div>";
+  h += "<h3>The problem</h3>" + paragraphs(d.problem);
+  h += "<h3>The approach</h3>" + paragraphs(d.approach);
+  h += "<h3>What you get</h3><ul>"
+     + textLines(d.deliv).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  h += "<h3>Not included</h3>" + paragraphs(d.excl);
+  h += "<h3>Timeline</h3>" + paragraphs(d.time);
+  h += '<h3>Options</h3><div class="options">'
+     + '<div class="option"><b>A · Core</b><div class="price">' + money(d.pa) + '</div>'
+     + '<div class="dep">Deposit ' + money(depA) + " (" + esc(d.dep) + "%) to start</div></div>"
+     + '<div class="option"><b>B · Core + extras</b><div class="price">' + money(d.pb) + '</div>'
+     + '<div class="dep">Deposit ' + money(depB) + " (" + esc(d.dep) + "%) to start</div>"
+     + "<p>" + esc(d.extras) + "</p></div></div>";
+  h += "<h3>Terms</h3>" + paragraphs(d.terms);
+  h += '<h3>Next step</h3><div class="next">' + paragraphs(d.next)
+     + (replyLine ? "<p><b>Please reply by " + esc(replyLine) + ".</b></p>" : "") + "</div>";
+  h += '<p class="sign">— ' + esc(d.name) + "</p>";
+  return h;
+}
 
-TIMELINE
-${v("time")}
+/* Draft (de)serialisation — plain JSON so it round-trips through localStorage. */
+function makeDraft(data, savedAt, id){
+  return { id: id || ("d" + savedAt), savedAt: savedAt, data: data };
+}
+function serializeDrafts(drafts){ return JSON.stringify(drafts); }
+function parseDrafts(raw){
+  if(!raw) return [];
+  try {
+    var v = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return Array.isArray(v) ? v.filter(function(x){ return x && x.data; }) : [];
+  } catch(e){ return []; }
+}
+function serializeAutosave(data, savedAt){ return JSON.stringify({ savedAt: savedAt, data: data }); }
+function parseAutosave(raw){
+  if(!raw) return null;
+  try {
+    var v = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return v && v.data ? v : null;
+  } catch(e){ return null; }
+}
 
-OPTIONS
-A) Core — $${v("pa")} (deposit $${depA} to start)
-B) Core + extras — $${v("pb")}: ${v("extras")}
+if(typeof document !== "undefined"){
+  var $ = function(id){ return document.getElementById(id); };
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k, v){ try { window.localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  };
 
-NEXT STEP
-Reply "A" or "B" by ${v("reply")||"the date we agree"} and I will send the deposit invoice and start date the same day. If timing is off, tell me the month that works and I will check in then — no chasing in between.
+  function collect(){
+    var d = {};
+    FIELD_IDS.forEach(function(id){ d[id] = $(id).value; });
+    return d;
+  }
+  function apply(d){
+    FIELD_IDS.forEach(function(id){
+      if(d && typeof d[id] === "string") $(id).value = d[id];
+    });
+  }
+  function isoDate(offsetDays){
+    var t = new Date(); t.setDate(t.getDate() + offsetDays);
+    var mm = String(t.getMonth() + 1).padStart(2, "0"), dd = String(t.getDate()).padStart(2, "0");
+    return t.getFullYear() + "-" + mm + "-" + dd;
+  }
+  function render(){
+    var d = collect();
+    $("doc").innerHTML = buildDocHtml(d);
+    $("out").textContent = buildPlainText(d);
+    return d;
+  }
+  function autosave(){
+    var ok = store.set(AUTOSAVE_KEY, serializeAutosave(collect(), Date.now()));
+    $("draftMsg").textContent = ok
+      ? "Autosaved in this browser at " + new Date().toLocaleTimeString() + "."
+      : "This browser would not save locally (private mode or storage full) — copy your text before leaving.";
+  }
+  function loadDrafts(){ return parseDrafts(store.get(DRAFTS_KEY)); }
+  function renderDraftList(){
+    var drafts = loadDrafts(), ul = $("draftList");
+    ul.innerHTML = "";
+    if(!drafts.length){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="meta">No saved drafts yet.</span>';
+      ul.appendChild(li);
+      return;
+    }
+    drafts.slice().sort(function(a, b){ return b.savedAt - a.savedAt; }).forEach(function(dr){
+      var li = document.createElement("li");
+      var label = document.createElement("span");
+      label.innerHTML = "<b>" + esc((dr.data.client || "").trim() || "Untitled client") + "</b>"
+        + '<span class="meta">Saved ' + esc(new Date(dr.savedAt).toLocaleString()) + "</span>";
+      var actions = document.createElement("span");
+      var load = document.createElement("button");
+      load.type = "button"; load.className = "small secondary"; load.textContent = "Load";
+      load.onclick = function(){
+        apply(dr.data); render(); autosave();
+        $("draftMsg").textContent = "Loaded draft for " + ((dr.data.client || "").trim() || "Untitled client") + ".";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "small secondary"; del.textContent = "Delete";
+      del.onclick = function(){
+        var rest = loadDrafts().filter(function(x){ return x.id !== dr.id; });
+        store.set(DRAFTS_KEY, serializeDrafts(rest));
+        renderDraftList();
+        $("draftMsg").textContent = "Draft deleted.";
+      };
+      actions.appendChild(load); actions.appendChild(del);
+      li.appendChild(label); li.appendChild(actions);
+      ul.appendChild(li);
+    });
+  }
 
-— ${v("name")}`;}
-ids.forEach(id=>document.getElementById(id).addEventListener("input",render));render();
-document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(document.getElementById("out").textContent);document.getElementById("msg").textContent="Copied."};
-document.getElementById("print").onclick=()=>window.print();
-</script><p>Before the quote: <a href="discovery-call-questions.html">free discovery call questions generator</a> — uncover the outcome, deadline and decision-maker first.</p></body></html>
+  /* Restore the autosaved edit, or start from the sample wording. */
+  var restored = parseAutosave(store.get(AUTOSAVE_KEY));
+  if(restored) apply(restored.data);
+  if(!$("date").value) $("date").value = isoDate(0);
+  if(!$("reply").value) $("reply").value = isoDate(7);
+  render();
+  renderDraftList();
+  if(restored) $("draftMsg").textContent = "Restored your last edit from this browser.";
+
+  FIELD_IDS.forEach(function(id){
+    $(id).addEventListener("input", function(){ render(); autosave(); });
+  });
+
+  $("saveDraft").onclick = function(){
+    var drafts = loadDrafts();
+    drafts.push(makeDraft(collect(), Date.now()));
+    if(store.set(DRAFTS_KEY, serializeDrafts(drafts))){
+      renderDraftList();
+      $("draftMsg").textContent = "Draft saved in this browser.";
+    } else {
+      $("draftMsg").textContent = "This browser would not save locally (private mode or storage full).";
+    }
+  };
+
+  $("copy").onclick = function(){
+    var text = buildPlainText(collect());
+    function done(){ $("msg").textContent = "Copied — paste it into your email."; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ $("msg").textContent = "Copy was blocked — select the plain-text version below and copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  };
+  $("print").onclick = function(){ window.print(); };
+}
+</script>
+</body></html>
