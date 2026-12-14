@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Proposal Win Rate Calculator — What Each Won Client Really Costs (Free)</title>
+<meta name="description" content="Free calculator: turn proposals sent, wins, hours per proposal and average project fee into your win rate, cost per won client, and how many proposals you need for a revenue target.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-proposal-win-rate-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good freelance proposal win rate?","acceptedAnswer":{"@type":"Answer","text":"It depends on lead quality. Cold marketplace bids often win under 10 percent; warm referrals can win 30 to 50 percent. The useful number is cost per won client: proposal hours times your rate, divided by wins."}},{"@type":"Question","name":"How many proposals do I need to hit a revenue target?","acceptedAnswer":{"@type":"Answer","text":"Divide the target by your average project fee to get wins needed, then divide by your win rate. Example: a $6,000 target at $1,500 per project needs 4 wins; at a 20 percent win rate that is 20 proposals."}},{"@type":"Question","name":"How do I raise my proposal win rate without lowering price?","acceptedAnswer":{"@type":"Answer","text":"Qualify before writing: a short discovery call, a budget range question, and a follow-up sequence on Day 2, 5 and 9. Most lost proposals are lost to silence, not to a cheaper rival."}}]}</script>
+</head><body>
+<h1>Freelance Proposal Win Rate Calculator</h1>
+<p>Every proposal you write is unpaid sales work. Count what it buys: your win rate, the true cost of each won client, and how many proposals a revenue target actually requires. No sign-up, runs in your browser.</p>
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="75">
+<label>Proposals sent (last 3 months)</label><input id="sent" type="number" value="20">
+<label>Proposals won</label><input id="won" type="number" value="4">
+<label>Hours per proposal (writing + calls + follow-up)</label><input id="hrs" type="number" step="0.5" value="2">
+<label>Average project fee ($)</label><input id="fee" type="number" value="1500">
+<label>Monthly revenue target ($)</label><input id="target" type="number" value="6000">
+<button onclick="gen()">Calculate win rate</button>
+<div class="out" id="out">Press calculate.</div>
+<p>Example only — your numbers will differ. A low win rate is usually a follow-up problem before it is a price problem.</p>
+<p><a href="freelance-proposal-template.html">Proposal template generator</a> · <a href="quote-follow-up-emails.html">Quote follow-up emails</a> · <a href="discovery-call-questions.html">Discovery call questions</a> · <a href="index.html">All free freelancer tools</a></p>
+<p>Want the follow-up sequence that rescues silent proposals? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a> · <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you follow-up setup — $249</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function gen(){
+ var rate=n('rate'),sent=n('sent'),won=n('won'),hrs=n('hrs'),fee=n('fee'),target=n('target');
+ var wr=sent>0?won/sent*100:0;
+ var salesH=sent*hrs,salesCost=salesH*rate;
+ var perWin=won>0?salesCost/won:0;
+ var winsNeeded=fee>0?Math.ceil(target/fee):0;
+ var propsNeeded=wr>0?Math.ceil(winsNeeded/(wr/100)):0;
+ document.getElementById('out').innerHTML='<strong>Win rate: '+wr.toFixed(0)+'%</strong> ('+won+' of '+sent+')<br>Unpaid sales time: '+salesH.toFixed(1)+' hours = '+m(salesCost)+', so each won client costs <strong>'+m(perWin)+'</strong> in proposal time alone.<br>For a '+m(target)+' month at '+m(fee)+' per project you need '+winsNeeded+' wins — at this win rate, <strong>'+propsNeeded+' proposals</strong> ('+(propsNeeded*hrs).toFixed(1)+' hours of selling).<br><br>Cheaper lever than more proposals: follow up every open quote on Day 2, 5 and 9 before writing new ones.';
+}
+gen();
+</script>
+</body></html>
