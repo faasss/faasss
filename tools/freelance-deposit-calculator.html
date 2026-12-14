@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Deposit Calculator — How Much to Charge Up Front (Free)</title>
+<meta name="description" content="Free calculator: work out the up-front deposit that covers your hard costs and first milestone, with a payment schedule and a client-ready sentence.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-deposit-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much deposit should a freelancer charge up front?","acceptedAnswer":{"@type":"Answer","text":"Enough to cover hard costs you pay before delivery plus the first milestone of your time. For most projects that lands between 30 and 50 percent. Under about $1,000, charging in full up front is simpler for both sides."}},{"@type":"Question","name":"What if the client refuses a deposit?","acceptedAnswer":{"@type":"Answer","text":"Offer a smaller paid first phase instead of a discount: a fixed-fee starter milestone with a clear deliverable. A client who will not pay anything before work starts is telling you how the final invoice will go."}},{"@type":"Question","name":"Should the deposit be refundable?","acceptedAnswer":{"@type":"Answer","text":"State it in writing before payment. A common split: the deposit reserves your calendar and covers costs already spent, so it is refundable only before work begins, minus any hard costs already paid."}}]}</script>
+</head><body>
+<h1>Freelance Deposit Calculator</h1>
+<p>Starting work with nothing paid means you are the client's bank. A deposit is not distrust — it covers the costs you pay first and reserves your calendar. Enter the project numbers and get a deposit, a milestone schedule, and the sentence to send. No sign-up, runs in your browser.</p>
+<label>Total project price ($)</label><input id="price" type="number" value="4000">
+<label>Hard costs you pay before delivery ($) — tools, stock, subcontractors, travel</label><input id="costs" type="number" value="600">
+<label>Weeks until the first milestone the client can see</label><input id="weeks" type="number" value="2">
+<label>Total project length (weeks)</label><input id="total" type="number" value="6">
+<label>New client? (1 = yes, 0 = returning client who pays on time)</label><input id="newc" type="number" value="1">
+<button onclick="gen()">Work out the deposit</button>
+<div class="out"><h2>Your payment schedule</h2><div id="res"></div></div>
+<label>Client-ready sentence (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. The rule that matters: never be out of pocket on a client's project.</em></p>
+<h2>Deposit first, milestones after</h2>
+<p>Split the rest by milestones the client can verify — draft, launch, handover — never by dates alone. The <a href="freelance-payment-terms-calculator.html">payment terms calculator</a> prices slow payment, the <a href="freelance-contract-template.html">contract template</a> puts the schedule in writing, and the <a href="late-payment-fee-calculator.html">late payment fee calculator</a> covers what happens if a milestone slips. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="freelance-discount-calculator.html">discount calculator</a> · <a href="value-based-pricing-calculator.html">value-based pricing calculator</a> · <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Is 50% up front too much to ask?</strong><br>A: For a new client and a project with real costs, no. Frame it as reserving the start date and covering costs, with the balance tied to milestones they approve.</p>
+<p><strong>Q: What about small projects?</strong><br>A: Under about $1,000, invoice in full before starting. Chasing two small payments costs more than the project earns.</p>
+<p><strong>Q: When do I start work?</strong><br>A: When the deposit clears, not when it is promised. Put the start rule in the same sentence as the amount.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),costs=v('costs'),weeks=Math.max(v('weeks'),0),total=Math.max(v('total'),weeks,1),newc=v('newc')>0;
+var timeShare=price*(weeks/total);
+var floor=costs+timeShare*0.5;
+var pct=newc?0.5:0.3;
+var deposit=Math.min(price,Math.max(price*pct,floor));
+if(price<=1000){deposit=price;}
+var rest=price-deposit;
+var mid=rest/2,fin=rest-mid;
+var rows='<table><tr><th>When</th><th>Amount</th><th>Trigger</th></tr>'
++'<tr><td>Deposit</td><td><strong>'+money(deposit)+'</strong> ('+Math.round(deposit/price*100)+'%)</td><td>Before work starts; reserves your calendar</td></tr>';
+if(rest>0){
+rows+='<tr><td>Milestone</td><td><strong>'+money(mid)+'</strong></td><td>First deliverable the client can review</td></tr>'
++'<tr><td>Final</td><td><strong>'+money(fin)+'</strong></td><td>Handover, before final files transfer</td></tr>';
+}
+rows+='</table><p>Your hard costs are '+money(costs)+' and the first '+weeks+' of '+total+' weeks are worth about '+money(timeShare)+' of the price, so anything under <strong>'+money(Math.min(price,floor))+'</strong> leaves you financing the client. '+(price<=1000?'At this size, full payment up front is the clean option.':'The recommended deposit covers costs plus a real share of the first milestone.')+'</p>';
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value=rest>0
+?'To reserve the start date I take a deposit of '+money(deposit)+' ('+Math.round(deposit/price*100)+'% of '+money(price)+'), which covers project costs and the first milestone. The balance is split '+money(mid)+' at the first review milestone and '+money(fin)+' on handover. Work starts as soon as the deposit clears.'
+:'For projects of this size I invoice the full '+money(price)+' up front, and work starts as soon as payment clears.';
+}
+gen();
+</script>
+</body></html>
