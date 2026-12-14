@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Retainer vs Project Calculator — Which Pays More Over a Year? (Free)</title>
+<meta name="description" content="Free calculator: compare a monthly retainer against project-by-project income over 12 months, including the unpaid gaps between projects.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-retainer-vs-project-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a retainer better than project work for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"A retainer usually wins on stability, not on the headline rate. Project work looks better per project, but the unpaid weeks spent finding the next project quietly lower the real monthly average. Compare both over 12 months, not per invoice."}},{"@type":"Question","name":"How much should a freelance retainer cost?","acceptedAnswer":{"@type":"Answer","text":"Price it from the hours reserved, not hours used: reserved hours times your rate, with a small discount for the guaranteed term. State what happens to unused hours before the first payment, not after."}}]}</script>
+</head><body>
+<h1>Freelance retainer vs project calculator</h1>
+<p>A $3,000 project feels bigger than a $1,800 retainer. Over a year it often is not, because projects come with unpaid gaps — pitching, waiting, starting over. Enter your numbers to compare both paths over 12 months. Example numbers are pre-filled — replace them with yours.</p>
+<label>Monthly retainer offer ($)</label><input id="retainer" type="number" value="1800">
+<label>Average project fee ($)</label><input id="project" type="number" value="3000">
+<label>Projects you realistically land per year</label><input id="count" type="number" value="6">
+<label>Unpaid gap weeks between projects (total per year)</label><input id="gaps" type="number" value="10">
+<div class="out" id="out"></div>
+<button onclick="calc()">Calculate</button>
+<button onclick="copyLine()">Copy pitch sentence</button>
+<p id="msg"></p>
+<h2>The gap is the hidden discount</h2>
+<p>Six $3,000 projects is $18,000 a year. A $1,800 retainer is $21,600 — and it arrives in months when project work pays nothing. The project path also spends those gap weeks on unpaid selling, which never shows up on an invoice but absolutely shows up in your year. Price the retainer from reserved hours, put the unused-hours rule in writing, and review the rate every quarter.</p>
+<p>Want the retainer pitch, follow-up sequence and client tracker written for you? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer Client System bundle ($49)</a> includes outreach scripts, follow-up sequences and a client tracker. Want it installed into your own accounts for you? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup ($249, limited spots)</a>.</p>
+<p>More free tools: <a href="index.html">all free freelancer tools</a> · <a href="retainer-pricing-calculator.html">retainer pricing calculator</a> · <a href="freelance-invoice-late-fee-calculator.html">invoice late fee calculator</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function money(x){return '$'+x.toLocaleString(undefined,{maximumFractionDigits:0})}
+let summary='';
+function calc(){
+ const r=n('retainer'),p=n('project'),c=n('count'),g=n('gaps');
+ const retYear=r*12, projYear=p*c, diff=retYear-projYear;
+ const projMonthly=projYear/12;
+ summary='Instead of one-off projects, a '+money(r)+'/month retainer reserves my time for you every month — no re-briefing, no waiting for a slot. Over a year that is '+money(retYear)+' of guaranteed capacity versus '+money(projYear)+' of stop-start project work.';
+ document.getElementById('out').innerHTML='<strong>Retainer over 12 months: '+money(retYear)+'</strong><br>Projects over 12 months: '+money(projYear)+' ('+money(projMonthly)+'/month average, with about '+g+' unpaid gap weeks)<br>Difference: '+(diff>=0?money(diff)+' in favour of the retainer':money(-diff)+' in favour of projects')+'<br><br>'+summary;
+}
+function copyLine(){calc();navigator.clipboard&&navigator.clipboard.writeText(summary);document.getElementById('msg').textContent='Copied.'}
+calc();
+</script>
+</body></html>
