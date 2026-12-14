@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Price Increase Email Generator (Free, Ready to Send)</title>
+<meta name="description" content="Free price increase email generator for freelancers: announce a rate rise to existing clients with a notice period, a loyalty window and a clear next step. Three ready-to-send versions.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/price-increase-email.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much notice should I give before raising freelance rates?","acceptedAnswer":{"@type":"Answer","text":"Give existing clients at least 30 days, and honour any quote already sent. A notice period plus a loyalty window turns a price rise into a reason to book now instead of a reason to leave."}},{"@type":"Question","name":"Should I explain why my price is going up?","acceptedAnswer":{"@type":"Answer","text":"One honest line is enough: demand, costs, or the results clients are getting. Long apologies invite negotiation; a calm notice with a clear date and next step does not."}},{"@type":"Question","name":"What if a client pushes back on the new rate?","acceptedAnswer":{"@type":"Answer","text":"Offer a smaller scope at the old budget rather than the same scope at the old price. That keeps your rate intact and lets the client choose what matters most."}}]}</script>
+</head><body>
+<h1>Freelance Price Increase Email Generator</h1>
+<p>Raising your rate is the fastest raise you will ever give yourself — if clients hear it as good news with a deadline, not as an apology. Fill in the details and get three ready-to-send emails: the announcement, a reminder before the deadline, and a reply for pushback. Free, no sign-up, runs in your browser.</p>
+<label>Client name</label><input id="client" value="Sarah (sample)">
+<label>What you do for them</label><input id="service" value="monthly bookkeeping and reports (sample)">
+<label>Current rate</label><input id="old" value="$400/month (sample)">
+<label>New rate</label><input id="new" value="$480/month (sample)">
+<label>New rate starts</label><input id="start" value="1 February (sample)">
+<label>One honest reason</label><input id="reason" value="my calendar is full and I am keeping client numbers small so reports stay on time (sample)">
+<label>Loyalty window offer</label><input id="loyalty" value="book the next quarter before the start date and keep the current rate for that quarter (sample)">
+<button onclick="gen()">Generate emails</button>
+<div class="out"><h2>1. Announcement (send 30+ days ahead)</h2><pre id="o1"></pre><button onclick="cp('o1')">Copy</button></div>
+<div class="out"><h2>2. Deadline reminder (7 days before)</h2><pre id="o2"></pre><button onclick="cp('o2')">Copy</button></div>
+<div class="out"><h2>3. Pushback reply</h2><pre id="o3"></pre><button onclick="cp('o3')">Copy</button></div>
+<p>Want the follow-up side handled too, so quotes and renewals never sit silent? See the <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> or have the whole follow-up rhythm set up for you: <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a>. Working out what the new rate should be first? Use the <a href="freelance-hourly-rate-calculator.html">free hourly rate calculator</a>, and pair a rise with a <a href="retainer-pitch-email.html">retainer pitch</a> so clients lock in monthly.</p>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function gen(){
+document.getElementById('o1').textContent=`Subject: A quick note on rates from ${v('start')}\n\nHi ${v('client')},\n\nThank you for trusting me with ${v('service')}. I am writing with plenty of notice: from ${v('start')}, my rate moves from ${v('old')} to ${v('new')}.\n\nThe short reason: ${v('reason')}.\n\nNothing changes before ${v('start')}, and any quote I have already sent stands. As a thank-you, you can ${v('loyalty')}.\n\nIf you would like to lock that in, just reply to this email and I will confirm it in writing. If the new rate does not fit, tell me and we will look at a smaller scope together.\n\nThanks again,\n[Your name]`;
+document.getElementById('o2').textContent=`Subject: One week left at the current rate\n\nHi ${v('client')},\n\nA short reminder that my rate for ${v('service')} moves to ${v('new')} on ${v('start')}.\n\nYou can still ${v('loyalty')} — reply by ${v('start')} and I will hold it for you.\n\nEither way, thank you for the work so far.\n\n[Your name]`;
+document.getElementById('o3').textContent=`Subject: Re: rates\n\nHi ${v('client')},\n\nI understand — budgets are real. I cannot keep the same scope at ${v('old')}, but I can shape a smaller package around that budget: fewer deliverables, same quality, no surprises.\n\nTell me which part of ${v('service')} matters most and I will draft that option today. If the full scope at ${v('new')} works better, I will confirm that instead.\n\n[Your name]`;
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+gen();
+</script>
+</body></html>
