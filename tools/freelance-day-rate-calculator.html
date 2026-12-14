@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Day Rate Calculator (Free)</title>
+<meta name="description" content="Free freelance day rate calculator: turn your target income, billable days and costs into a day rate, half-day rate and the exact sentence to quote a client.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-day-rate-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance day rate?","acceptedAnswer":{"@type":"Answer","text":"Add your target annual income, business costs and tax set-aside, then divide by realistic billable days per year (often 120-180, not 260). That quotient is your minimum day rate."}},{"@type":"Question","name":"Should a half day cost half the day rate?","acceptedAnswer":{"@type":"Answer","text":"Usually no. A half day still blocks the day for other clients, so 60-70% of the full day rate is common."}},{"@type":"Question","name":"How many billable days can a freelancer realistically sell?","acceptedAnswer":{"@type":"Answer","text":"After holidays, admin, marketing and gaps between projects, many freelancers bill 120-180 days a year. Pricing on 260 days underprices every day."}}]}</script>
+</head><body>
+<h1>Freelance Day Rate Calculator</h1>
+<p>Most day rates fail on one number: billable days. A year has 260 weekdays, but holidays, admin, marketing and gaps leave most freelancers 120–180 days they can actually sell. Price on the realistic number and the rate defends itself. Free, no sign-up, runs in your browser.</p>
+<label>Target annual income for yourself ($)</label><input id="income" type="number" value="80000">
+<label>Annual business costs ($)</label><input id="costs" type="number" value="6000">
+<label>Tax set-aside (% of income + costs)</label><input id="tax" type="number" value="25">
+<label>Realistic billable days per year</label><input id="days" type="number" value="150">
+<button onclick="gen()">Calculate day rate</button>
+<div class="out"><h2>Your numbers</h2><div id="res"></div></div>
+<label>Sentence to quote the client (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Use your own income target, costs and a billable-days count you can defend.</em></p>
+<h2>Quote the day, protect the week</h2>
+<p>Quote half days at 60–70% of the day rate — a half day still blocks the day. For multi-day bookings, discount the package, never the day. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the quote, contract and follow-up scripts that hold these terms, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> · <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="rush-fee-calculator.html">rush fee calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How do I calculate my day rate?</strong><br>A: (Target income + costs + tax set-aside) ÷ realistic billable days. That quotient is your minimum day rate.</p>
+<p><strong>Q: Should a half day cost half?</strong><br>A: Usually 60–70% of the full day — it still blocks the day for other clients.</p>
+<p><strong>Q: How many billable days is realistic?</strong><br>A: Often 120–180 after holidays, admin, marketing and gaps. Pricing on 260 underprices every day.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var income=v('income'),costs=v('costs'),tax=v('tax')/100,days=Math.max(v('days'),1);
+var needed=(income+costs)*(1+tax);
+var day=needed/days;
+var half=day*0.65, week=day*5*0.9;
+document.getElementById('res').innerHTML='<table><tr><th>Revenue you must book</th><td>'+money(needed)+' / year</td></tr><tr><th>Minimum day rate</th><td><strong>'+money(day)+'</strong></td></tr><tr><th>Half-day rate (65%)</th><td>'+money(half)+'</td></tr><tr><th>5-day package (10% package discount)</th><td>'+money(week)+'</td></tr><tr><th>If you priced on 260 days</th><td>'+money(needed/260)+' — the underpricing trap</td></tr></table><p>Round the day rate up to a clean number. Clean numbers get fewer objections than precise ones.</p>';
+document.getElementById('msg').value='My day rate is '+money(day)+' for a full day, or '+money(half)+' for a half day. For a full week booked together it is '+money(week)+'. That includes one round of revisions within the booked days. Shall I hold the dates?';
+}
+gen();
+</script>
+</body></html>
