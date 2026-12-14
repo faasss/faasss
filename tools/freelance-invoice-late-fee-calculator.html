@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Invoice Late Fee Calculator — What a Late Invoice Really Costs (Free)</title>
+<meta name="description" content="Free calculator: work out the late fee on an overdue freelance invoice, the per-day cost of waiting, and a polite sentence you can send with the reminder.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-invoice-late-fee-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a fair late fee on a freelance invoice?","acceptedAnswer":{"@type":"Answer","text":"A common term is 1 to 1.5 percent per month on the overdue balance, stated in the contract or on the invoice before the work starts. The fee matters less than the reminder rhythm behind it."}},{"@type":"Question","name":"When should I start charging a late fee?","acceptedAnswer":{"@type":"Answer","text":"From the day after the due date if your terms say so, but most solo operators send a friendly reminder first and apply the fee only if the invoice is still unpaid a week or two later. Whatever you choose, apply it the same way every time."}}]}</script>
+</head><body>
+<h1>Freelance invoice late fee calculator</h1>
+<p>An invoice sitting unpaid is a loan you never agreed to make. Enter the amount, how late it is, and your monthly late-fee rate to see the fee, the per-day cost of waiting, and a sentence you can paste into the reminder. Example numbers are pre-filled — replace them with yours.</p>
+<label>Invoice amount ($)</label><input id="amount" type="number" value="2400">
+<label>Days overdue</label><input id="days" type="number" value="21">
+<label>Late fee rate (% per month)</label><input id="rate" type="number" value="1.5">
+<div class="out" id="out"></div>
+<button onclick="calc()">Calculate</button>
+<button onclick="copyLine()">Copy reminder sentence</button>
+<p id="msg"></p>
+<h2>The fee is small. The silence is expensive.</h2>
+<p>A $2,400 invoice paid 21 days late at 1.5% per month earns about $25 in late fees. That is not the real cost. The real cost is the week you spend wondering, the polite email you rewrite four times, and the next project you delay because cash is stuck. A stated late fee plus a fixed reminder rhythm — day 1, day 7, day 14 — removes the wondering. The client knows the rule before the invoice exists, so the reminder is a process, not a confrontation.</p>
+<p>Two rules: put the rate and the due date in writing before work starts, and never waive the fee silently. If you waive it as a goodwill gesture, say so in one line — the client learns the rule exists and that you chose to be kind this once.</p>
+<p>Want the reminder emails and follow-up sequence written for you? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer Client System bundle ($49)</a> includes payment reminders, follow-up sequences and a client tracker. Want it installed into your own accounts for you? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup ($249, limited spots)</a>.</p>
+<p>More free tools: <a href="index.html">all free freelancer tools</a> · <a href="freelance-referral-fee-calculator.html">referral fee calculator</a> · <a href="quote-follow-up-emails.html">quote follow-up emails</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function money(x){return '$'+x.toLocaleString(undefined,{maximumFractionDigits:2})}
+let summary='';
+function calc(){
+ const a=n('amount'),d=n('days'),r=n('rate')/100;
+ const fee=a*r*d/30, perDay=a*r/30, total=a+fee;
+ summary='Friendly reminder: invoice of '+money(a)+' is '+d+' days past due. Per our terms ('+(r*100)+'% per month), the late fee is '+money(fee)+', for a total of '+money(total)+'. Could you confirm the payment date today?';
+ document.getElementById('out').innerHTML='<strong>Late fee so far: '+money(fee)+'</strong><br>Total now due: '+money(total)+'<br>Cost of each extra day of waiting: '+money(perDay)+'<br><br>'+summary;
+}
+function copyLine(){calc();navigator.clipboard&&navigator.clipboard.writeText(summary);document.getElementById('msg').textContent='Copied.'}
+calc();
+</script>
+</body></html>
