@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rush Fee Calculator for Freelancers (Free)</title>
+<meta name="description" content="Free rush fee calculator: enter your normal project price, normal timeline and the rushed deadline to get a fair rush fee and the exact sentence to send the client.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/rush-fee-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much rush fee should a freelancer charge?","acceptedAnswer":{"@type":"Answer","text":"A common range is 25-50% on top of the normal price when the deadline is cut in half, and 50-100% for same-day or weekend work. Price the disruption: displaced clients, evening hours and lost revision time, not just the hours themselves."}},{"@type":"Question","name":"How do I tell a client about a rush fee?","acceptedAnswer":{"@type":"Answer","text":"Give two options with dates: the normal price at the normal date, or the rushed date with the rush fee included. Never absorb a compressed deadline into the original price silently."}},{"@type":"Question","name":"Should the rush fee be a separate line on the invoice?","acceptedAnswer":{"@type":"Answer","text":"Yes. A separate rush line teaches the client that speed costs money and makes the next normal deadline easier to defend."}}]}</script>
+</head><body>
+<h1>Rush Fee Calculator</h1>
+<p>A compressed deadline is not the same project faster — it displaces other clients, eats evenings and removes revision slack. Price that disruption instead of absorbing it. Enter your normal price and both timelines to get a rush fee and the exact sentence to send. Free, no sign-up, runs in your browser.</p>
+<label>Normal project price ($)</label><input id="price" type="number" value="2000">
+<label>Normal timeline (working days)</label><input id="normal" type="number" value="10">
+<label>Rushed timeline (working days)</label><input id="rush" type="number" value="4">
+<label>Weekend / evening work needed? (1 = yes, 0 = no)</label><input id="weekend" type="number" value="1">
+<button onclick="gen()">Calculate rush fee</button>
+<div class="out"><h2>Your numbers</h2><div id="res"></div></div>
+<label>Sentence to send the client (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Adjust the percentage to your market and how full your calendar is.</em></p>
+<h2>Defend the fee without apologising</h2>
+<p>Always present two options: normal price at the normal date, or the rushed date with the fee included. Put the rush fee as its own invoice line so speed stays priced next time. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the quote, contract and change-order scripts that hold these terms, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="freelance-profit-margin-calculator.html">profit margin calculator</a> · <a href="scope-creep-change-order.html">scope creep change order</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How much rush fee should a freelancer charge?</strong><br>A: Commonly 25–50% when the deadline is halved, 50–100% for same-day or weekend work. Price displaced clients and lost slack, not just hours.</p>
+<p><strong>Q: How do I tell the client?</strong><br>A: Two options with dates — normal price at the normal date, or rushed date with the fee included. Never absorb compression silently.</p>
+<p><strong>Q: Separate invoice line?</strong><br>A: Yes. It teaches the client speed costs money and defends your next normal deadline.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),normal=Math.max(v('normal'),1),rush=Math.max(v('rush'),0.5),weekend=v('weekend')>0;
+var compression=normal/rush;
+var pct;
+if(compression<=1.25)pct=10;else if(compression<=1.6)pct=25;else if(compression<=2.2)pct=40;else if(compression<=3.5)pct=60;else pct=100;
+if(weekend)pct+=15;
+var fee=price*pct/100,total=price+fee;
+document.getElementById('res').innerHTML='<table><tr><th>Deadline compression</th><td>'+compression.toFixed(1)+'x faster</td></tr><tr><th>Suggested rush fee</th><td><strong>'+pct+'% = '+money(fee)+'</strong></td></tr><tr><th>Total for rushed delivery</th><td><strong>'+money(total)+'</strong></td></tr><tr><th>Deposit to ask (50% for rush)</th><td>'+money(total*0.5)+'</td></tr></table><p>Full calendar? Charge the top of the range. Empty calendar? The fee still applies — it protects your normal rate.</p>';
+document.getElementById('msg').value='Happy to hit the faster date. Two options: '+money(price)+' delivered in '+normal+' working days, or '+money(total)+' (including a '+pct+'% rush fee) delivered in '+rush+' working days. The rush option needs 50% upfront so I can move other work. Which works for you?';
+}
+gen();
+</script>
+</body></html>
