@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Profit Margin Calculator (Free)</title>
+<meta name="description" content="Free profit margin calculator for freelancers: enter project price, hours, subcontractor and software costs to see true profit, margin and effective hourly rate.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-profit-margin-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good profit margin for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"After subcontractors, software and other direct costs, many solo freelancers aim for a gross margin above 60-70% on their own time. The more useful check is your effective hourly rate: profit divided by every hour spent, including revisions and admin."}},{"@type":"Question","name":"How do I calculate profit margin on a freelance project?","acceptedAnswer":{"@type":"Answer","text":"Profit equals project price minus direct costs such as subcontractors, stock, software and fees. Margin equals profit divided by price. Then divide profit by total hours to get the effective hourly rate you actually earned."}},{"@type":"Question","name":"My margin looks fine but I feel underpaid. Why?","acceptedAnswer":{"@type":"Answer","text":"Usually unpaid hours: revisions, meetings, chasing invoices and scope creep. Count every hour honestly, then fix the cause with a change order, a deposit, or a higher price on the next quote."}}]}</script>
+</head><body>
+<h1>Freelance Profit Margin Calculator</h1>
+<p>A $2,000 project can be a great week or a slow leak — the price alone does not tell you. Enter the price, every hour you will really spend, and direct costs to see true profit, margin, and the effective hourly rate you actually earn. Free, no sign-up, runs in your browser.</p>
+<label>Project price ($)</label><input id="price" type="number" value="2000">
+<label>Your hours (including revisions, meetings, admin)</label><input id="hours" type="number" value="25">
+<label>Subcontractor / outsourcing costs ($)</label><input id="sub" type="number" value="200">
+<label>Software, stock, fees and other direct costs ($)</label><input id="other" type="number" value="80">
+<button onclick="gen()">Calculate margin</button>
+<div class="out"><h2>Your numbers</h2><div id="res"></div></div>
+<p><em>Sample numbers above are illustrative. This is a planning estimate, not accounting advice.</em></p>
+<h2>What to do with a thin margin</h2>
+<p>Three fixes cover most cases: (1) price the next quote from your floor rate, not from hope; (2) charge for extra scope with a written change order instead of absorbing it; (3) take a deposit so late payment never eats the margin. Track income, expenses and set-asides in one place with the <a href="https://faasss.gumroad.com/l/wmmstz">Freelancer Money OS tracker</a>, or get the tracker plus follow-up scripts and automation templates in the <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a>. Want the whole follow-up system installed in your own accounts? See the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a>.</p>
+<p>More free tools: <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> · <a href="freelance-tax-set-aside-calculator.html">tax set-aside calculator</a> · <a href="scope-creep-change-order.html">scope creep change order</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: What is a good profit margin for a freelancer?</strong><br>A: After direct costs, many solo freelancers aim for a gross margin above 60–70% on their own time. The sharper check is effective hourly rate: profit divided by every hour spent.</p>
+<p><strong>Q: How do I calculate profit margin on a freelance project?</strong><br>A: Profit = price − direct costs. Margin = profit ÷ price. Effective hourly rate = profit ÷ total hours.</p>
+<p><strong>Q: My margin looks fine but I feel underpaid. Why?</strong><br>A: Usually unpaid hours — revisions, meetings, chasing invoices, scope creep. Count every hour, then fix the cause with a change order, a deposit, or a higher next price.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),hours=v('hours'),costs=v('sub')+v('other');
+var profit=price-costs, margin=price>0?profit/price*100:0, eff=hours>0?profit/hours:0;
+var verdict=margin>=60?'Healthy margin — protect it with a deposit and a written scope.':margin>=35?'Workable, but one round of unpaid revisions can erase it. Price the next quote higher.':'Thin margin — raise the price, cut direct costs, or charge for extra scope before you start.';
+document.getElementById('res').innerHTML='<table><tr><th>Project price</th><td>'+money(price)+'</td></tr><tr><th>Direct costs</th><td>'+money(costs)+'</td></tr><tr><th>Profit</th><td><strong>'+money(profit)+'</strong></td></tr><tr><th>Profit margin</th><td><strong>'+margin.toFixed(1)+'%</strong></td></tr><tr><th>Effective hourly rate</th><td><strong>'+money(eff)+'/hour</strong> over '+hours+' hours</td></tr></table><p>'+verdict+'</p>';
+}
+gen();
+</script>
+</body></html>
