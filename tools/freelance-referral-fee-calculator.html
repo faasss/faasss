@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Referral Fee Calculator — What to Pay for a Referred Client (Free)</title>
+<meta name="description" content="Free calculator: work out a fair referral fee from project value and margin, compare flat fee vs percentage, and get a sentence you can send the referrer.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-referral-fee-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a fair referral fee for a freelance project?","acceptedAnswer":{"@type":"Answer","text":"A common range is 5 to 15 percent of the first project value, or 10 to 25 percent of the profit on that project. The right number keeps at least half your margin after the fee."}},{"@type":"Question","name":"Should a referral fee be a flat amount or a percentage?","acceptedAnswer":{"@type":"Answer","text":"A percentage scales with project size and feels fair to both sides. A flat fee is simpler for small, repeatable jobs. Either way, agree the trigger in writing before the introduction."}}]}</script>
+</head><body>
+<h1>Freelance referral fee calculator</h1>
+<p>Someone sends you a client. What do you pay them — without giving away the profit on the job? Enter the project value and your margin to see a fair fee range and a sentence you can send. Example numbers are pre-filled — replace them with yours.</p>
+<label>First project value ($)</label><input id="value" type="number" value="3000">
+<label>Your profit margin on this project (%)</label><input id="margin" type="number" value="40">
+<label>Referral fee you are considering (% of project value)</label><input id="pct" type="number" value="10">
+<div class="out" id="out"></div>
+<button onclick="calc()">Calculate</button>
+<button onclick="copyLine()">Copy summary line</button>
+<p id="msg"></p>
+<h2>Pay for the introduction, not for your whole margin</h2>
+<p>A $3,000 project at 40% margin leaves $1,200 of profit. A 10% referral fee is $300 — a quarter of that profit, which most referrers find generous and most freelancers can afford. At 20% the fee is $600, half your profit gone before you start work. That is usually too much unless the client repeats.</p>
+<p>Two rules keep referrals healthy: agree the fee and the trigger (signed contract? first payment?) before the introduction, and pay fast when it triggers. A referrer who gets paid within days sends the next client. One who has to chase you never does.</p>
+<p>Want the follow-up and referral-request messages written for you? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer Client System bundle ($49)</a> includes referral request emails, follow-up sequences and a client tracker. Want it installed into your own accounts for you? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup ($249, limited spots)</a>.</p>
+<p>More free tools: <a href="index.html">all free freelancer tools</a> · <a href="freelance-client-acquisition-cost-calculator.html">client acquisition cost calculator</a> · <a href="referral-request-emails.html">referral request emails</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function money(x){return '$'+x.toLocaleString(undefined,{maximumFractionDigits:0})}
+let summary='';
+function calc(){
+ const v=n('value'),m=n('margin')/100,p=n('pct')/100;
+ const profit=v*m, fee=v*p, keep=profit-fee;
+ const share=profit>0?fee/profit*100:0;
+ const low=v*0.05, high=v*0.15;
+ summary='On a '+money(v)+' project at '+(m*100)+'% margin, a '+(p*100)+'% referral fee is '+money(fee)+' ('+share.toFixed(0)+'% of your '+money(profit)+' profit), leaving you '+money(keep)+'.';
+ document.getElementById('out').innerHTML='<strong>'+summary+'</strong><br>Fair range for this project size: '+money(low)+'–'+money(high)+' (5–15% of value).<br>Send-ready line: "Happy to pay '+money(fee)+' for the introduction, paid as soon as their first payment clears."';
+}
+function copyLine(){navigator.clipboard&&navigator.clipboard.writeText(summary);document.getElementById('msg').textContent='Copied.'}
+calc();
+</script>
+</body></html>
