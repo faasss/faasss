@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Utilization Rate Calculator — Your Real Hourly Rate (Free)</title>
+<meta name="description" content="Free calculator: billable hours divided by total hours worked is your utilization rate. See your effective hourly rate and the rate you must charge to hit your income goal.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-utilization-rate-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good utilization rate for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"Solo freelancers commonly bill 50-70% of total hours; the rest goes to sales, admin, and revisions. Below 50%, either the rate is too low or non-billable work is eating the week. Agencies target higher because staff do not sell."}},{"@type":"Question","name":"How does utilization change my hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Effective rate equals charged rate times utilization. At $75 an hour and 60% utilization, you earn $45 for every hour you actually work. Price from the effective number, not the sticker."}},{"@type":"Question","name":"How do I raise utilization without working more?","acceptedAnswer":{"@type":"Answer","text":"Cut unpaid revision rounds, batch admin, template proposals and follow-ups, and charge deposits so booked time is real. Every non-billable hour removed either raises income or gives the hour back."}}]}</script>
+</head><body>
+<h1>Freelance Utilization Rate Calculator</h1>
+<p>Your rate card says one number; your week says another. Utilization — billable hours divided by every hour you work — is the gap. Price from the real number. No sign-up, runs in your browser.</p>
+<label>Total hours you work per week</label><input id="total" type="number" value="40">
+<label>Billable hours per week</label><input id="billable" type="number" value="24">
+<label>Rate you charge per billable hour ($)</label><input id="rate" type="number" value="75">
+<label>Weekly income goal ($)</label><input id="goal" type="number" value="2000">
+<button onclick="gen()">Calculate my real rate</button>
+<div class="out"><h2>Your utilization and effective rate</h2><div id="res"></div></div>
+<label>Planning sentence (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Utilization is a pricing input, not a productivity verdict — sales and admin hours are real work that the billable rate must carry.</em></p>
+<h2>The non-billable hours are not free</h2>
+<p>Proposals, follow-ups, revisions, invoicing, chasing payment: clients never see these hours, but your rate has to pay for them. The <a href="billable-hours-calculator.html">billable hours calculator</a> counts the year, the <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> builds the rate from costs, and the <a href="freelance-revision-pricing-calculator.html">revision pricing calculator</a> stops unpaid rounds from shrinking utilization. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system that cut admin hours, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="freelance-cancellation-fee-calculator.html">cancellation fee calculator</a> · <a href="freelance-break-even-calculator.html">break-even calculator</a> · <a href="value-based-pricing-calculator.html">value-based pricing calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Should I aim for 100% utilization?</strong><br>A: No. That leaves zero hours for finding the next client, and the pipeline empties. A sustainable solo range is roughly 50-70%, with the rate set high enough to carry the rest.</p>
+<p><strong>Q: My utilization is low because clients are slow to reply. Now what?</strong><br>A: That waiting is still your calendar. Deposits, expiry dates on quotes, and scheduled follow-ups convert held time back into either billable work or free time.</p>
+<p><strong>Q: Is a higher rate or higher utilization the better lever?</strong><br>A: Whichever is further from healthy. Below 50% utilization, fixing leaks usually beats raising prices; above 70%, you are likely underpriced and a raise costs fewer hours than it earns.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var total=Math.max(v('total'),1),billable=Math.min(Math.max(v('billable'),0),total),rate=Math.max(v('rate'),0),goal=Math.max(v('goal'),0);
+var util=billable/total;
+var eff=rate*util;
+var weekly=billable*rate;
+var needed=billable>0?goal/billable:0;
+var nonbill=total-billable;
+document.getElementById('res').innerHTML='<table><tr><th>Measure</th><th>Your number</th></tr>'
++'<tr><td>Utilization rate ('+billable+' of '+total+' hours billable)</td><td><strong>'+Math.round(util*100)+'%</strong></td></tr>'
++'<tr><td>Effective rate per hour actually worked</td><td><strong>'+money(eff)+'/h</strong> (sticker '+money(rate)+'/h)</td></tr>'
++'<tr><td>Weekly revenue at current rate</td><td><strong>'+money(weekly)+'</strong></td></tr>'
++'<tr><td>Rate needed to hit '+money(goal)+'/week at this utilization</td><td><strong>'+money(needed)+'/h</strong></td></tr></table>'
++'<p>'+nonbill+' non-billable hours a week are carried by '+billable+' billable ones. At '+Math.round(util*100)+'% utilization, every $10 on the sticker rate is $'+(10*util).toFixed(2)+' on the hour you actually live. Either the rate covers the whole week, or the week quietly subsidizes the client.</p>';
+document.getElementById('msg').value='At '+Math.round(util*100)+'% utilization ('+billable+' billable of '+total+' hours), a '+money(rate)+'/h rate earns '+money(eff)+' per hour worked and '+money(weekly)+' a week. To reach '+money(goal)+' a week without more hours, the billable rate needs to be '+money(needed)+'/h — or utilization has to rise.';
+}
+gen();
+</script>
+</body></html>
