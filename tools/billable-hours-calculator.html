@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billable Hours Calculator — How Many Hours Can You Actually Sell? (Free)</title>
+<meta name="description" content="Free billable hours calculator for freelancers: turn your working week into real sellable hours after admin, marketing and time off, and see the hourly rate that week must carry.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/billable-hours-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many billable hours per week is realistic for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"Most solo freelancers sustain 20-30 billable hours in a 40-hour week. The rest goes to admin, marketing, sales calls and revisions that were never quoted. Pricing as if all 40 hours are billable underprices every project."}},{"@type":"Question","name":"What is a good billable utilization rate?","acceptedAnswer":{"@type":"Answer","text":"60-75% of working hours billed to clients is a healthy range for a solo practice. Below 50%, either the pipeline or the quoting process is leaking time; above 80% usually means marketing has stopped and the next gap is coming."}},{"@type":"Question","name":"How do billable hours change my hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Your rate must cover your whole week, not just client hours. If only 25 of 40 hours are billable, each billable hour carries 1.6 hours of your time, so the rate needs to be 60% higher than a naive salary-divided-by-40 calculation."}}]}</script>
+</head><body>
+<h1>Billable Hours Calculator</h1>
+<p>You do not sell 40 hours a week. You sell the hours left after admin, marketing, sales calls, invoicing and the revisions nobody quoted. Price from the full week and every project quietly loses money. This calculator turns your real week into sellable hours, then shows the rate those hours must carry. Free, no sign-up, runs in your browser.</p>
+<label>Working hours per week</label><input id="work" type="number" value="40">
+<label>Admin &amp; invoicing (hours/week)</label><input id="admin" type="number" value="5">
+<label>Marketing &amp; sales calls (hours/week)</label><input id="mkt" type="number" value="6">
+<label>Unquoted revisions &amp; client care (hours/week)</label><input id="care" type="number" value="4">
+<label>Working weeks per year (after holidays &amp; sick days)</label><input id="weeks" type="number" value="46">
+<label>Revenue you must bill per year ($) — optional, 0 = skip</label><input id="rev" type="number" value="120000">
+<button onclick="gen()">Calculate my billable hours</button>
+<div class="out"><h2>Your sellable time</h2><div id="res"></div></div>
+<label>Capacity sentence for your planning notes (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Track one real week before trusting the split — most people underestimate admin by half.</em></p>
+<h2>Capacity is a pricing input</h2>
+<p>Once you know your billable hours, feed them into the <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> and the <a href="minimum-project-price-calculator.html">minimum project price calculator</a> instead of guessing 40. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the tracker and scripts that protect those hours, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="freelance-day-rate-calculator.html">day rate calculator</a> · <a href="freelance-profit-margin-calculator.html">profit margin calculator</a> · <a href="retainer-pricing-calculator.html">retainer pricing calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How many billable hours a week is realistic?</strong><br>A: 20–30 in a 40-hour week for most solo freelancers. Pricing as if all 40 are billable underprices everything.</p>
+<p><strong>Q: What utilization rate is healthy?</strong><br>A: 60–75% billed. Below 50% something is leaking; above 80% marketing has usually stopped.</p>
+<p><strong>Q: How does this change my rate?</strong><br>A: At 25 billable of 40 hours, each billed hour carries 1.6 hours of your time — the rate must be 60% above a naive salary ÷ 40 figure.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var work=v('work'),non=v('admin')+v('mkt')+v('care'),weeks=v('weeks'),rev=v('rev');
+var bill=Math.max(work-non,0),util=work>0?bill/work*100:0,year=bill*weeks;
+var rows='<table><tr><th>Measure</th><th>Value</th></tr>'
++'<tr><td>Billable hours per week</td><td><strong>'+bill.toFixed(1)+'</strong> of '+work+'</td></tr>'
++'<tr><td>Utilization</td><td><strong>'+Math.round(util)+'%</strong></td></tr>'
++'<tr><td>Billable hours per year ('+weeks+' weeks)</td><td><strong>'+Math.round(year).toLocaleString('en-US')+'</strong></td></tr>';
+if(rev>0&&year>0){rows+='<tr><td>Hourly rate needed to bill '+money(rev)+'</td><td><strong>'+money(rev/year)+'/h</strong></td></tr>'
++'<tr><td>Same target priced naively on all '+work+'h</td><td>'+money(rev/(work*weeks))+'/h (underpriced)</td></tr>';}
+rows+='</table>';
+if(util<50){rows+='<p>Under 50% billed: the leak is usually unquoted revisions and slow follow-up, not client work. Cap revisions in the quote and follow up on a schedule.</p>';}
+else if(util>80){rows+='<p>Over 80% billed: great this month, risky next quarter — marketing time is what fills the gap after this project ends.</p>';}
+else{rows+='<p>60–75% is the healthy band for a solo practice. Protect the non-billable hours; they are next month\'s pipeline.</p>';}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='Capacity: '+bill.toFixed(1)+' billable hours/week ('+Math.round(util)+'% of a '+work+'h week), '+Math.round(year).toLocaleString('en-US')+' billable hours/year over '+weeks+' working weeks.'+(rev>0&&year>0?' Rate floor for '+money(rev)+' billed: '+money(rev/year)+'/h.':'');
+}
+gen();
+</script>
+</body></html>
