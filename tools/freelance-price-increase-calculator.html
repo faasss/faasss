@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Price Increase Calculator — What Staying Flat Costs You (Free)</title>
+<meta name="description" content="Free calculator: see what years without a rate increase cost you, what a fair new rate looks like, and get a price-increase sentence you can send.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-price-increase-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How often should a freelancer raise prices?","acceptedAnswer":{"@type":"Answer","text":"At least once a year, even if only by inflation. A rate held flat for three years at 3% inflation is roughly a 9% pay cut in real terms, with no client ever asking for it."}},{"@type":"Question","name":"How much should I raise my freelance rate?","acceptedAnswer":{"@type":"Answer","text":"Start from the catch-up number: current rate times one plus inflation, compounded for the years since your last increase. Then round up to a clean number and give existing clients a start date at least 30 days out."}}]}</script>
+</head><body>
+<h1>Freelance price increase calculator</h1>
+<p>Example: a $75/hr rate held flat for 3 years at 3% inflation is worth about $68.60 in old money. Catching up means $82/hr — and at 20 billable hours a week that gap is roughly $7,233 a year you quietly donated.</p>
+<label>Current rate ($/hr or $/project)</label><input id="rate" type="number" value="75">
+<label>Years since your last increase</label><input id="years" type="number" value="3">
+<label>Yearly inflation / cost rise (%)</label><input id="inf" type="number" value="3">
+<label>Billable units per year (hours or projects)</label><input id="units" type="number" value="1040">
+<button onclick="calc()">Calculate</button>
+<div class="out" id="out">Press calculate.</div>
+<p>Want the words, not just the number? The <a href="https://faasss.gumroad.com/l/ghjuw">follow-up and pricing scripts pack ($49)</a> includes price-increase emails for existing clients. Want it set up in your own accounts with reminders? See the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup ($249)</a>.</p>
+<p>More free tools: <a href="freelance-payment-plan-calculator.html">payment plan calculator</a> · <a href="freelance-retainer-vs-project-calculator.html">retainer vs project</a> · <a href="index.html">all free freelancer tools</a></p>
+<script>
+function calc(){var r=+rate.value,y=+years.value,i=+inf.value/100,u=+units.value;var f=Math.pow(1+i,y);var nr=r*f;var real=r/f;var gap=(nr-r)*u;out.innerHTML="<b>Catch-up rate: $"+nr.toFixed(2)+"</b> (round up to a clean number).<br>Your flat rate is worth about $"+real.toFixed(2)+" in money from "+y+" years ago.<br>Staying flat costs roughly <b>$"+Math.round(gap).toLocaleString()+" a year</b> at "+u+" units.<br><br>Send this: \"From next month my rate moves to $"+Math.ceil(nr)+". Anything already booked keeps the old rate. Happy to lock in a block of hours at the current rate before then.\"";}
+calc();
+</script>
+</body></html>
