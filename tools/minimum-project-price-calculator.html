@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum Project Price Calculator for Freelancers (Free)</title>
+<meta name="description" content="Free minimum project price calculator: enter your floor hourly rate, honest hours, direct costs and revision buffer to get the lowest quote that still pays you properly.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/minimum-project-price-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the minimum price for a freelance project?","acceptedAnswer":{"@type":"Answer","text":"Multiply your floor hourly rate by every hour you will really spend, add a revision buffer and direct costs, then gross up for platform fees and taxes you set aside. Quote at or above that number, or cut scope until it fits."}},{"@type":"Question","name":"What is a floor hourly rate?","acceptedAnswer":{"@type":"Answer","text":"The lowest effective hourly rate at which a project still covers your living costs, business costs, taxes and unpaid admin time. It is a walk-away number, not your advertised rate."}},{"@type":"Question","name":"The client budget is below my minimum. What do I do?","acceptedAnswer":{"@type":"Answer","text":"Do not discount the same scope. Offer a smaller scope at their budget: fewer deliverables, fewer revision rounds, or a paid first phase. Keep the rate, shrink the work."}}]}</script>
+</head><body>
+<h1>Minimum Project Price Calculator</h1>
+<p>Most underpriced projects were lost at the quote, not during delivery. Work backwards from the rate you must actually earn: enter your floor hourly rate, honest hours (delivery + revisions + meetings + admin), a revision buffer and direct costs to get the lowest quote that still pays you properly. Free, no sign-up, runs in your browser.</p>
+<label>Your floor hourly rate ($/hour)</label><input id="rate" type="number" value="60">
+<label>Honest hours (delivery, revisions, meetings, admin)</label><input id="hours" type="number" value="25">
+<label>Revision / surprise buffer (%)</label><input id="buffer" type="number" value="15">
+<label>Direct costs: subcontractors, software, stock ($)</label><input id="costs" type="number" value="280">
+<label>Fees + tax set-aside to gross up (%)</label><input id="gross" type="number" value="20">
+<button onclick="gen()">Calculate minimum price</button>
+<div class="out"><h2>Your numbers</h2><div id="res"></div></div>
+<p><em>Sample numbers above are illustrative. This is a planning estimate, not accounting or tax advice.</em></p>
+<h2>Using the number in a real quote</h2>
+<p>Quote at or above the minimum, and present two or three scoped options instead of one take-it-or-leave-it price. If the budget is below your minimum, shrink scope — fewer deliverables, one revision round, a paid first phase — never discount the same work. Then protect the price with a deposit and a written change-order rule. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the quote follow-up scripts, contract and invoice templates that hold that price, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="freelance-profit-margin-calculator.html">profit margin calculator</a> · <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> · <a href="quote-follow-up-emails.html">quote follow-up emails</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: How do I calculate the minimum price for a freelance project?</strong><br>A: Floor rate × honest hours, plus revision buffer and direct costs, grossed up for fees and tax set-aside. Quote at or above it, or cut scope until it fits.</p>
+<p><strong>Q: What is a floor hourly rate?</strong><br>A: The lowest effective rate that still covers living costs, business costs, taxes and unpaid admin. A walk-away number, not your advertised rate.</p>
+<p><strong>Q: The client budget is below my minimum. What do I do?</strong><br>A: Offer smaller scope at their budget — fewer deliverables, fewer revisions, or a paid first phase. Keep the rate, shrink the work.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var rate=v('rate'),hours=v('hours'),buffer=v('buffer'),costs=v('costs'),gross=v('gross');
+var labor=rate*hours*(1+buffer/100);
+var subtotal=labor+costs;
+var min=gross<100?subtotal/(1-gross/100):subtotal;
+var rounded=Math.ceil(min/50)*50;
+document.getElementById('res').innerHTML='<table><tr><th>Labour (rate × hours + buffer)</th><td>'+money(labor)+'</td></tr><tr><th>Direct costs</th><td>'+money(costs)+'</td></tr><tr><th>Minimum price (after fees/tax gross-up)</th><td><strong>'+money(min)+'</strong></td></tr><tr><th>Suggested quote (rounded up)</th><td><strong>'+money(rounded)+'</strong></td></tr><tr><th>Deposit to ask (40%)</th><td>'+money(rounded*0.4)+'</td></tr></table><p>Below '+money(min)+' this project pays under your floor rate. Shrink scope instead of discounting.</p>';
+}
+gen();
+</script>
+</body></html>
