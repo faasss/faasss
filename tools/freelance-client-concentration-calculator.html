@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Client Concentration Calculator — How Much Income Rides on One Client (Free)</title>
+<meta name="description" content="Free calculator: see what share of your income comes from your biggest client, what losing them costs per month, and how much new revenue brings you under a safer 25% share.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-client-concentration-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much income from one client is too much for a freelancer?","acceptedAnswer":{"@type":"Answer","text":"A common safety line is 25 percent of monthly income from a single client. Above 40 percent, losing that client is an income emergency, not a slow month."}},{"@type":"Question","name":"How do I reduce client concentration without dropping my best client?","acceptedAnswer":{"@type":"Answer","text":"Grow the denominator: add smaller clients and reactivate past ones until the biggest client falls under your target share, instead of shrinking the relationship that pays."}}]}</script>
+</head><body>
+<h1>Freelance client concentration calculator</h1>
+<p>One great client can quietly become your whole business. Enter your numbers to see the share, the monthly hole if they leave, and how much other revenue makes the share safe. Example numbers are pre-filled — replace them with yours.</p>
+<label>Average monthly income, all clients ($)</label><input id="total" type="number" value="6000">
+<label>Monthly income from your biggest client ($)</label><input id="big" type="number" value="2700">
+<label>Average size of a new smaller client per month ($)</label><input id="small" type="number" value="900">
+<div class="out" id="out"></div>
+<button onclick="calc()">Calculate</button>
+<button onclick="copyLine()">Copy summary line</button>
+<p id="msg"></p>
+<h2>Why the share matters more than the amount</h2>
+<p>A $2,700 client inside $6,000 of monthly income is 45% of the business. That client does not need to be difficult to be dangerous — a budget freeze, a new manager, or a finished project removes nearly half your income in one email. The fix is rarely dropping them. It is growing everything else until the same $2,700 is 25% or less, which here means about $4,800 more monthly revenue from other clients — roughly six $900 clients, or fewer if you reactivate past clients who already trust you.</p>
+<p>Templates for the follow-up and reactivation work that widens the base: <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a>. Want it installed in your own account with Day 0/2/5/9 reminders? <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you setup — $249</a>.</p>
+<p><a href="index.html">← All free freelancer tools</a> · <a href="freelance-cash-runway-calculator.html">Cash runway calculator</a> · <a href="client-reactivation-emails.html">Client reactivation emails</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){var t=n('total'),b=n('big'),s=n('small');if(t<=0||b<0){document.getElementById('out').textContent='Enter a positive total income.';return}
+var share=b/t*100;var targetTotal=b/0.25;var gap=Math.max(0,targetTotal-t);var clients=s>0?Math.ceil(gap/s):0;
+var verdict=share>40?'Emergency zone: one email removes nearly half your income.':share>25?'Watch zone: above the 25% safety line.':'Healthy: no single client can sink the month.';
+document.getElementById('out').innerHTML='<strong>Biggest client share: '+share.toFixed(0)+'%</strong> ($'+b.toLocaleString()+' of $'+t.toLocaleString()+')<br>If they leave, the monthly hole is <strong>$'+b.toLocaleString()+'</strong>, leaving $'+(t-b).toLocaleString()+'.<br>To bring them under 25% without dropping them, add about <strong>$'+Math.round(gap).toLocaleString()+'/month</strong> from other clients'+(gap>0?' — roughly '+clients+' new client(s) at $'+s.toLocaleString()+'/month.':'.')+'<br>'+verdict;}
+function copyLine(){calc();var t=n('total'),b=n('big');var line='My biggest client is '+(b/t*100).toFixed(0)+'% of income; I need about $'+Math.round(Math.max(0,b/0.25-t)).toLocaleString()+'/month from other clients to get under 25%.';
+navigator.clipboard.writeText(line).then(function(){document.getElementById('msg').textContent='Copied.';});}
+calc();
+</script></body></html>
