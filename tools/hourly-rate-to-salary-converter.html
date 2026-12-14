@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Hourly Rate to Salary Converter — What Your Rate Really Pays (Free)</title>
+<meta name="description" content="Free converter: turn a freelance hourly rate into the equivalent annual salary after unpaid time off, business costs, and tax set-aside — and see the rate you actually need to match a target salary.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/hourly-rate-to-salary-converter.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert a freelance hourly rate to an annual salary?","acceptedAnswer":{"@type":"Answer","text":"Multiply the rate by billable hours per week and working weeks per year, then subtract business costs and the tax set-aside. A $75 rate at 25 billable hours for 46 weeks grosses $86,250 — before costs and tax it is not a $156,000 salary."}},{"@type":"Question","name":"Why is the simple rate times 2,080 wrong for freelancers?","acceptedAnswer":{"@type":"Answer","text":"Employees are paid for holidays, sick days, meetings, and admin. Freelancers bill only client hours, fund their own time off, tools, insurance, and employer-side taxes, so the honest multiplier is billable hours times working weeks, minus costs."}},{"@type":"Question","name":"What hourly rate matches a $90,000 salary?","acceptedAnswer":{"@type":"Answer","text":"Add your annual costs and tax set-aside to the target, then divide by realistic billable hours. At 25 billable hours a week for 46 weeks with $12,000 of costs and a 25 percent tax set-aside, matching $90,000 take-home needs roughly $118 an hour."}}]}</script>
+</head><body>
+<h1>Freelance Hourly Rate to Salary Converter</h1>
+<p>“$75 an hour” sounds like a $156,000 salary. It is not. You bill maybe 25 of your 40 hours, take unpaid weeks off, and pay your own costs and taxes. This free converter shows what your rate really pays — and the rate you need to match the salary you have in mind. No sign-up, runs in your browser.</p>
+<label>Your hourly rate ($)</label><input id="rate" type="number" value="75">
+<label>Billable hours per week (client work only, not admin)</label><input id="hours" type="number" value="25">
+<label>Working weeks per year (52 minus holidays and slow weeks)</label><input id="weeks" type="number" value="46">
+<label>Annual business costs ($) — tools, insurance, software, fees</label><input id="costs" type="number" value="12000">
+<label>Tax set-aside (% of profit)</label><input id="tax" type="number" value="25">
+<label>Target take-home salary to match ($/year)</label><input id="target" type="number" value="90000">
+<button onclick="gen()">Convert my rate</button>
+<div class="out"><h2>What your rate really pays</h2><div id="res"></div></div>
+<label>Rate sentence for your planning notes (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Replace them with your real billable hours — most freelancers overestimate them by a third. This is a planning estimate, not tax advice.</em></p>
+<h2>The gap is unpaid time, not talent</h2>
+<p>If the equivalent salary disappoints, three levers close it: raise the rate, raise the billable share of your week by systemising follow-up and admin, or cut the cost of winning work. The <a href="billable-hours-calculator.html">billable hours calculator</a> finds your real capacity, the <a href="freelance-hourly-rate-calculator.html">hourly rate calculator</a> builds a rate from your target income, and the <a href="price-increase-email.html">price increase email generator</a> tells current clients. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="freelance-day-rate-calculator.html">day rate calculator</a> · <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="freelance-break-even-calculator.html">break-even calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: What is the honest formula?</strong><br>A: Rate × billable hours × working weeks, minus costs, minus tax set-aside. Everything else is marketing.</p>
+<p><strong>Q: How many billable hours is realistic?</strong><br>A: For solo freelancers doing their own sales and admin, 20–30 a week is common. Track one honest week before trusting a higher number.</p>
+<p><strong>Q: My rate matches the salary on paper but cash is tight. Why?</strong><br>A: Late payment and feast-or-famine gaps. Terms, deposits, and follow-up timing fix cash flow; the rate alone does not.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var rate=v('rate'),hours=v('hours'),weeks=v('weeks'),costs=v('costs'),tax=Math.min(v('tax'),90)/100,target=v('target');
+var billable=hours*weeks,gross=rate*billable,profit=gross-costs,net=profit*(1-tax);
+var naive=rate*2080;
+var needRate=billable>0?(target/(1-tax)+costs)/billable:0;
+var rows='<table><tr><th>Measure</th><th>Value</th></tr>'
++'<tr><td>Billable hours per year</td><td><strong>'+billable.toLocaleString('en-US')+'</strong> ('+hours+' hrs × '+weeks+' weeks)</td></tr>'
++'<tr><td>Gross revenue at '+money(rate)+'/hr</td><td><strong>'+money(gross)+'</strong></td></tr>'
++'<tr><td>After costs and '+Math.round(tax*100)+'% tax set-aside</td><td><strong>'+money(net)+'</strong> take-home equivalent</td></tr>'
++'<tr><td>Naive “rate × 2,080” number</td><td>'+money(naive)+' — overstates by '+money(naive-net)+'</td></tr>'
++'<tr><td>Rate needed to take home '+money(target)+'</td><td><strong>'+money(needRate)+'/hr</strong> at the same hours</td></tr></table>';
+if(net<target){rows+='<p>Your current rate pays '+money(target-net)+' less than your target. Closing it needs '+money(needRate)+'/hr, more billable share, or lower costs — pick one lever this quarter, not all three.</p>';}
+else{rows+='<p>Your rate clears the target by '+money(net-target)+'. Protect the billable share: every admin hour you systemise is worth '+money(rate)+'.</p>';}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='At '+money(rate)+'/hr, '+hours+' billable hrs/week, '+weeks+' weeks: '+money(gross)+' gross, about '+money(net)+' take-home after costs and tax set-aside. To take home '+money(target)+' I need '+money(needRate)+'/hr.';
+}
+gen();
+</script>
+</body></html>
