@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Payment Terms Calculator — Deposit &amp; Net Terms (Free)</title>
+<meta name="description" content="Free freelance payment terms calculator: split any project price into deposit, milestone and final payments with due dates and the exact terms sentence to put in your quote.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-payment-terms-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:110px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What deposit should a freelancer ask for?","acceptedAnswer":{"@type":"Answer","text":"40-50% upfront is common for new clients. It covers your booked time if the project stalls and filters out clients who were never serious."}},{"@type":"Question","name":"Net 15 or Net 30 for freelance invoices?","acceptedAnswer":{"@type":"Answer","text":"Net 15 keeps cash moving for small projects; Net 30 is a concession for larger companies with fixed pay cycles. Shorter terms are worth more than a small price cut."}},{"@type":"Question","name":"How do I split a project into milestone payments?","acceptedAnswer":{"@type":"Answer","text":"A simple split is 40% deposit to book, 30% at first delivery, 30% on final delivery, each due within your stated terms. Never let work delivered run ahead of money received."}}]}</script>
+</head><body>
+<h1>Freelance Payment Terms Calculator</h1>
+<p>Price is only half the quote. The other half is when money actually arrives. A $3,000 project paid Net 60 after final delivery is a loan you gave a stranger. Split it into a deposit, a milestone and a final payment, state the terms once, and the quote protects your cash flow. Free, no sign-up, runs in your browser.</p>
+<label>Project price ($)</label><input id="price" type="number" value="3000">
+<label>Deposit to book (%)</label><input id="dep" type="number" value="40">
+<label>Milestone at first delivery (%)</label><input id="mid" type="number" value="30">
+<label>Invoice terms (days to pay each invoice)</label>
+<select id="terms"><option value="7">Net 7</option><option value="15" selected>Net 15</option><option value="30">Net 30</option><option value="45">Net 45</option></select>
+<label>Early-payment discount (%) — optional, 0 = none</label><input id="early" type="number" value="0">
+<button onclick="gen()">Build payment schedule</button>
+<div class="out"><h2>Your payment schedule</h2><div id="res"></div></div>
+<label>Terms sentence for your quote (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy terms</button>
+<p><em>Sample numbers above are illustrative. Adjust the split to your project; keep work delivered from running ahead of money received.</em></p>
+<h2>Terms are a price lever</h2>
+<p>If a client pushes on price, trade terms before you trade dollars: a bigger deposit or Net 7 instead of Net 30 is worth real money and costs them nothing on paper. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> includes the quote, contract and follow-up scripts that hold these terms, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs the whole follow-up system in your own accounts.</p>
+<p>More free tools: <a href="minimum-project-price-calculator.html">minimum project price calculator</a> · <a href="late-payment-fee-calculator.html">late payment fee calculator</a> · <a href="freelance-invoice-generator.html">invoice generator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: What deposit should I ask for?</strong><br>A: 40–50% for new clients. It covers booked time and filters unserious buyers.</p>
+<p><strong>Q: Net 15 or Net 30?</strong><br>A: Net 15 for small projects; Net 30 only as a concession for fixed pay cycles.</p>
+<p><strong>Q: How do I split milestones?</strong><br>A: 40% to book, 30% at first delivery, 30% on final delivery is a clean default.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var price=v('price'),dep=Math.min(Math.max(v('dep'),0),100),mid=Math.min(Math.max(v('mid'),0),100-dep),terms=v('terms'),early=v('early');
+var fin=100-dep-mid;
+var d=price*dep/100,m=price*mid/100,f=price*fin/100;
+var rows='<table><tr><th>When</th><th>Amount</th><th>Due</th></tr>'
++'<tr><td>Deposit to book the dates</td><td><strong>'+money(d)+'</strong> ('+dep+'%)</td><td>Before work starts</td></tr>'
++'<tr><td>First delivery milestone</td><td><strong>'+money(m)+'</strong> ('+mid+'%)</td><td>Net '+terms+'</td></tr>'
++'<tr><td>Final delivery</td><td><strong>'+money(f)+'</strong> ('+fin+'%)</td><td>Net '+terms+'</td></tr></table>';
+if(early>0){rows+='<p>Early-payment option: '+early+'% off ('+money(price*early/100)+') if each invoice is paid within 7 days. Offer it only when cash speed beats the discount.</p>';}
+rows+='<p>Cash received before final delivery: <strong>'+money(d+m)+'</strong> of '+money(price)+'. That gap is your risk — keep it small.</p>';
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='Payment terms: '+dep+'% ('+money(d)+') deposit to book the dates, '+mid+'% ('+money(m)+') at first delivery, and the remaining '+fin+'% ('+money(f)+') on final delivery. Each invoice is due Net '+terms+'. Work is scheduled once the deposit clears.';
+}
+gen();
+</script>
+</body></html>
