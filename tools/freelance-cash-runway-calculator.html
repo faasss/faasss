@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Cash Runway Calculator — How Many Months Your Savings Cover (Free)</title>
+<meta name="description" content="Free calculator: turn savings, monthly living costs, business costs and average monthly income into your cash runway in months, your monthly burn, and the income gap you must close.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/freelance-cash-runway-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much cash runway should a freelancer keep?","acceptedAnswer":{"@type":"Answer","text":"A common floor is 3 months of total monthly costs, with 6 months safer when income depends on a few clients. Runway equals savings divided by monthly burn after income."}},{"@type":"Question","name":"How do I calculate my monthly burn rate?","acceptedAnswer":{"@type":"Answer","text":"Add monthly living costs and business costs, then subtract reliable monthly income. Example: $3,200 living plus $300 business minus $2,000 income is a $1,500 monthly burn; $9,000 savings then lasts 6 months."}},{"@type":"Question","name":"How do I extend freelance runway without cutting my rate?","acceptedAnswer":{"@type":"Answer","text":"Close the income gap first: follow up open quotes, ask past clients for repeat work, and take deposits so cash arrives before delivery. Small reliable income extends runway more than one large late invoice."}}]}</script>
+</head><body>
+<h1>Freelance Cash Runway Calculator</h1>
+<p>Slow months are normal. Running out of cash during one is optional. See how many months your savings cover, what you burn each month, and the exact income gap to close. No sign-up, runs in your browser.</p>
+<label>Savings you can actually spend ($)</label><input id="savings" type="number" value="9000">
+<label>Monthly living costs ($)</label><input id="living" type="number" value="3200">
+<label>Monthly business costs ($)</label><input id="biz" type="number" value="300">
+<label>Reliable monthly income right now ($)</label><input id="income" type="number" value="2000">
+<label>Average project fee ($)</label><input id="fee" type="number" value="1500">
+<button onclick="gen()">Calculate runway</button>
+<div class="out" id="out">Press calculate.</div>
+<p>Example only — your numbers will differ. Count only income you would bet rent on; hopeful pipeline belongs in follow-up, not in runway.</p>
+<p><a href="freelance-break-even-calculator.html">Break-even calculator</a> · <a href="freelance-deposit-calculator.html">Deposit calculator</a> · <a href="client-reactivation-emails.html">Client reactivation emails</a> · <a href="index.html">All free freelancer tools</a></p>
+<p>Want the follow-up and deposit wording that pulls cash forward? <a href="https://faasss.gumroad.com/l/ghjuw">Freelancer templates bundle — $49</a> · <a href="https://faasss.gumroad.com/l/onbzyj">Done-for-you follow-up setup — $249</a></p>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function gen(){
+ var savings=n('savings'),living=n('living'),biz=n('biz'),income=n('income'),fee=n('fee');
+ var costs=living+biz,burn=costs-income;
+ var runway=burn>0?savings/burn:0;
+ var gap=burn>0?burn:0;
+ var projects=fee>0&&gap>0?Math.ceil(gap/fee):0;
+ var zeroRunway=costs>0?savings/costs:0;
+ var verdict=burn<=0?'Your reliable income already covers costs — runway is not shrinking. Bank the surplus toward 6 months of costs ('+m(costs*6)+').':'At this burn your savings last <strong>'+runway.toFixed(1)+' months</strong>. With zero income they would last '+zeroRunway.toFixed(1)+' months. Closing the '+m(gap)+' monthly gap takes about <strong>'+projects+' extra project'+(projects===1?'':'s')+' a month</strong> at '+m(fee)+' each — or the same amount from deposits and faster follow-up on work already quoted.';
+ document.getElementById('out').innerHTML='<strong>Monthly costs: '+m(costs)+'</strong> · reliable income '+m(income)+' · monthly burn <strong>'+m(Math.max(burn,0))+'</strong><br>'+verdict+'<br><br>Cheapest runway extender: follow up every open quote on Day 2, 5 and 9, and take a deposit before work starts.';
+}
+gen();
+</script>
+</body></html>
