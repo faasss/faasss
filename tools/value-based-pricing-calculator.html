@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Value-Based Pricing Calculator for Freelancers — Price the Outcome, Not the Hours (Free)</title>
+<meta name="description" content="Free calculator: price a freelance project from the value it creates for the client — extra revenue, saved cost, and risk removed — with three quote options and a client-ready sentence.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/value-based-pricing-calculator.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left}textarea{width:100%;min-height:90px;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I price a freelance project by value instead of hours?","acceptedAnswer":{"@type":"Answer","text":"Estimate the first-year value to the client: extra revenue plus saved cost plus risk removed. A common starting point is 10 to 20 percent of that value, checked against your hourly floor so the quote never pays less than your time is worth."}},{"@type":"Question","name":"What if the client will not share their numbers?","acceptedAnswer":{"@type":"Answer","text":"Ask ranges, not exact figures: roughly how many extra clients a month would make this worthwhile, and what is one client worth? Two range answers are enough to price the outcome instead of your hours."}},{"@type":"Question","name":"Why give three price options?","acceptedAnswer":{"@type":"Answer","text":"Three options move the decision from yes-or-no to which-one. Price the middle option as the one you want chosen, with a smaller safe option and a larger option that includes follow-up and support."}}]}</script>
+</head><body>
+<h1>Value-Based Pricing Calculator for Freelancers</h1>
+<p>Hourly pricing caps your income at your calendar and invites the client to audit your time. Value pricing starts from what the work is worth to them. Enter the outcome numbers, check them against your hourly floor, and quote three options. No sign-up, runs in your browser.</p>
+<label>Extra revenue this project should create in year one ($)</label><input id="rev" type="number" value="60000">
+<label>Cost it saves the client in year one ($) — staff time, tools, rework</label><input id="save" type="number" value="12000">
+<label>Your share of the value (%) — 10–20% is a common starting range</label><input id="share" type="number" value="15">
+<label>Hours the work will honestly take you</label><input id="hrs" type="number" value="40">
+<label>Your floor hourly rate ($)</label><input id="floor" type="number" value="100">
+<button onclick="gen()">Price the outcome</button>
+<div class="out"><h2>Your three options</h2><div id="res"></div></div>
+<label>Client-ready quote sentence (copy)</label><textarea id="msg"></textarea>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('msg').value)">Copy sentence</button>
+<p><em>Sample numbers above are illustrative. Use ranges the client confirms in your discovery call — never invent their revenue for them.</em></p>
+<h2>Value first, floor as the guardrail</h2>
+<p>If the value price lands below your hourly floor, the project is too small, the value is unproven, or the scope needs cutting — quote the floor or walk away. The <a href="minimum-project-price-calculator.html">minimum project price calculator</a> sets that floor, the <a href="discovery-call-questions.html">discovery call questions</a> surface the outcome numbers, and the <a href="freelance-proposal-template.html">proposal template</a> presents the three options. The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle — $49</a> packages the tracker, scripts, and follow-up system, and the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup — $249</a> installs it in your own accounts.</p>
+<p>More free tools: <a href="hourly-rate-to-salary-converter.html">hourly rate to salary converter</a> · <a href="client-lifetime-value-calculator.html">client lifetime value calculator</a> · <a href="retainer-pricing-calculator.html">retainer pricing calculator</a> · <a href="index.html">all tools</a></p>
+<h2>Frequently Asked Questions</h2>
+<p><strong>Q: Is 15% of value greedy?</strong><br>A: The client keeps 85% of a gain they would not otherwise get, and you carry the delivery risk. Greedy is charging for hours that create no outcome.</p>
+<p><strong>Q: What if the outcome does not happen?</strong><br>A: Tie part of the fee to a milestone you control — launch, delivery, first campaign sent — not to revenue you do not control.</p>
+<p><strong>Q: When is hourly still right?</strong><br>A: Open-ended advice, audits, and work whose value cannot be estimated yet. Price those by the day and revisit once the outcome is visible.</p>
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function gen(){
+var rev=v('rev'),save=v('save'),share=Math.min(v('share'),60)/100,hrs=v('hrs'),floor=v('floor');
+var value=rev+save,mid=value*share,floorTotal=hrs*floor;
+var low=Math.max(mid*0.6,floorTotal),high=mid*1.8;
+if(mid<floorTotal){mid=floorTotal;high=mid*1.5;}
+var eff=hrs>0?mid/hrs:0;
+var rows='<table><tr><th>Option</th><th>Price</th><th>What it signals</th></tr>'
++'<tr><td>Essential</td><td><strong>'+money(low)+'</strong></td><td>Core delivery only, no follow-up support</td></tr>'
++'<tr><td>Recommended</td><td><strong>'+money(mid)+'</strong></td><td>Delivery plus follow-up system and 30 days of support</td></tr>'
++'<tr><td>Complete</td><td><strong>'+money(high)+'</strong></td><td>Everything, priority turnaround, quarterly review</td></tr></table>'
++'<p>First-year value to the client: <strong>'+money(value)+'</strong>. Recommended price is '+Math.round(mid/value*100)+'% of that value and pays an effective <strong>'+money(eff)+'/hr</strong> against your '+money(floor)+'/hr floor ('+money(floorTotal)+' for '+hrs+' hours).</p>';
+if(value*share<floorTotal){rows+='<p>The value share alone ('+money(value*share)+') is below your floor, so the options are anchored to the floor. Either the outcome is bigger than stated, or this project should be smaller.</p>';}
+document.getElementById('res').innerHTML=rows;
+document.getElementById('msg').value='Based on the outcome we discussed — roughly '+money(value)+' of first-year value — I can offer three options: Essential '+money(low)+', Recommended '+money(mid)+' including the follow-up system and 30 days of support, or Complete '+money(high)+' with priority turnaround and a quarterly review. Most clients choose Recommended.';
+}
+gen();
+</script>
+</body></html>
