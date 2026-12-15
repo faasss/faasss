@@ -105,6 +105,7 @@ tr.due-today td{background:rgba(255,180,84,.07)}
 <option>Won</option><option>Lost</option><option>Later</option>
 </select>
 <span class="spacer"></span>
+<button class="ghost" type="button" id="today-btn">Copy today's follow-ups</button>
 <button class="ghost" type="button" id="export-btn">Export CSV</button>
 <label class="ghost" for="import-file">Import CSV</label>
 <input id="import-file" type="file" accept=".csv,text/csv" hidden>
@@ -179,6 +180,21 @@ function computeStats(leads, today){
     if (isOverdue(l, today)) s.overdue++;
   });
   return s;
+}
+function buildTodayList(leads, today){
+  today = today || todayStr();
+  var due = leads.filter(function(l){ return isOverdue(l, today) || isDueToday(l, today); });
+  due.sort(function(a,b){ return a.nextDate < b.nextDate ? -1 : (a.nextDate > b.nextDate ? 1 : 0); });
+  if (!due.length) return "Follow-ups for " + today + ": none due. Nice and clear.";
+  var lines = ["Follow-ups for " + today + " (" + due.length + "):"];
+  due.forEach(function(l){
+    var tag = isOverdue(l, today) ? "OVERDUE " + l.nextDate : "TODAY";
+    var who = l.name + (l.company ? " (" + l.company + ")" : "");
+    var amt = Number(l.amount) ? " - $" + Number(l.amount) : "";
+    var note = l.notes ? " - " + l.notes : "";
+    lines.push("- [" + tag + "] " + who + amt + note);
+  });
+  return lines.join("\n");
 }
 function normalizeStatus(raw){
   var v = String(raw || "").trim().toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ");
@@ -322,7 +338,7 @@ function sampleLeads(now){
   ];
 }
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday,
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList,
     computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
     normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
     csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
@@ -467,6 +483,22 @@ if (typeof document !== "undefined"){
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
   }
+
+  $("today-btn").addEventListener("click", function(){
+    var text = buildTodayList(leads, todayStr());
+    function done(){ setMsg("Today's follow-up list copied - paste it into your notes or calendar."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ setMsg(text); }
+      ta.remove();
+    }
+  });
 
   $("export-btn").addEventListener("click", function(){
     if (!leads.length){ setMsg("Nothing to export yet — add a lead first."); return; }
