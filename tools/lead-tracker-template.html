@@ -197,6 +197,17 @@ function buildTodayList(leads, today){
   });
   return lines.join("\n");
 }
+function buildFollowUpMessage(lead){
+  var first = String(lead.name || "there").trim().split(/\s+/)[0];
+  var amt = Number(lead.amount) || 0;
+  var amtText = amt ? " ($" + amt.toLocaleString("en-US") + ")" : "";
+  if (lead.status === "Quoted") return "Hi " + first + ", just checking in on the quote I sent" + amtText + ". Happy to adjust the scope if the number is the sticking point - what would make this an easy yes?";
+  if (lead.status === "Following up") return "Hi " + first + ", circling back on this" + amtText + ". Still want me to hold a slot for you, or should I check in again later?";
+  if (lead.status === "Later") return "Hi " + first + ", you asked me to check back around now" + amtText + ". Is this a good time to pick it up again?";
+  if (lead.status === "Won") return "Hi " + first + ", thanks again for going ahead" + amtText + ". Anything you need from me this week?";
+  if (lead.status === "Lost") return "Hi " + first + ", no hard feelings at all on this one. If things change down the road, I am one message away.";
+  return "Hi " + first + ", thanks for reaching out. Mind if I ask a couple of quick questions so I can put a proper number together for you?";
+}
 function buildWeeklySummary(leads, today){
   today = today || todayStr();
   var s = computeStats(leads, today);
@@ -368,7 +379,7 @@ function sampleLeads(now){
   ];
 }
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary,
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary, buildFollowUpMessage:buildFollowUpMessage,
     computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
     normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
     csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
@@ -440,6 +451,7 @@ if (typeof document !== "undefined"){
         "<td>" + (l.nextDate ? esc(l.nextDate) + tag : "—") + "</td>" +
         "<td>" + esc(l.notes || "—") + "</td>" +
         '<td class="rowbtns"><button type="button" data-edit="' + esc(l.id) + '">Edit</button>' +
+        '<button type="button" data-copy="' + esc(l.id) + '">Copy follow-up</button>' +
         '<button type="button" class="del" data-del="' + esc(l.id) + '">Delete</button></td></tr>';
     }).join("");
   }
@@ -483,6 +495,17 @@ if (typeof document !== "undefined"){
   $("lead-rows").addEventListener("click", function(ev){
     var editId = ev.target.getAttribute && ev.target.getAttribute("data-edit");
     var delId = ev.target.getAttribute && ev.target.getAttribute("data-del");
+    var copyId = ev.target.getAttribute && ev.target.getAttribute("data-copy");
+    if (copyId){
+      var cl = leads.filter(function(x){ return x.id === copyId; })[0];
+      if (!cl) return;
+      var text = buildFollowUpMessage(cl);
+      function doneCopy(){ setMsg("Follow-up for " + cl.name + " copied - paste it into your email or messages."); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(doneCopy).catch(function(){ setMsg(text); });
+      } else { setMsg(text); }
+      return;
+    }
     if (editId){
       var l = leads.filter(function(x){ return x.id === editId; })[0];
       if (!l) return;
