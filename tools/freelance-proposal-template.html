@@ -119,7 +119,7 @@ Either side can pause the work with written notice; work completed up to that po
 <h2 class="no-print">Live preview</h2>
 <div class="doc" id="doc"></div>
 <div class="no-print">
-<button id="copy" type="button">Copy proposal</button><button id="copyFollowUp" type="button" class="secondary">Copy follow-up message</button><button id="print" type="button" class="secondary">Print / save PDF</button>
+<button id="copy" type="button">Copy proposal</button><button id="copyFollowUp" type="button" class="secondary">Copy follow-up message</button><button id="copySummary" type="button" class="secondary">Copy quote summary</button><button id="print" type="button" class="secondary">Print / save PDF</button>
 <p class="hint" id="msg" role="status"></p>
 <details><summary>Plain-text version (what Copy puts on your clipboard)</summary><pre id="out"></pre></details>
 </div>
@@ -296,6 +296,18 @@ function buildFollowUpMessage(d, todayIso){
   return lines.join("\n");
 }
 
+function buildQuoteSummary(d){
+  var client=((d.client||"").trim()||"there"), title=((d.title||"Proposal").trim());
+  var reply=/^\d{4}-\d{2}-\d{2}$/.test(d.reply||"")?d.reply:"";
+  var lines=["Hi "+client+" — quick summary of \""+title+"\":",
+    "Option A (core): "+money(d.pa),
+    "Option B (core + extras): "+money(d.pb)];
+  if((d.time||"").trim()) lines.push("Timeline: "+d.time.trim());
+  if(reply) lines.push("Reply by "+formatDate(reply)+" and I will hold your slot.");
+  lines.push("Reply A or B and I will send the deposit invoice the same day.","Thanks, "+(d.name||"").trim());
+  return lines.join("\n");
+}
+
 if(typeof document !== "undefined"){
   var $ = function(id){ return document.getElementById(id); };
   var store = {
@@ -426,6 +438,13 @@ if(typeof document !== "undefined"){
   $("copyFollowUp").onclick = function(){
     var text = buildFollowUpMessage(collect(), isoDate(0));
     function done(){ $("msg").textContent = "Follow-up copied — paste it into your email or chat."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ $("msg").textContent = text; });
+    } else { $("msg").textContent = text; }
+  };
+  $("copySummary").onclick = function(){
+    var text = buildQuoteSummary(collect());
+    function done(){ $("msg").textContent = "Quote summary copied — paste it into chat or email."; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ $("msg").textContent = text; });
     } else { $("msg").textContent = text; }
