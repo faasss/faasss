@@ -109,7 +109,7 @@ Either side can pause the work with written notice; work completed up to that po
 
 <div class="group"><h3>Drafts on this device</h3>
 <p class="hint">The current edit saves automatically in this browser, so a refresh will not lose it. Save named drafts to keep several proposals side by side.</p>
-<button id="saveDraft" type="button">Save draft</button>
+<button id="saveDraft" type="button">Save draft</button> <button id="copyDue" type="button" class="secondary">Copy proposals due for follow-up</button>
 <p class="hint" id="draftMsg" role="status"></p>
 <ul class="drafts" id="draftList"></ul>
 </div>
@@ -245,6 +245,22 @@ function parseAutosave(raw){
   } catch(e){ return null; }
 }
 
+/* Proposals whose reply-by date is today or past, oldest first — the morning chase list. */
+function buildDueList(drafts, todayIso){
+  var due = (drafts || []).filter(function(dr){
+    return dr && dr.data && /^\d{4}-\d{2}-\d{2}$/.test(dr.data.reply || "") && dr.data.reply <= todayIso;
+  }).sort(function(a, b){ return a.data.reply < b.data.reply ? -1 : 1; });
+  if(!due.length) return "No proposals are due for follow-up today.";
+  var lines = ["Proposals due for follow-up (" + due.length + "):"];
+  due.forEach(function(dr){
+    var d = dr.data;
+    lines.push("- " + ((d.client || "").trim() || "Untitled client") + " — " + ((d.title || "Proposal").trim())
+      + " — Option A " + money(d.pa) + " / Option B " + money(d.pb)
+      + " — reply was due " + formatDate(d.reply) + (d.reply < todayIso ? " (overdue)" : " (today)"));
+  });
+  return lines.join("\n");
+}
+
 if(typeof document !== "undefined"){
   var $ = function(id){ return document.getElementById(id); };
   var store = {
@@ -340,6 +356,14 @@ if(typeof document !== "undefined"){
     }
   };
 
+
+  $("copyDue").onclick = function(){
+    var text = buildDueList(loadDrafts(), isoDate(0));
+    function done(){ $("draftMsg").textContent = "Follow-up list copied — paste it into your notes."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ $("draftMsg").textContent = text; });
+    } else { $("draftMsg").textContent = text; }
+  };
   $("copy").onclick = function(){
     var text = buildPlainText(collect());
     function done(){ $("msg").textContent = "Copied — paste it into your email."; }
