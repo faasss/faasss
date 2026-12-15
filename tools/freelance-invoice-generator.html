@@ -120,6 +120,7 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 
 <h2>Saved invoices</h2>
 <p>Saved on this device only (browser local storage, never uploaded). Load one to keep editing it, mark it paid or unpaid, or delete it. Saving again with the same invoice number updates that entry instead of duplicating it. Client names you save appear as suggestions in the client name field above.</p>
+<button class="ghost no-print" type="button" onclick="copyUnpaid(this)">Copy unpaid / overdue list</button>
 <div id="history"><p class="empty">No saved invoices yet.</p></div>
 
 <h2 class="no-print">Late payment reminder emails (copy-ready)</h2>
@@ -432,6 +433,18 @@ function renderHistory(){
     div.appendChild(meta);div.appendChild(load);div.appendChild(toggle);div.appendChild(del);
     box.appendChild(div);
   });
+}
+function copyUnpaid(btn){
+  var list=lsGet(LS_INVOICES,[]).filter(function(x){return x.status!=='Paid'});
+  var today=new Date();today.setHours(0,0,0,0);
+  list.sort(function(a,b){return String(a.due||'9999').localeCompare(String(b.due||'9999'))});
+  var lines=list.map(function(inv){
+    var late='';
+    if(inv.due){var d=new Date(inv.due+'T00:00:00');var days=Math.round((today-d)/86400000);if(days>0)late=' — '+days+'d overdue';else if(days===0)late=' — due today';}
+    return inv.number+' · '+(inv.to||'client')+' · '+(inv.currency||'$')+Number(inv.total||0).toFixed(2)+' · due '+(inv.due||'no date')+late;
+  });
+  var text=lines.length?('Unpaid invoices ('+lines.length+'):\n'+lines.join('\n')):'No unpaid invoices. All clear.';
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy unpaid / overdue list'},1600)})}
 }
 function copyTpl(id,btn){
   var t=document.getElementById(id).textContent;
