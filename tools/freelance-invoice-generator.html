@@ -430,9 +430,26 @@ function renderHistory(){
       lsSet(LS_INVOICES,lsGet(LS_INVOICES,[]).filter(function(x){return x.number!==inv.number}));
       renderHistory();setMsg('Deleted '+inv.number+'.');
     });
-    div.appendChild(meta);div.appendChild(load);div.appendChild(toggle);div.appendChild(del);
+    div.appendChild(meta);div.appendChild(load);div.appendChild(toggle);
+    if(inv.status!=='Paid'){
+      var rem=document.createElement('button');rem.type='button';rem.textContent='Copy reminder';
+      rem.addEventListener('click',function(){
+        if(navigator.clipboard){navigator.clipboard.writeText(reminderText(inv)).then(function(){rem.textContent='Copied';setTimeout(function(){rem.textContent='Copy reminder'},1600)})}
+      });
+      div.appendChild(rem);
+    }
+    div.appendChild(del);
     box.appendChild(div);
   });
+}
+function reminderText(inv,today){
+  today=today||new Date();today=new Date(today);today.setHours(0,0,0,0);
+  var amt=(inv.currency||'$')+Number(inv.total||0).toFixed(2);
+  var days=inv.due?Math.round((today-new Date(inv.due+'T00:00:00'))/86400000):0;
+  var head='Hi '+(inv.to||'there')+', ';
+  if(days>14)return head+'invoice '+inv.number+' for '+amt+' was due on '+inv.due+' and is now '+days+' days overdue. Could you please arrange payment this week, or let me know today if there is a problem with it? Thanks.';
+  if(days>0)return head+'a quick reminder that invoice '+inv.number+' for '+amt+' was due on '+inv.due+' ('+days+' day'+(days===1?'':'s')+' ago). Could you let me know when payment is on its way? Thanks.';
+  return head+'invoice '+inv.number+' for '+amt+' is due on '+(inv.due||'the date shown')+'. Just flagging it ahead of time so it does not slip. Thanks.';
 }
 function copyUnpaid(btn){
   var list=lsGet(LS_INVOICES,[]).filter(function(x){return x.status!=='Paid'});
