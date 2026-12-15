@@ -109,7 +109,8 @@ Either side can pause the work with written notice; work completed up to that po
 
 <div class="group"><h3>Drafts on this device</h3>
 <p class="hint">The current edit saves automatically in this browser, so a refresh will not lose it. Save named drafts to keep several proposals side by side.</p>
-<button id="saveDraft" type="button">Save draft</button>
+<button id="saveDraft" type="button">Save draft</button> <button id="exportCsv" type="button" class="secondary">Export proposals CSV</button>
+<p class="hint" id="pipeline"></p>
 <p class="hint" id="draftMsg" role="status"></p>
 <ul class="drafts" id="draftList"></ul>
 </div>
@@ -120,6 +121,10 @@ Either side can pause the work with written notice; work completed up to that po
 <div class="doc" id="doc"></div>
 <div class="no-print">
 <button id="copy" type="button">Copy proposal</button><button id="print" type="button" class="secondary">Print / save PDF</button>
+<p class="hint">After sending, copy a follow-up for the current client:</p>
+<button type="button" class="secondary" data-follow="2">Copy Day 2 follow-up</button>
+<button type="button" class="secondary" data-follow="5">Copy Day 5 follow-up</button>
+<button type="button" class="secondary" data-follow="9">Copy Day 9 follow-up</button>
 <p class="hint" id="msg" role="status"></p>
 <details><summary>Plain-text version (what Copy puts on your clipboard)</summary><pre id="out"></pre></details>
 </div>
@@ -245,6 +250,36 @@ function parseAutosave(raw){
   } catch(e){ return null; }
 }
 
+var STATUSES = ["Draft","Sent","Won","Lost"];
+function draftStatus(dr){ return STATUSES.indexOf(dr && dr.status) >= 0 ? dr.status : "Draft"; }
+function pipelineStats(drafts){
+  var s = { total: drafts.length, sent: 0, won: 0, lost: 0, openValue: 0, wonValue: 0 };
+  drafts.forEach(function(dr){
+    var st = draftStatus(dr), v = num(dr.data && dr.data.pa);
+    if(st !== "Draft") s.sent++;
+    if(st === "Won"){ s.won++; s.wonValue += v; }
+    if(st === "Lost") s.lost++;
+    if(st === "Sent") s.openValue += v;
+  });
+  s.winRate = (s.won + s.lost) ? Math.round(100 * s.won / (s.won + s.lost)) : null;
+  return s;
+}
+function csvCell(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+function draftsToCsv(drafts){
+  var rows = [["client","title","status","option_a","option_b","reply_by","saved_at"]];
+  drafts.forEach(function(dr){
+    rows.push([dr.data.client||"", dr.data.title||"", draftStatus(dr), dr.data.pa||"", dr.data.pb||"", dr.data.reply||"", new Date(dr.savedAt).toISOString()]);
+  });
+  return rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n");
+}
+function followUpText(d, day){
+  var client = (d.client || "there").trim(), title = (d.title || "the proposal").trim();
+  var first = client.split(" ")[0];
+  if(day === 2) return "Hi " + first + " — quick check the proposal for " + title + " landed okay. Happy to walk through either option in 10 minutes if that is easier than email.\n\n— " + (d.name||"").trim();
+  if(day === 5) return "Hi " + first + " — floating this back up. If timing is the issue, tell me the month that works and I will check in then. If price is the issue, tell me the budget and I will say honestly what fits.\n\n— " + (d.name||"").trim();
+  return "Hi " + first + " — closing the loop on " + title + " so it is not hanging over either of us. Reply A or B and I will send the deposit invoice the same day; no reply and I will assume timing changed, no hard feelings.\n\n— " + (d.name||"").trim();
+}
+
 if(typeof document !== "undefined"){
   var $ = function(id){ return document.getElementById(id); };
   var store = {
@@ -282,6 +317,11 @@ if(typeof document !== "undefined"){
   function loadDrafts(){ return parseDrafts(store.get(DRAFTS_KEY)); }
   function renderDraftList(){
     var drafts = loadDrafts(), ul = $("draftList");
+    var ps = pipelineStats(drafts);
+    $("pipeline").textContent = drafts.length
+      ? "Pipeline on this device: " + ps.total + " proposal(s), " + ps.sent + " sent, " + ps.won + " won"
+        + (ps.winRate === null ? "" : " (" + ps.winRate + "% of decided)") + ", open value " + money(ps.openValue) + " (Option A)."
+      : "";
     ul.innerHTML = "";
     if(!drafts.length){
       var li = document.createElement("li");
@@ -310,7 +350,21 @@ if(typeof document !== "undefined"){
         renderDraftList();
         $("draftMsg").textContent = "Draft deleted.";
       };
-      actions.appendChild(load); actions.appendChild(del);
+      var sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Proposal status");
+      STATUSES.forEach(function(st){
+        var o = document.createElement("option"); o.value = st; o.textContent = st;
+        if(st === draftStatus(dr)) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.onchange = function(){
+        var all = loadDrafts();
+        all.forEach(function(x){ if(x.id === dr.id) x.status = sel.value; });
+        store.set(DRAFTS_KEY, serializeDrafts(all));
+        renderDraftList();
+        $("draftMsg").textContent = "Status updated to " + sel.value + ".";
+      };
+      actions.appendChild(sel); actions.appendChild(load); actions.appendChild(del);
       li.appendChild(label); li.appendChild(actions);
       ul.appendChild(li);
     });
@@ -356,6 +410,24 @@ if(typeof document !== "undefined"){
     } else fallback();
   };
   $("print").onclick = function(){ window.print(); };
+  $("exportCsv").onclick = function(){
+    var drafts = loadDrafts();
+    if(!drafts.length){ $("draftMsg").textContent = "Save a draft first, then export."; return; }
+    var blob = new Blob([draftsToCsv(drafts)], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "proposals.csv"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    $("draftMsg").textContent = "CSV exported — keep it somewhere safe, it is your only copy.";
+  };
+  document.querySelectorAll("[data-follow]").forEach(function(btn){
+    btn.onclick = function(){
+      var text = followUpText(collect(), Number(btn.getAttribute("data-follow")));
+      function done(){ $("msg").textContent = "Follow-up copied — paste it into your email thread."; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ $("msg").textContent = text; });
+      } else { $("msg").textContent = text; }
+    };
+  });
 }
 </script>
 </body></html>
