@@ -208,6 +208,14 @@ function buildFollowUpMessage(lead){
   if (lead.status === "Lost") return "Hi " + first + ", no hard feelings at all on this one. If things change down the road, I am one message away.";
   return "Hi " + first + ", thanks for reaching out. Mind if I ask a couple of quick questions so I can put a proper number together for you?";
 }
+function buildLeadSummary(lead){
+  var who = lead.name + (lead.company ? " (" + lead.company + ")" : "");
+  var amt = Number(lead.amount) ? " - $" + Number(lead.amount).toLocaleString("en-US") : "";
+  var lines = [who + " - " + (lead.status || "New") + amt];
+  if (lead.nextDate) lines.push("Next follow-up: " + lead.nextDate);
+  if (lead.notes) lines.push(lead.notes);
+  return lines.join("\n");
+}
 function buildReferralMessage(lead){
   var first = String(lead.name || "there").trim().split(/\s+/)[0];
   return "Hi " + first + ", glad we got this sorted. Quick favour: if you know one other person dealing with the same headache, feel free to pass my name on - I will look after them the same way. No pressure at all either way.";
@@ -383,7 +391,7 @@ function sampleLeads(now){
   ];
 }
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary, buildFollowUpMessage:buildFollowUpMessage, buildReferralMessage:buildReferralMessage,
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary, buildFollowUpMessage:buildFollowUpMessage, buildReferralMessage:buildReferralMessage, buildLeadSummary:buildLeadSummary,
     computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
     normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
     csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
@@ -456,6 +464,7 @@ if (typeof document !== "undefined"){
         "<td>" + esc(l.notes || "—") + "</td>" +
         '<td class="rowbtns"><button type="button" data-edit="' + esc(l.id) + '">Edit</button>' +
         '<button type="button" data-copy="' + esc(l.id) + '">Copy follow-up</button>' +
+        '<button type="button" data-summary="' + esc(l.id) + '">Copy summary</button>' +
         (l.status === "Won" ? '<button type="button" data-referral="' + esc(l.id) + '">Copy referral ask</button>' : "") +
         '<button type="button" class="del" data-del="' + esc(l.id) + '">Delete</button></td></tr>';
     }).join("");
@@ -502,6 +511,17 @@ if (typeof document !== "undefined"){
     var delId = ev.target.getAttribute && ev.target.getAttribute("data-del");
     var copyId = ev.target.getAttribute && ev.target.getAttribute("data-copy");
     var referralId = ev.target.getAttribute && ev.target.getAttribute("data-referral");
+    var summaryId = ev.target.getAttribute && ev.target.getAttribute("data-summary");
+    if (summaryId){
+      var sl = leads.filter(function(x){ return x.id === summaryId; })[0];
+      if (!sl) return;
+      var stext = buildLeadSummary(sl);
+      function doneSum(){ setMsg("Summary for " + sl.name + " copied - paste it into chat or your notes."); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(stext).then(doneSum).catch(function(){ setMsg(stext); });
+      } else { setMsg(stext); }
+      return;
+    }
     if (referralId){
       var rl = leads.filter(function(x){ return x.id === referralId; })[0];
       if (!rl) return;
