@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Follow-Up Audit: 10-Minute Checklist for Quotes That Went Quiet (Free)</title>
+<meta name="description" content="Free 10-minute quote follow-up audit for freelancers and small businesses: count sent, replies and follow-ups, find the leak, and copy a Day 2/5/9 fix checklist.">
+<link rel="canonical" href="https://faasss.github.io/faasss/tools/quote-follow-up-audit.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.55;color:#17202a}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:9px;border:1px solid #b8c2cc;border-radius:8px;box-sizing:border-box}.out{background:#f2f7fb;border:1px solid #cfdde8;border-radius:12px;padding:16px;margin:18px 0}pre{white-space:pre-wrap;background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:12px}button{background:#14532d;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;margin:4px 4px 4px 0}a{color:#14532d;font-weight:600}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do quotes go quiet?","acceptedAnswer":{"@type":"Answer","text":"Usually not price. Most quotes get no follow-up at all because nothing reminded the sender. Count sent, replies, and quotes followed up at least twice; the gap between sent and followed-up is the leak."}},{"@type":"Question","name":"How many times should I follow up on a quote?","acceptedAnswer":{"@type":"Answer","text":"Three short touches work well: Day 2 a nudge, Day 5 one useful detail (start date, what is included, warranty), Day 9 a close-the-loop message asking whether to close it or keep it open."}},{"@type":"Question","name":"What should a quote tracker include?","acceptedAnswer":{"@type":"Answer","text":"Client, quote date, amount, status, and one next follow-up date per quote. Anything due today gets sent before other work."}}]}</script>
+</head><body>
+<h1>Quote follow-up audit: find where quotes go quiet</h1>
+<p>Open last month's quotes and count four numbers. Ten minutes. The gap between what you sent and what you actually chased is usually the whole leak — not your price. Free, no sign-up, nothing leaves your browser. Sample values are examples only.</p>
+<label>Quotes sent in the last 30 days</label><input id="sent" type="number" min="0" value="20">
+<label>Replies received</label><input id="replies" type="number" min="0" value="6">
+<label>Followed up at least twice</label><input id="twice" type="number" min="0" value="2">
+<label>Still waiting with no next follow-up date</label><input id="nodate" type="number" min="0" value="9">
+<button onclick="gen()">Run the audit</button>
+<div class="out" id="out" style="display:none">
+<h2>Your numbers</h2><pre id="diag"></pre>
+<h2>Fix checklist (copy this)</h2><pre id="list"></pre>
+<button onclick="copy('list')">Copy checklist</button>
+</div>
+<h2>Want the whole system ready-made?</h2>
+<p>The <a href="https://faasss.gumroad.com/l/ghjuw">templates bundle ($49)</a> packs the outreach scripts, follow-up automation kit and money tracker together. Prefer it installed in your own accounts? See the <a href="https://faasss.gumroad.com/l/onbzyj">done-for-you setup ($249, limited slots)</a> or try the <a href="demo.html">free interactive demo</a> first.</p>
+<p>Related free tools: <a href="quote-follow-up-emails.html">quote follow-up email generator</a> · <a href="follow-up-email-templates.html">Day 2/5/9 follow-up templates</a> · <a href="lead-tracker-template.html">lead tracker template</a> · <a href="index.html">all free tools</a></p>
+<script>
+function audit(sent,replies,twice,nodate){
+ sent=Math.max(0,sent|0);replies=Math.max(0,replies|0);twice=Math.max(0,twice|0);nodate=Math.max(0,nodate|0);
+ var replyRate=sent?Math.round(replies/sent*100):0;
+ var chaseRate=sent?Math.round(twice/sent*100):0;
+ var unchased=Math.max(0,sent-twice);
+ var verdict;
+ if(!sent)verdict='No quotes sent yet — the audit starts after your next batch. Set up the tracker now so every quote gets a next date from day one.';
+ else if(chaseRate<30)verdict='The leak is follow-up, not price: only '+chaseRate+'% of quotes got two chases. Fix the reminder before touching your prices.';
+ else if(replyRate<20)verdict='You chase, but replies are thin ('+replyRate+'%). Look at the quote itself: scope clarity, one clear next step, a reply-by date.';
+ else verdict='Follow-up looks healthy. If replies rise but wins do not, fix the quote, not the chase.';
+ return {replyRate:replyRate,chaseRate:chaseRate,unchased:unchased,verdict:verdict};
+}
+function gen(){
+ var s=+document.getElementById('sent').value,r=+document.getElementById('replies').value,
+ t=+document.getElementById('twice').value,n=+document.getElementById('nodate').value;
+ var a=audit(s,r,t,n);
+ document.getElementById('diag').textContent=
+'Quotes sent (30 days): '+s+'\nReplies: '+r+' ('+a.replyRate+'%)\nFollowed up at least twice: '+t+' ('+a.chaseRate+'%)\nNever really chased: '+a.unchased+'\nWaiting with no next date: '+n+'  <- start here\n\n'+a.verdict;
+ document.getElementById('list').textContent=
+'QUOTE FOLLOW-UP FIX — THIS WEEK\n[ ] One tracker: client, quote date, amount, status, next follow-up date\n[ ] Day 2 nudge saved: "Hi [name], just checking the quote landed. Happy to adjust scope if the number is off."\n[ ] Day 5 detail saved: add one useful detail (start date, what is included, warranty) — not a discount\n[ ] Day 9 close-the-loop saved: "Should I close this one out, or keep it open for next month?"\n[ ] Morning rule: anything due today gets sent before other work\n[ ] Weekly: count sent / replied / won; if replies rise but wins do not, fix the quote, not the chase';
+ document.getElementById('out').style.display='block';
+}
+function copy(id){navigator.clipboard.writeText(document.getElementById(id).textContent)}
+</script>
+</body></html>
