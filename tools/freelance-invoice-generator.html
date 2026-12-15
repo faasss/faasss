@@ -444,6 +444,9 @@ function renderHistory(){
       });
       div.appendChild(thx);
     }
+    var summary=document.createElement('button');summary.type='button';summary.textContent='Copy summary';
+    summary.addEventListener('click',function(){copyInvoiceSummary(inv,summary)});
+    div.appendChild(summary);
     div.appendChild(del);
     box.appendChild(div);
   });
@@ -460,6 +463,14 @@ function reminderText(inv,today){
 function thankYouText(inv){
   var amt=(inv.currency||'$')+Number(inv.total||0).toFixed(2);
   return 'Hi '+(inv.to||'there')+', thanks — payment for invoice '+inv.number+' ('+amt+') is received, all settled on my side. Glad we got this sorted. If you know one other person with the same headache, feel free to pass my name on — happy to help them too. And if anything else comes up your end, just shout.';
+}
+function invoiceSummaryText(inv){
+  var cur=inv.currency||'$',amt=cur+Number(inv.total||0).toFixed(2);
+  if(inv.status==='Paid')return 'Invoice '+inv.number+' · '+amt+' · paid. Thank you — receipt is attached. Next step: reply here if you want the follow-up work booked in.';
+  return 'Invoice '+inv.number+' · '+amt+' · due '+(inv.due||'on receipt')+'. Payment details are on the invoice — reply here once sent and I will confirm receipt the same day.';
+}
+function copyInvoiceSummary(inv,btn){
+  if(navigator.clipboard){navigator.clipboard.writeText(invoiceSummaryText(inv)).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy summary'},1600)})}
 }
 function copyUnpaid(btn){
   var list=lsGet(LS_INVOICES,[]).filter(function(x){return x.status!=='Paid'});
