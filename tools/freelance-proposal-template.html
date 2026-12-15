@@ -358,4 +358,38 @@ if(typeof document !== "undefined"){
   $("print").onclick = function(){ window.print(); };
 }
 </script>
+
+<section id="backup-box" style="max-width:860px;margin:28px auto;padding:18px;border:1px solid #243144;border-radius:12px;background:#121922;color:#eef3f8">
+<h2 style="margin:0 0 6px;font-size:19px">Back up your saved proposals</h2>
+<p style="margin:0 0 12px;color:#9fb0c3">Your data lives only in this browser. Export a backup file before clearing site data or switching devices, and import it here to restore everything.</p>
+<button type="button" id="backup-export" style="padding:9px 16px;border-radius:8px;border:1px solid #57d9a3;background:transparent;color:#57d9a3;cursor:pointer;font-weight:600">Export backup (JSON)</button>
+<label style="display:inline-block;margin-left:10px;padding:9px 16px;border-radius:8px;border:1px solid #ffb454;color:#ffb454;cursor:pointer;font-weight:600">Import backup<input type="file" id="backup-import" accept="application/json,.json" hidden></label>
+<p id="backup-msg" style="margin:10px 0 0;color:#9fb0c3" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+var KEYS=["proposalDrafts.v1", "proposalAutosave.v1"],FILE="proposal-backup.json";
+var msg=document.getElementById('backup-msg');
+document.getElementById('backup-export').addEventListener('click',function(){
+  var data={tool:FILE,exportedAt:new Date().toISOString(),values:{}};
+  KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data.values[k]=v;});
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=FILE;
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);
+  msg.textContent='Backup exported. Keep the file somewhere safe.';
+});
+document.getElementById('backup-import').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  f.text().then(function(t){
+    var data=JSON.parse(t);
+    if(!data||typeof data.values!=='object')throw new Error('bad file');
+    var n=0;
+    KEYS.forEach(function(k){if(typeof data.values[k]==='string'){localStorage.setItem(k,data.values[k]);n++;}});
+    if(!n)throw new Error('no matching data');
+    msg.textContent='Backup restored ('+n+' data set'+(n>1?'s':'')+'). Reloading\u2026';
+    setTimeout(function(){location.reload();},600);
+  }).catch(function(){msg.textContent='That file does not look like a backup from this tool. Nothing was changed.';});
+});
+})();
+</script>
 </body></html>
