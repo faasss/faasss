@@ -106,6 +106,7 @@ tr.due-today td{background:rgba(255,180,84,.07)}
 </select>
 <span class="spacer"></span>
 <button class="ghost" type="button" id="today-btn">Copy today's follow-ups</button>
+<button class="ghost" type="button" id="weekly-btn">Copy weekly summary</button>
 <button class="ghost" type="button" id="export-btn">Export CSV</button>
 <label class="ghost" for="import-file">Import CSV</label>
 <input id="import-file" type="file" accept=".csv,text/csv" hidden>
@@ -194,6 +195,35 @@ function buildTodayList(leads, today){
     var note = l.notes ? " - " + l.notes : "";
     lines.push("- [" + tag + "] " + who + amt + note);
   });
+  return lines.join("\n");
+}
+function buildWeeklySummary(leads, today){
+  today = today || todayStr();
+  var s = computeStats(leads, today);
+  var byStatus = {};
+  var wonValue = 0, openCount = 0;
+  leads.forEach(function(l){
+    byStatus[l.status] = (byStatus[l.status] || 0) + 1;
+    if (l.status === "Won") wonValue += Number(l.amount) || 0;
+    if (!isClosed(l)) openCount++;
+  });
+  var order = ["New","Quoted","Following up","Later","Won","Lost"];
+  var parts = order.filter(function(k){ return byStatus[k]; })
+    .map(function(k){ return k + " " + byStatus[k]; });
+  var lines = ["Pipeline summary for " + today + ":"];
+  lines.push("- Open leads: " + openCount + " of " + s.total + " total" +
+    (parts.length ? " (" + parts.join(", ") + ")" : ""));
+  lines.push("- Pipeline value (open): $" + s.pipeline);
+  lines.push("- Won so far: $" + wonValue);
+  lines.push("- Overdue follow-ups: " + s.overdue);
+  var dueSoon = leads.filter(function(l){
+    return !isClosed(l) && l.nextDate && l.nextDate >= today;
+  }).sort(function(a,b){ return a.nextDate < b.nextDate ? -1 : 1; }).slice(0, 3);
+  if (dueSoon.length){
+    lines.push("- Next up: " + dueSoon.map(function(l){
+      return l.name + " on " + l.nextDate;
+    }).join("; "));
+  }
   return lines.join("\n");
 }
 function normalizeStatus(raw){
@@ -338,7 +368,7 @@ function sampleLeads(now){
   ];
 }
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList,
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary,
     computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
     normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
     csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
@@ -487,6 +517,22 @@ if (typeof document !== "undefined"){
   $("today-btn").addEventListener("click", function(){
     var text = buildTodayList(leads, todayStr());
     function done(){ setMsg("Today's follow-up list copied - paste it into your notes or calendar."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ setMsg(text); }
+      ta.remove();
+    }
+  });
+
+  $("weekly-btn").addEventListener("click", function(){
+    var text = buildWeeklySummary(leads, todayStr());
+    function done(){ setMsg("Weekly summary copied - paste it into your notes or a status update."); }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
     } else { fallback(); }
