@@ -109,7 +109,7 @@ Either side can pause the work with written notice; work completed up to that po
 
 <div class="group"><h3>Drafts on this device</h3>
 <p class="hint">The current edit saves automatically in this browser, so a refresh will not lose it. Save named drafts to keep several proposals side by side.</p>
-<button id="saveDraft" type="button">Save draft</button> <button id="copyDue" type="button" class="secondary">Copy proposals due for follow-up</button>
+<button id="saveDraft" type="button">Save draft</button> <button id="copyDue" type="button" class="secondary">Copy proposals due for follow-up</button> <button id="copyWeekly" type="button" class="secondary">Copy weekly proposal summary</button>
 <p class="hint" id="draftMsg" role="status"></p>
 <ul class="drafts" id="draftList"></ul>
 </div>
@@ -261,6 +261,24 @@ function buildDueList(drafts, todayIso){
   return lines.join("\n");
 }
 
+/* Friday check: how many proposals are out, what they are worth, who is late. */
+function buildWeeklySummary(drafts, todayIso){
+  var list=(drafts||[]).filter(function(dr){return dr&&dr.data;});
+  var sumA=0,sumB=0,overdue=0,dueToday=0;
+  list.forEach(function(dr){var d=dr.data;sumA+=num(d.pa);sumB+=num(d.pb);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d.reply||"")){if(d.reply<todayIso)overdue++;else if(d.reply===todayIso)dueToday++;}});
+  var next=list.filter(function(dr){return /^\d{4}-\d{2}-\d{2}$/.test(dr.data.reply||"")&&dr.data.reply>=todayIso;})
+    .sort(function(a,b){return a.data.reply<b.data.reply?-1:1;}).slice(0,3);
+  var lines=["Weekly proposal summary ("+todayIso+")",
+    "- Saved proposals: "+list.length,
+    "- Pipeline value: Option A "+money(sumA)+" / Option B "+money(sumB),
+    "- Reply overdue: "+overdue+" · due today: "+dueToday,
+    "- Next reply-by dates:"];
+  if(!next.length)lines.push("  (none upcoming — set a reply-by date on each draft)");
+  next.forEach(function(dr){lines.push("  - "+((dr.data.client||"").trim()||"Untitled client")+" — "+formatDate(dr.data.reply));});
+  return lines.join("\n");
+}
+
 if(typeof document !== "undefined"){
   var $ = function(id){ return document.getElementById(id); };
   var store = {
@@ -360,6 +378,14 @@ if(typeof document !== "undefined"){
   $("copyDue").onclick = function(){
     var text = buildDueList(loadDrafts(), isoDate(0));
     function done(){ $("draftMsg").textContent = "Follow-up list copied — paste it into your notes."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ $("draftMsg").textContent = text; });
+    } else { $("draftMsg").textContent = text; }
+  };
+
+  $("copyWeekly").onclick = function(){
+    var text = buildWeeklySummary(loadDrafts(), isoDate(0));
+    function done(){ $("draftMsg").textContent = "Weekly summary copied — paste it into your notes."; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ $("draftMsg").textContent = text; });
     } else { $("draftMsg").textContent = text; }
