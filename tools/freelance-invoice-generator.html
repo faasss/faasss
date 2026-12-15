@@ -120,7 +120,7 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;text-align:center}
 
 <h2>Saved invoices</h2>
 <p>Saved on this device only (browser local storage, never uploaded). Load one to keep editing it, mark it paid or unpaid, or delete it. Saving again with the same invoice number updates that entry instead of duplicating it. Client names you save appear as suggestions in the client name field above.</p>
-<button class="ghost no-print" type="button" onclick="copyUnpaid(this)">Copy unpaid / overdue list</button>
+<button class="ghost no-print" type="button" onclick="copyUnpaid(this)">Copy unpaid / overdue list</button> <button class="ghost no-print" type="button" onclick="copyWeeklyInvoices(this)">Copy weekly invoice summary</button>
 <div id="history"><p class="empty">No saved invoices yet.</p></div>
 
 <h2 class="no-print">Late payment reminder emails (copy-ready)</h2>
@@ -445,6 +445,24 @@ function copyUnpaid(btn){
   });
   var text=lines.length?('Unpaid invoices ('+lines.length+'):\n'+lines.join('\n')):'No unpaid invoices. All clear.';
   if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy unpaid / overdue list'},1600)})}
+}
+function weeklyInvoiceSummary(list,today){
+  today=today||new Date();today=new Date(today);today.setHours(0,0,0,0);
+  var unpaid=list.filter(function(x){return x.status!=='Paid'});
+  var paid=list.filter(function(x){return x.status==='Paid'});
+  function sum(a){return a.reduce(function(s,x){return s+Number(x.total||0)},0)}
+  var overdue=unpaid.filter(function(x){return x.due&&new Date(x.due+'T00:00:00')<today});
+  var dueWeek=unpaid.filter(function(x){if(!x.due)return false;var d=new Date(x.due+'T00:00:00');return d>=today&&d<=new Date(today.getTime()+7*86400000)});
+  var next=unpaid.slice().sort(function(a,b){return String(a.due||'9999').localeCompare(String(b.due||'9999'))}).slice(0,3);
+  var cur=(list[0]&&list[0].currency)||'$';
+  var lines=['Weekly invoice summary','Saved: '+list.length+' · Unpaid: '+unpaid.length+' ('+cur+sum(unpaid).toFixed(2)+') · Paid: '+paid.length+' ('+cur+sum(paid).toFixed(2)+')','Overdue: '+overdue.length+' ('+cur+sum(overdue).toFixed(2)+') · Due in next 7 days: '+dueWeek.length+' ('+cur+sum(dueWeek).toFixed(2)+')','Next due:'];
+  if(next.length)next.forEach(function(inv){lines.push('- '+inv.number+' · '+(inv.to||'client')+' · '+(inv.currency||cur)+Number(inv.total||0).toFixed(2)+' · due '+(inv.due||'no date'))});
+  else lines.push('- none. All clear.');
+  return lines.join('\n');
+}
+function copyWeeklyInvoices(btn){
+  var text=weeklyInvoiceSummary(lsGet(LS_INVOICES,[]));
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy weekly invoice summary'},1600)})}
 }
 function copyTpl(id,btn){
   var t=document.getElementById(id).textContent;
