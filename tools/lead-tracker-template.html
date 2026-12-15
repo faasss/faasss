@@ -208,6 +208,10 @@ function buildFollowUpMessage(lead){
   if (lead.status === "Lost") return "Hi " + first + ", no hard feelings at all on this one. If things change down the road, I am one message away.";
   return "Hi " + first + ", thanks for reaching out. Mind if I ask a couple of quick questions so I can put a proper number together for you?";
 }
+function buildReferralMessage(lead){
+  var first = String(lead.name || "there").trim().split(/\s+/)[0];
+  return "Hi " + first + ", glad we got this sorted. Quick favour: if you know one other person dealing with the same headache, feel free to pass my name on - I will look after them the same way. No pressure at all either way.";
+}
 function buildWeeklySummary(leads, today){
   today = today || todayStr();
   var s = computeStats(leads, today);
@@ -379,7 +383,7 @@ function sampleLeads(now){
   ];
 }
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary, buildFollowUpMessage:buildFollowUpMessage,
+  module.exports = { STATUSES:STATUSES, isOverdue:isOverdue, isDueToday:isDueToday, buildTodayList:buildTodayList, buildWeeklySummary:buildWeeklySummary, buildFollowUpMessage:buildFollowUpMessage, buildReferralMessage:buildReferralMessage,
     computeStats:computeStats, normalizeStatus:normalizeStatus, parseAmount:parseAmount,
     normalizeDate:normalizeDate, leadsToCSV:leadsToCSV, parseCSV:parseCSV,
     csvToLeads:csvToLeads, mergeLeads:mergeLeads, sampleLeads:sampleLeads, todayStr:todayStr };
@@ -452,6 +456,7 @@ if (typeof document !== "undefined"){
         "<td>" + esc(l.notes || "—") + "</td>" +
         '<td class="rowbtns"><button type="button" data-edit="' + esc(l.id) + '">Edit</button>' +
         '<button type="button" data-copy="' + esc(l.id) + '">Copy follow-up</button>' +
+        (l.status === "Won" ? '<button type="button" data-referral="' + esc(l.id) + '">Copy referral ask</button>' : "") +
         '<button type="button" class="del" data-del="' + esc(l.id) + '">Delete</button></td></tr>';
     }).join("");
   }
@@ -496,6 +501,17 @@ if (typeof document !== "undefined"){
     var editId = ev.target.getAttribute && ev.target.getAttribute("data-edit");
     var delId = ev.target.getAttribute && ev.target.getAttribute("data-del");
     var copyId = ev.target.getAttribute && ev.target.getAttribute("data-copy");
+    var referralId = ev.target.getAttribute && ev.target.getAttribute("data-referral");
+    if (referralId){
+      var rl = leads.filter(function(x){ return x.id === referralId; })[0];
+      if (!rl) return;
+      var rtext = buildReferralMessage(rl);
+      function doneRef(){ setMsg("Referral ask for " + rl.name + " copied - send it while the good work is still fresh."); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(rtext).then(doneRef).catch(function(){ setMsg(rtext); });
+      } else { setMsg(rtext); }
+      return;
+    }
     if (copyId){
       var cl = leads.filter(function(x){ return x.id === copyId; })[0];
       if (!cl) return;
