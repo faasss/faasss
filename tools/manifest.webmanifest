@@ -1,0 +1,17 @@
+{
+  "name": "Free Freelancer Tools",
+  "short_name": "Freelancer Tools",
+  "id": "/faasss/tools/",
+  "start_url": "/faasss/tools/",
+  "scope": "/faasss/tools/",
+  "display": "standalone",
+  "description": "Quote follow-up planner, invoice maker, lead tracker, rate calculator and quote builder for freelancers and small service businesses.",
+  "theme_color": "#0b0f14",
+  "background_color": "#0b0f14",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
